@@ -190,4 +190,6 @@ simde_mm256_add_epi32 (simde__m256i a, simde__m256i b) {
 }
 ```
 
+Note: currently running the tests locally doesn't test all code paths, so it is advisable to comment out different implementations (AVX2_NATIVE, SSE2_NATIVE, SIMDE__SHUFFLE_VECTOR, etc) to double check
+
 And you're done.  If your implementations are correct the tests should pass, and you're ready to submit a pull request (please!).
