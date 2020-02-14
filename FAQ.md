@@ -20,6 +20,35 @@ That said, it's perfectly reasonable to use SIMDe *and* rewrite your code to tar
 
 Basically, you don't *lose* anything by using SIMDe.  The result may not be optimal, but it will likely work in places it didn't and you can still optimize as desired.
 
+For example, here is an example of an original implementation in AVX which also has a manually optimized AArch64 version:
+
+```c
+#define SIMDE_ENABLE_NATIVE_ALIASES
+#include "simde/simde/x86/avx.h"
+
+/* Source AVX implementation copied from 
+   https://stackoverflow.com/questions/6996764/fastest-way-to-do-horizontal-sse-vector-sum-on-x86 */
+int32_t hadd(simde__m128i x) {
+/* The FORCE_X86 option is just so we can see the
+   difference between the versions, it's not necessary
+   in your code. */
+#if \
+    defined(SIMDE_ARCH_ARM_NEON) && \
+    defined(SIMDE_ARCH_AARCH64) && \
+    !defined(FORCE_X86)
+  return vaddvq_s32(*((int32x4_t*) &x));
+#else
+  __m128i hi64  = _mm_unpackhi_epi64(x, x);
+  __m128i sum64 = _mm_add_epi32(hi64, x);
+  __m128i hi32  = _mm_shufflelo_epi16(sum64, _MM_SHUFFLE(1, 0, 3, 2));
+  __m128i sum32 = _mm_add_epi32(sum64, hi32);
+  return _mm_cvtsi128_si32(sum32);
+#endif
+}
+```
+
+If you look at it [on Compiler Explorer](https://godbolt.org/z/8kNeaF) you can easily see some different outputs; the first is the original AVX, the second is the optimized AArch64, and the third is the code SIMDe would have resulted in for AArch64 had we not created an optimized version.
+
 ## Do I need to change my code to use SIMDe?
 
 You'll need to change your includes to include the SIMDe header for whatever ISA extension(s) you're interested in using.  For example, if your code uses SSE, just change `#include <xmmintrin.h>` to `#include "path_to_simde/simde/x86/sse.h"`.
