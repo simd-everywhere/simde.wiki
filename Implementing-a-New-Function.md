@@ -60,7 +60,7 @@ test_simde_mm256_xxx_epi32(const MunitParameter params[], void* data) {
 }
 ```
 
-Copy the code into the file with all the other test cases for the ISA extension you're working on; in this case, it's [`test/x86/avx2/avx2.c`](https://github.com/nemequ/simde/blob/master/test/x86/avx2/avx2.c) and change the name to reflect the function you're working on, which is `test_simde_mm256_xxx_epi32` for this example.  Don't forget to also change the function calls in the body of the function; you can usually just to a find and replace in the file to replace "xxx" with whatever you need ("add") in this case.
+Copy the code into the file with all the other test cases for the ISA extension you're working on; in this case, it's [`test/x86/avx2.c`](https://github.com/nemequ/simde/blob/master/test/x86/avx2.c) and change the name to reflect the function you're working on, which is `test_simde_mm256_xxx_epi32` for this example.  Don't forget to also change the function calls in the body of the function; you can usually just to a find and replace in the file to replace "xxx" with whatever you need ("add") in this case.
 
 You'll also need to tell the test runner about the function; at the end of the file, there is an array called `test_suite_tests`, just add an entry to that:
 
