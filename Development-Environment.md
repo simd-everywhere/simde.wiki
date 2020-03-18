@@ -1,0 +1,112 @@
+### Development Environment
+
+Being able to run native instructions is important during SIMDe
+development, especially to generate test vectors, but getting access to
+an enviroment to do that can be a bit painful.  What follows is basic
+information options for various architectures.
+
+I'm going to assume you're running Linux, but macOS will probably be
+okay (you'll likely need to use [Homebrew](https://brew.sh/)).  For
+Windows, you might be okay depending on what you're trying target.
+
+Please consider submitting edits to this document if you have anything
+to add, such as hints for other operating systems, architectures, etc.
+
+### x86 / x86_64
+
+I'm going to assume you're developing on x86 / x86_64, because almost
+everyone is.  So, this assumes that your development machine doesn't
+support the ISA extension you're working on.  For example, if your
+machine doesn't do AVX-512.
+
+The best thing to do is to use the [Intel Software Development
+Emulator](https://software.intel.com/en-us/articles/intel-software-development-emulator/).
+You just have to explicity target the instruction set you're interested
+in when you compile, then run it in the SDE.
+
+Once you've downloaded and extracted the SDE, the process looks like:
+
+```c
+mkdir test/build && cd test/build
+cmake .. -DCMAKE_{C,CXX}_FLAGS='-mavx512bw'
+make -j
+/path/to/sde/sd64 -- ./run-tests
+```
+
+Performance is obviously not as good as native, but it's definitely fast
+enough for SIMDe development.
+
+#### WASM SIMD
+
+WASM SIMD is a very new development, and isn't really stable anywhere
+yet, so you'll need to be using *very* recent software, possibly even
+unreleased versions.  Hopefully this won't be required for long.
+
+To compile, you'll need to use [emscripten](https://emscripten.org/).
+See [their installation documentation](https://emscripten.org/docs/getting_started/downloads.html)
+for instruction on installation; the version that ships with your
+distro probably isn't new enough… you should be using at least 1.39.10.
+
+You'll also need to install d8 (a CLI for the V8 JavaScript engine),
+since the version of v8 that currently ships in Node.js is missing some
+crucial fixes.  I suggest using [jsvu](https://mths.be/jsvu) to install
+it.
+
+Installation instructions for jsvu are in their README.md.  After
+installing jsvu, you can install d8 with `jsvu --engines=v8`.
+
+After you source emsdk_env.sh, you can compile and test with something
+like:
+
+```sh
+mkdir test/build && cd test/build
+emcmake cmake .. -DCMAKE_{C,CXX}_FLAGS="-msimd128 -s SIMD=1 -O3"
+make -j
+~/.jsvu/v8 --experimental-wasm-simd run-tests.js
+```
+
+### ARM
+
+If you have a Raspberry Pi or something sitting around, that's probably
+the easiest way to go.  You can install all the tools and just use them
+natively.  Compilation can be a bit slow, but it's quite usable.  Just
+remember that Raspbian runs in armv7 mode, so if you want to use
+AArch64, or even just ARMv8, you'll want to use something else.  Fedora
+has [good instructions](https://fedoraproject.org/wiki/Architectures/ARM/Raspberry_Pi),
+or there is a good chance that your distro of choice is also avaliable.
+
+I have a Rapsberry Pi 3 on which I do SIMDe development sometimes, I
+can probably arrange remote access for developing SIMDe.
+
+We have [Travis CI](https://travis-ci.org/) builds for armv7, armv8,
+and aarch64.  If you just need to check something you can just submit
+a PR, but please don't over-use this method.  It's slow and eats up
+a lot of Travis' resources, which they are providing for free.
+
+Barring that, you can use QEMU.
+
+### POWER
+
+There are several places that offer free access to PPC environments for
+developing open source applications:
+
+ * [Minicloud](https://openpower.ic.unicamp.br/minicloud/)
+ * [OSU OSL POWER Devolpment Hosting](https://osuosl.org/services/powerdev/)
+ * [GCC Compile Farm](https://gcc.gnu.org/wiki/CompileFarm)
+
+Note that you'll probably need to already be an active contributor to
+SIMDe to get an account, or at least have some sort of official
+connection (like being a GSoC student).
+
+Barring that, you can use QEMU.  It's painfully slow, but it does work.
+IIRC [Alpine's instructions](https://wiki.alpinelinux.org/wiki/Ppc64le)
+seem pretty easy to follow, or there is a blog post about [Ubuntu
+guests](https://djanotes.blogspot.com/2018/09/running-ubuntu-ppc64le-virtual-machine.html).
+
+### MIPS
+
+QEMU.  Sorry, it's going to be pretty slow.  I strongly recommend
+cross-compiling, not attempting to compile natively.  For the VM,
+IIRC last time I did this I used [this blog
+post](https://markuta.com/how-to-build-a-mips-qemu-image-on-debian/) as
+a guide.
