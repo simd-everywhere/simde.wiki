@@ -45,7 +45,7 @@ unreleased versions.  Hopefully this won't be required for long.
 To compile, you'll need to use [emscripten](https://emscripten.org/).
 See [their installation documentation](https://emscripten.org/docs/getting_started/downloads.html)
 for instruction on installation; the version that ships with your
-distro probably isn't new enough… you should be using at least 1.39.10.
+Linux distribution probably isn't new enough: you should be using at least 1.39.10.
 
 You'll also need to install d8 (a CLI for the V8 JavaScript engine),
 since the version of v8 that currently ships in Node.js is missing some
