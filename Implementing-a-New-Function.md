@@ -12,7 +12,7 @@ We do need to change the native implementation to call the right function, thoug
 
 ### Adding a Test
 
-All functions in SIMDe require at least one test case; patches missing a test will not be accepted.  Writing these tests can be quite repetitive, but SIMDe has lots of code to help you get started.  Since we're writing an AVX2 function, the first thing you'll want to do is open up [`test/x86/skel.c`](https://github.com/nemequ/simde/blob/master/test/x86/skel.c) and find function that corresponds with the types you want to use; in the case of `_mm256_add_epi32`, we're adding two 256-bit vectors of 8 32-bit integers each, so you'll want to use `test_simde_mm256_xxx_epi32`.  Note the naming convention; you should be able to find the necessary function quickly by searching instead of reading through the whole thing.
+All functions in SIMDe require at least one test case; patches missing a test will not be accepted.  Writing these tests can be quite repetitive, but SIMDe has lots of code to help you get started.  Since we're writing an AVX2 function, the first thing you'll want to do is open up [`test/x86/skel.c`](https://github.com/nemequ/simde/blob/master/test/x86/skel.c) and find a function that corresponds with the types you want to use; in the case of `_mm256_add_epi32`, we're adding two 256-bit vectors of 8 32-bit integers each, so you'll want to use `test_simde_mm256_xxx_epi32`.  Note the naming convention; you should be able to find the necessary function quickly by searching instead of reading through the whole thing.
 
 Here is what that function looks like at the time this document was written:
 
