@@ -55,7 +55,7 @@ You'll need to change your includes to include the SIMDe header for whatever ISA
 
 Beyond that, you might be able to get away with using "native aliases".  To use native aliases, just define `SIMDE_ENABLE_NATIVE_ALIASES` prior to including SIMDe.  You can just add `#define SIMDE_ENABLE_NATIVE_ALIASES` to your code, or pass it to your compiler on the command line (typically with `-DSIMDE_ENABLE_NATIVE_ALIASES`).  If you don't know what native aliases are, see the next question.
 
-Optionally, in order to make sure your code is compiled to the fastest version, you should enable OpenMP 4 SIMD support if your compiler supports it.  If you don't want to use OpenMP, please see the [I don't want to use OpenMP](https://github.com/nemequ/simde/wiki/_new?wiki%5Bname%5D=_Footer#i-dont-want-to-use-openmp) question where this is discussed in more detail.
+Optionally, in order to make sure your code is compiled to the fastest version, you should enable OpenMP 4 SIMD support if your compiler supports it.  If you don't want to use OpenMP, please see the [I don't want to use OpenMP](https://github.com/nemequ/simde/wiki/FAQ#i-dont-want-to-use-openmp) question where this is discussed in more detail.
 
 Finally, some SIMDe functions depend heavily on the compiler's autovectorization capabilities, which are generally not enabled by default.  Increasing the compiler's optimization level can result in drastic performance improvements for SIMDe, so if possible we recommend you do so.
 
