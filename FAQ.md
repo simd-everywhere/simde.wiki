@@ -1,5 +1,15 @@
 If you have questions that aren't answered here please use the issue tracker to ask!  We're happy to answer questions, and if you have a question odds are good someone else has the same question so we might want to add an answer here.
 
+ * [Do I have maintain two versions, one using SIMDe and one not?](#do-i-have-maintain-two-versions-one-using-simde-and-one-not)
+ * [How much overhead does SIMDe introduce?](#how-much-overhead-does-simde-introduce)
+ * [Will SIMDe be less efficient than rewriting my code to target another ISA extension?](#will-simde-be-less-efficient-than-rewriting-my-code-to-target-another-isa-extension)
+ * [Do I need to change my code to use SIMDe?](#do-i-need-to-change-my-code-to-use-simde)
+ * [What are "native aliases"?](#what-are-native-aliases)
+ * [Does SIMDe do dynamic dispatching based on available ISA extensions?](#does-simde-do-dynamic-dispatching-based-on-available-isa-extensions)
+ * [I don't want to use OpenMP.](#i-dont-want-to-use-openmp)
+ * [My project doesn't work with SIMDe; when will you add the feature(s) I need?](#my-project-doesnt-work-with-simde-when-will-you-add-the-features-i-need)
+ * [How can I help?](#how-can-i-help)
+
 ## Do I have maintain two versions, one using SIMDe and one not?
 
 Not for technical reasons.  If your target natively supports the function SIMDe is emulating SIMDe won't emulate it at all; it will just call the native function, even at `-O1`.
