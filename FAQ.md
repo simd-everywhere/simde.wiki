@@ -8,6 +8,7 @@ If you have questions that aren't answered here please use the issue tracker to 
  * [Does SIMDe do dynamic dispatching based on available ISA extensions?](#does-simde-do-dynamic-dispatching-based-on-available-isa-extensions)
  * [I don't want to use OpenMP.](#i-dont-want-to-use-openmp)
  * [My project doesn't work with SIMDe; when will you add the feature(s) I need?](#my-project-doesnt-work-with-simde-when-will-you-add-the-features-i-need)
+ * [Is it possible to tell if my code is using an unoptimized implementation?](#is-it-possible-to-tell-if-my-code-is-using-an-unoptimized-implementation)
  * [How can I help?](#how-can-i-help)
 
 ## Do I have maintain two versions, one using SIMDe and one not?
@@ -107,6 +108,20 @@ If your compiler supports the SIMD-only feature then I'm not aware of any reason
 ## My project doesn't work with SIMDe; when will you add the feature(s) I need?
 
 Please contact us using the issue tracker.  There are a *lot* of functions to get through, but knowing what people need helps us prioritize.  Please don't be shy… we're planning on implementing them anyway, and we would rather work on something we know people will use!
+
+## Is it possible to tell if my code is using an unoptimized implementation?
+
+Not really.  Even if you read the SIMDe source code the answer isn't always clear, since just because a function doesn't have an implementation explicitly using intrinsics for the ISA extension (e.g., NEON, AltiVec, MSA, etc.) you are targeting doesn't mean the code will be slow since the compiler can do a lot.
+
+ * We use [GCC-style vector extensions](https://gcc.gnu.org/onlinedocs/gcc/Vector-Extensions.html#Vector-Extensions) on compilers which support them.  This typically results in the best code possible for all targets.
+ * We use compiler-specific builtins/intrinsics such as [__builtin_shufflevector](http://clang.llvm.org/docs/LanguageExtensions.html#langext-builtin-shufflevector), [__builtin_convertvector](http://clang.llvm.org/docs/LanguageExtensions.html#langext-builtin-convertvector), and [__builtin_shuffle](https://gcc.gnu.org/onlinedocs/gcc/Vector-Extensions.html#index-_005f_005fbuiltin_005fshuffle) when possible.  Again, these typically result in the best code possible.
+ * Even when falling back on the fully portable implementations, compilers can often automatically vectorize SIMDe implementations into the best code available for your platform.
+
+    We do all we can to convince the compiler to do this whenever possible by adding annotations to loops requesting vectorization and providing extra information to the compiler so it knows it is safe to do so.  There are several different implementations which are chosen from automatically at compile time depending on your compiler and settings, but in general the preferred implementation is [OpenMP SIMD](https://www.openmp.org/spec-html/5.0/openmpsu42.html#x65-1390002.9.3) (if you don't like this, see [I don't want to use OpenMP.](#i-dont-want-to-use-openmp)).
+
+    So, if you compile with something like `-O3 -fopenmp-simd -DSIMDE_ENABLE_OPENMP` most functions should be quite fast.
+
+Generally the best thing you can probably do is [profile](https://en.wikipedia.org/wiki/Profiling_(computer_programming)) your code (for example, [using gprof](https://users.cs.duke.edu/~ola/courses/programming/gprof.html)) to find where it is spending the most time, then take a close look at the top functions.  If there is already a target-specific implementations there is almost certainly nothing we can do.
 
 ## How can I help?
 
