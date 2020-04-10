@@ -15,7 +15,7 @@ If you have questions that aren't answered here please use the issue tracker to 
 
 Not for technical reasons.  If your target natively supports the function SIMDe is emulating SIMDe won't emulate it at all; it will just call the native function, even at `-O1`.
 
-If you need convincing, I suggest playing around with [SIMDe on Compiler Explorer](https://godbolt.org/z/_Lxe4M) to see the (lack of) difference between the SIMDe version and the native version.
+If you need convincing, I suggest playing around with [SIMDe on Compiler Explorer](https://godbolt.org/z/LU43un) to see the (lack of) difference between the SIMDe version and the native version.
 
 ## How much overhead does SIMDe introduce?
 
@@ -58,7 +58,7 @@ int32_t hadd(simde__m128i x) {
 }
 ```
 
-If you look at it [on Compiler Explorer](https://godbolt.org/z/8kNeaF) you can easily see some different outputs; the first is the original AVX, the second is the optimized AArch64, and the third is the code SIMDe would have resulted in for AArch64 had we not created an optimized version.
+If you look at it [on Compiler Explorer](https://godbolt.org/z/LQ9ex8) you can easily see some different outputs; the first is the original AVX, the second is the optimized AArch64, and the third is the code SIMDe would have resulted in for AArch64 had we not created an optimized version.
 
 ## Do I need to change my code to use SIMDe?
 
