@@ -75,8 +75,20 @@ AArch64, or even just ARMv8, you'll want to use something else.  Fedora
 has [good instructions](https://fedoraproject.org/wiki/Architectures/ARM/Raspberry_Pi),
 or there is a good chance that your distro of choice is also avaliable.
 
-I have a Rapsberry Pi 3 on which I do SIMDe development sometimes, I
+I have a Raspberry Pi 3 on which I do SIMDe development sometimes, I
 can probably arrange remote access for developing SIMDe.
+
+I (rosbif) use cheap ($30 to $50) Chinese TV boxes. I recommend one with a Rockchip
+RK3328 or an Amlogic S905X2 or X3 processor.
+They are quad-core AArch64 processors with USB3.0 and you can find ones with 4GB RAM and Gigabit Ethernet.
+The RK3399* and S922* processors are more powerful but the boxes are significantly
+more expensive.
+The Alfawise Z28 Pro has the advantage of being (community) supported by Armbian
+but it is aging and only has 2GB RAM. The Armbian Debian and Ubuntu
+distributions work well and mainline Linux support is improving rapidly.
+For other boxes you may have a little work writing a correct DTS.
+However most functions are native to the processor, hence common, but if you need WiFi
+this can be a problem as there are many different chips.
 
 We have [Travis CI](https://travis-ci.org/) builds for armv7, armv8,
 and aarch64.  If you just need to check something you can just submit
