@@ -88,7 +88,7 @@ but it is aging and only has 2GB RAM. The Armbian Debian and Ubuntu
 distributions work well and mainline Linux support is improving rapidly.
 For other boxes you may have a little work writing a correct DTS.
 However most functions are native to the processor, hence common, but if you need WiFi
-this can be a problem as there are many different chips.
+this can be a problem as there are many different chips. I have an X96 Max (S905X2 with 4GB) running Debian testing which should be accessible via Internet. I should be able to arrange a remote login.
 
 We have [Travis CI](https://travis-ci.org/) builds for armv7, armv8,
 and aarch64.  If you just need to check something you can just submit
