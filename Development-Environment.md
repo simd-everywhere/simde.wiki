@@ -85,8 +85,7 @@ The RK3399* and S922* processors are more powerful but the boxes are significant
 more expensive.
 The Armbian Debian and Ubuntu distributions by balbes150 work well and now use mainline Linux kernels.
 For other boxes you may have a little work writing a correct DTS.
-However most functions are native to the processor, hence common, but if you need Wi-Fi
-this can be a problem as there are many different chips. I have an X96 Max (S905X2 with 4GB) running Debian testing which is accessible via Internet. If you are interested in a remote login please email me with your ssh public key. For my email address, grep my name in the header files.
+However most functions are native to the processor, hence common, but Wi-Fi can be a problem as there are many different chips. I have an X96 Max (S905X2 with 4GB) running Debian testing which is accessible via Internet. If you are interested in a remote login please email me with your ssh public key. For my email address, grep my name in the header files. N.B. This system uses an experimental distribution and is supplied on a best effort basis with absolutely no guarantee. There are no backups so please save your work locally.
 
 We have [Travis CI](https://travis-ci.org/) builds for armv7, armv8,
 and aarch64.  If you just need to check something you can just submit
