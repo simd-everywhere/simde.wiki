@@ -78,17 +78,15 @@ or there is a good chance that your distro of choice is also avaliable.
 I have a Raspberry Pi 3 on which I do SIMDe development sometimes, I
 can probably arrange remote access for developing SIMDe.
 
-I (rosbif) use cheap ($30 to $50) Chinese TV boxes. I recommend one with a Rockchip
+I (Christopher Moore aka rosbif) use cheap ($30 to $50) Chinese TV boxes. I recommend one with a Rockchip
 RK3328 or an Amlogic S905X2 or X3 processor.
 They are quad-core AArch64 processors with USB3.0 and you can find ones with 4GB RAM and Gigabit Ethernet.
 The RK3399* and S922* processors are more powerful but the boxes are significantly
 more expensive.
-The Alfawise Z28 Pro has the advantage of being (community) supported by Armbian
-but it is aging and only has 2GB RAM. The Armbian Debian and Ubuntu
-distributions work well and mainline Linux support is improving rapidly.
+The Armbian Debian and Ubuntu distributions by balbes150 work well and now use mainline Linux kernels.
 For other boxes you may have a little work writing a correct DTS.
 However most functions are native to the processor, hence common, but if you need WiFi
-this can be a problem as there are many different chips. I have an X96 Max (S905X2 with 4GB) running Debian testing which should be accessible via Internet. I should be able to arrange a remote login.
+this can be a problem as there are many different chips. I have an X96 Max (S905X2 with 4GB) running Debian testing which is accessible via Internet. If you are interested in a remote login please email me with your ssh public key. For my email address, grep my name in the header files.
 
 We have [Travis CI](https://travis-ci.org/) builds for armv7, armv8,
 and aarch64.  If you just need to check something you can just submit
