@@ -39,8 +39,7 @@ enough for SIMDe development.
 #### WASM SIMD
 
 WASM SIMD is a very new development, and isn't really stable anywhere
-yet, so you'll need to be using *very* recent software, possibly even
-unreleased versions.  Hopefully this won't be required for long.
+yet, so you'll need to be using very recent software.
 
 To compile, you'll need to use [emscripten](https://emscripten.org/).
 See [their installation documentation](https://emscripten.org/docs/getting_started/downloads.html)
@@ -67,16 +66,20 @@ make -j
 
 ### ARM
 
+#### Hardware
+
 If you have a Raspberry Pi or something sitting around, that's probably
 the easiest way to go.  You can install all the tools and just use them
 natively.  Compilation can be a bit slow, but it's quite usable.  Just
 remember that Raspbian runs in armv7 mode, so if you want to use
 AArch64, or even just ARMv8, you'll want to use something else.  Fedora
 has [good instructions](https://fedoraproject.org/wiki/Architectures/ARM/Raspberry_Pi),
-or there is a good chance that your distro of choice is also avaliable.
+or there is a good chance that your distro of choice is also available.
 
-I have a Raspberry Pi 3 on which I do SIMDe development sometimes, I
-can probably arrange remote access for developing SIMDe.
+I (Evan) have a Raspberry Pi 3 on which I do SIMDe development sometimes, I
+can probably arrange remote access for developing SIMDe.  That said, the
+Raspberry Pi 4 should be significantly better, especially the models with
+extra RAM.
 
 I (Christopher Moore aka rosbif) use cheap ($30 to $50) Chinese TV boxes. I recommend one with a Rockchip
 RK3328 or an Amlogic S905X2 or X3 processor.
@@ -87,12 +90,24 @@ The Armbian Debian and Ubuntu distributions by balbes150 work well and now use m
 For boxes not directly supported by these distributions you may have a little work writing a correct DTS.
 However most functions are native to the processor, hence common, but Wi-Fi can be a problem as there are many different chips. I have an X96 Max (S905X2 with 4GB RAM) running Debian testing which is accessible via Internet. If you are interested in a remote login please email me with your ssh public key. For my email address, grep my name in the header files. N.B. This system uses an experimental distribution and is supplied on a best effort basis with absolutely no guarantee. There are no backups so please save your work locally.
 
+#### Emulation
+
+If you need something a bit faster, Debian offers excellent support for cross-compiling and running (using QEMU) ARM executables.  I (Evan) use Fedora, but keep a Debian VM around largely for this reason.  If you use Debian (or probably a derivative such as Ubuntu) you can skip the VM.  To get it set up:
+
+ 1. Install the cross compiler(s) you're interested in.  To use the current default versions of GCC for ARM and ARM64, `sudo apt-get install g{cc,++}-arm-linux-gnueabihf g{cc,++}-aarch64-linux-gnu`.  You can also specify specific versions by installing, for example, `gcc-10-arm-linux-gnueabihf` instead of `gcc-arm-linux-gnueabihf`.
+ 2. Follow the instructions on the Debian wiki for [Multiarch](https://wiki.debian.org/Multiarch/HOWTO).
+ 3. To be able to run the code you compile, enable [QEMU User Emulation](https://wiki.debian.org/QemuUserEmulation).
+
+Once all that is done, just set CC/CXX to the relevant compiler when configuring.  For example, `CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ meson ..` and everything should just work.
+
+Note that you can also use this technique for other architectures.
+
+#### CI
+
 We have [Travis CI](https://travis-ci.org/) builds for armv7, armv8,
 and aarch64.  If you just need to check something you can just submit
 a PR, but please don't over-use this method.  It's slow and eats up
 a lot of Travis' resources, which they are providing for free.
-
-Barring that, you can use QEMU.
 
 ### POWER
 
