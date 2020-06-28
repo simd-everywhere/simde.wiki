@@ -1,6 +1,6 @@
 The following projects are known to use SIMDe:
 
- * [http://bowtie-bio.sourceforge.net/bowtie2/index.shtml](Bowtie 2) — an ultrafast and memory-efficient tool for aligning sequencing reads to long reference sequences.
+ * [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) — an ultrafast and memory-efficient tool for aligning sequencing reads to long reference sequences.
  * [HH-SUITE](https://github.com/soedinglab/hh-suite)
  * [https://github.com/soedinglab/MMseqs2](MMseqs2) — ultra fast and sensitive sequence search and clustering suite
  * [OBS Studio](https://obsproject.com/) — Free and open source software for live streaming and screen recording 
