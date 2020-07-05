@@ -2,7 +2,7 @@ The following projects are known to use SIMDe:
 
  * [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) — an ultrafast and memory-efficient tool for aligning sequencing reads to long reference sequences.
  * [HH-SUITE](https://github.com/soedinglab/hh-suite) ­— an open-source software package for sensitive protein sequence searching based on the pairwise alignment of hidden Markov models (HMMs).
- * [https://github.com/soedinglab/MMseqs2](MMseqs2) — ultra fast and sensitive sequence search and clustering suite
+ * [MMseqs2](https://github.com/soedinglab/MMseqs2) — ultra fast and sensitive sequence search and clustering suite
  * [OBS Studio](https://obsproject.com/) — Free and open source software for live streaming and screen recording 
 
 If you are using SIMDe, please add your project to the list.
