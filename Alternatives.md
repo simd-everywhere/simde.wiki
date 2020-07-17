@@ -10,7 +10,7 @@ There are several other projects that occupy a similar space.  This page is inte
 
 Iris is the only other project I'm aware of which is attempting to create portable implementations like SIMDe. SIMDe is much further along on the Intel side, but Iris looks to be in better shape on ARM, at least for now.
 
-It's C++-only, Apache 2.0 license. AFAICT there are no accelerated fallbacks, nor is there a good way to add them since it relies extensively on templates.
+It's C++-only, Apache 2.0 license. AFAICT there are no accelerated fallbacks, nor is there a good way to add them since it relies extensively on templates.  It's easy to add new portable implementations (much more so than in SIMDe), though.
 
 ### [ARM_NEON_2_x86_SSE](https://github.com/intel/ARM_NEON_2_x86_SSE)
 
@@ -26,7 +26,7 @@ Written by an Intel employee to implement NEON using SSE up to 4.2.  No fallback
 * Language: C
 * License: MIT
 
-The implementations from this project were merged into SIMDe pretty early.
+The implementations from this project were merged into SIMDe pretty early.  There are also a number of forks; [DLTcollab/sse2neon](https://github.com/DLTcollab/sse2neon/) seems to be the most advanced and is actively maintained.
 
 ## Abstraction Layers
 
@@ -53,3 +53,11 @@ License: 3-clause BSD
 This seems to be private to OpenCV, but you should be able to rip it out and plug it into another codebase without too much effort.
 
 It's obviously targeted at computer vision, so there may be some holes in the API if you want to use it for other purposes, but it seems pretty well designed.  If you already depend on OpenCV it's definitely worth taking a look.
+
+### C++ [`std::experimental::simd`](https://en.cppreference.com/w/cpp/experimental/simd/simd)
+
+This as an effort to develop a standard interface to SIMD functions for C++.  AFAICT it relies pretty heavily on auto-vectorization, and the idea is that you basically annotate your code with `std::experimental::simd` stuff to help the compiler.
+
+It actually seems pretty cool, but limited.  If you want to try it now, see [VcDevel/std-simd](https://github.com/VcDevel/std-simd).
+
+### 
