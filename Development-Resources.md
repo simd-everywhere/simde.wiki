@@ -1,0 +1,25 @@
+## Arm:
+
+ * NEON
+   * [NEON Intrinsics Reference](https://developer.arm.com/architectures/instruction-sets/simd-isas/neon/intrinsics)
+ * MVE/Helium
+   * [Helium Intrinsics Reference](https://developer.arm.com/architectures/instruction-sets/simd-isas/helium/helium-intrinsics)
+ * SVE
+   * [Arm HPC tools for SVE](https://developer.arm.com/tools-and-software/server-and-hpc/compile/arm-instruction-emulator/resources/tutorials/sve)
+   * [SVE Vector Length Agnostic (VLA) programming](https://developer.arm.com/documentation/101726/0210/Coding-for-Scalable-Vector-Extension--SVE-/SVE-Vector-Length-Agnostic--VLA--programming?lang=en)
+
+## x86
+
+[Intel Intrinsics Guide](https://software.intel.com/en-us/forums/intel-c-compiler)
+
+## POWER
+
+The [AltiVec Technology Programming Interface Manual](https://www.nxp.com/files-static/32bit/doc/ref_manual/ALTIVECPIM.pdf) describes the original AltiVec (from 20 years ago).  There have been a several improvements made over the years, the best public documentation for *modern*  AltiVec/VSX I'm aware of is [IBM's XL C/C++ Compiler Reference](https://www.ibm.com/support/knowledgecenter/SSXVZZ_16.1.1/com.ibm.compilers.linux.doc/compiler.pdf?view=kc); specifically the "Vector built-in functions" section in Chapter 8.
+
+## WASM
+
+The most reliable source is probably [llvm's `wasm_simd128.h`](https://github.com/llvm/llvm-project/blob/master/clang/lib/Headers/wasm_simd128.h), but it doesn't really include documentation.  If you want more than a header, the [WebAssembly 128-bit packed SIMD Extension](https://github.com/WebAssembly/simd/blob/master/proposals/simd/SIMD.md) is probably your best bet, but be aware that it doesn't always *quite* correspond to what is in the header, so you'll want to check the header too.
+
+## MIPS
+
+[MIPS SIMD](https://www.mips.com/products/architectures/ase/simd/) has references for the SIMD ISA extensions for both 32 and 64 bit MIPS.
