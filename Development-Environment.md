@@ -1,4 +1,10 @@
-### Development Environment
+## Docker
+
+SIMDe includes a Dockerfile which can be used to create a container for development.  It is basically Debian with lots of cross-compilation tools, emulators, etc. installed, and an easy way to build SIMDe using a large number of different configurations.
+
+For details, see the [Docker README](https://github.com/simd-everywhere/simde/tree/master/docker).
+
+## Native
 
 Being able to run native instructions is important during SIMDe
 development, especially to generate test vectors, but getting access to
