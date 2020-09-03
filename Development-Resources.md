@@ -5,8 +5,9 @@
  * MVE/Helium
    * [Helium Intrinsics Reference](https://developer.arm.com/architectures/instruction-sets/simd-isas/helium/helium-intrinsics)
  * SVE
-   * [Arm HPC tools for SVE](https://developer.arm.com/tools-and-software/server-and-hpc/compile/arm-instruction-emulator/resources/tutorials/sve)
-   * [SVE Vector Length Agnostic (VLA) programming](https://developer.arm.com/documentation/101726/0210/Coding-for-Scalable-Vector-Extension--SVE-/SVE-Vector-Length-Agnostic--VLA--programming?lang=en)
+   * [Arm HPC tools for SVE](https://developer.arm.com/tools-and-software/server-and-hpc/compile/arm-instruction-emulator/resources/tutorials/sve) (resources)
+   * [SVE Vector Length Agnostic (VLA) programming](https://developer.arm.com/documentation/101726/0210/Coding-for-Scalable-Vector-Extension--SVE-/SVE-Vector-Length-Agnostic--VLA--programming?lang=en) (introductory tutorial)
+   * [ARM C Language Extensions for SVE](https://developer.arm.com/documentation/100987/0000) (reference)
 
 ## x86
 
