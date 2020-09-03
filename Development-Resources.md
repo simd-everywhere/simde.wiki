@@ -1,3 +1,5 @@
+# Architecture-Specific
+
 ## Arm:
 
  * NEON
@@ -24,3 +26,23 @@ The most reliable source is probably [llvm's `wasm_simd128.h`](https://github.co
 ## MIPS
 
 [MIPS SIMD](https://www.mips.com/products/architectures/ase/simd/) has references for the SIMD ISA extensions for both 32 and 64 bit MIPS.
+
+# Partly Portable
+
+## OpenMP SIMD
+
+ * [Explicit Vector Programming with OpenMP 4.0 SIMD Extensions](http://primeurmagazine.com/repository/PrimeurMagazine-AE-PR-12-14-32.pdf) (tutorial)
+ * [OpenMP SIMD Directives](https://www.openmp.org/spec-html/5.0/openmpsu42.html) (reference)
+
+## GCC-Style Vector Extensions
+
+Most popular compilers (including GCC, clang, and ICC) support some version of this, but often only a subset.  There are several `SIMDE_VECTOR_*` macros in `simde/simde-common.h` to help you detect which features are available.
+
+ * [Using Vector Instructions through Built-in Functions](https://gcc.gnu.org/onlinedocs/gcc/Vector-Extensions.html)
+
+## Builtins / Intrinsics
+
+ * `SIMDE_CONVERT_VECTOR_`: [`__builtin_convertvector`](https://clang.llvm.org/docs/LanguageExtensions.html#langext-builtin-convertvector) (clang & GCC 9+)
+ * `SIMDE_SHUFFLE_VECTOR_`
+   * [`__builtin_shuffle`](https://gcc.gnu.org/onlinedocs/gcc/Vector-Extensions.html) (GCC)
+   * [`__builtin_shufflevector`](https://clang.llvm.org/docs/LanguageExtensions.html#langext-builtin-shufflevector) (clang)
