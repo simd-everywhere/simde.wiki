@@ -11,6 +11,7 @@ Unfortunately, sometimes working around a bug simply isn't feasible. What follow
 ## GCC
 
  * All GCC 7.x releases hit a floating point exception internal compiler error when compiling many AVX-512 functions if optimization is enabled (`-O1` or higher), debugging is enabled (`-g`), and AVX is not enabled.  For details, see [issue #278](https://github.com/nemequ/simde/issues/278).  This only effects applications which use the SIMDe versions of certain AVX-512 instructions.
+ * GCC 4.7 - 5 don't work reliably with AVX-512 support as many functions will generate internal compiler errors.  You can still use there compilers with SIMDe, just don't pass -mavx512f (or otherwise enable it, such as with -march=native on an AVX-512 machine) or pass -mno-avx512f.
 
 ## PGI
 
