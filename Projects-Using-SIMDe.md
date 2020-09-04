@@ -5,6 +5,7 @@ The following projects are known to use SIMDe:
  * [MMseqs2](https://github.com/soedinglab/MMseqs2) — ultra fast and sensitive sequence search and clustering suite
  * [OBS Studio](https://obsproject.com/) — free and open source software for live streaming and screen recording 
  * [Surge](https://github.com/surge-synthesizer/surge) — an open source digital synthesizer
+ * [Spoa](https://github.com/rvaser/spoa) ­— c++ implementation of the partial order alignment algorithm which is used to generate [consensus sequences](https://en.wikipedia.org/wiki/Consensus_sequence)
 
 If you are using SIMDe, please add your project to the list.
 
