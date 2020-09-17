@@ -10,6 +10,7 @@
    * [Arm HPC tools for SVE](https://developer.arm.com/tools-and-software/server-and-hpc/compile/arm-instruction-emulator/resources/tutorials/sve) (resources)
    * [SVE Vector Length Agnostic (VLA) programming](https://developer.arm.com/documentation/101726/0210/Coding-for-Scalable-Vector-Extension--SVE-/SVE-Vector-Length-Agnostic--VLA--programming?lang=en) (introductory tutorial)
    * [ARM C Language Extensions for SVE](https://developer.arm.com/documentation/100987/0000) (reference)
+   * [SVE Programming Examples](https://developer.arm.com/documentation/dai0548/latest/)
 
 ## x86
 
