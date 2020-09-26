@@ -2,6 +2,8 @@ SIMDe has proven to be rather good at [finding compiler bugs](https://github.com
 
 It is generally possible for us to work around these issues, usually by using the preprocessor to choose a different code path.  When we find bugs in the current versions of compilers we try to report them so they can be fixed; the GCC and Emscripten developers in particular have been very responsive and helpful.
 
+# Bugs We Can't Work Around
+
 Unfortunately, sometimes working around a bug simply isn't feasible. What follows is a list of bugs we can't currently work around.
 
 ## Clang
@@ -16,3 +18,39 @@ Unfortunately, sometimes working around a bug simply isn't feasible. What follow
 ## PGI
 
  * PGI doesn't work in C++ mode.  PGI is tracking the issue internally as TPR #28482.  For details, see [their community forum](https://www.pgroup.com/userforum/viewtopic.php?f=4&t=7634&sid=1b9bc23d0c68981ed7dcdf8722544df2#p27592)
+
+# Bugs Discovered By SIMDe
+
+As mentioned in the introduction, we seem to find a fair number of compiler bugs.  What follows is an incomplete list of some of the issues we've found in compilers which have been fixed, and/or for which there is a work-around in SIMDe.
+
+| Compiler | Bug | Type | Description |
+| -------- | --- | ---- | ----------- |
+| GCC | [95227](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95227) | Spurious warning | vec_extract doesn't mark input as used in C++ mode |
+| GCC | [95239](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95239) | Spurious warning | Unable to ignore -Wattribute-warning in macro |
+| GCC | [95421](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95421) | API missing / incorrect | [AArch64] Missing NEON functions documented on ARM's web site |
+| GCC | [95782](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95782) | ICE | [ppc64le] ICE in _cpp_pop_context |
+| GCC | [97016](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97016) | API missing / incorrect | _MM_CMPINT_ENUM type is missing |
+| GCC | [95483](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95483) | API missing / incorrect | [i386] Missing SIMD functions |
+| GCC | [95399](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95399) | API missing / incorrect | [ARM] 32/64-bit vcvtnq_* functions are missing |
+| GCC | [96313](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=96313) | API missing / incorrect | [AArch64] vqmovun* return types should be unsigned |
+| GCC | [~94482~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94482) | Incorrect optimization | [8/9 Regression] Inserting into vector with optimization enabled on x86 generates incorrect result |
+| GCC | [~93557~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=93557) | Spurious warning | __builtin_convertvector doesn't mark input as used |
+| GCC | [~94385~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94385) | ICE | [10 Regression] Internal compiler error for __builtin_convertvector + statement expr |
+| GCC | [~94488~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94488) | ICE | [AArch64] ICE on right shift of V2DImode by DImode shift |
+| GCC | [~96174~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=96174) | API missing / incorrect | AVX-512 functions missing when compiled without optimization |
+| Clang | [45541](https://bugs.llvm.org/show_bug.cgi?id=) | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
+| Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int |
+| Clang | [45959](https://bugs.llvm.org/show_bug.cgi?id=45959) | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
+| Clang | [46770](https://bugs.llvm.org/show_bug.cgi?id=46770) | API missing / incorrect | [ppc] vec_sel variants missing |
+| Clang | [46844](https://bugs.llvm.org/show_bug.cgi?id=46844) | Incorrect optimization | [AArch64] incorrect results from vcvt* functions with negative inputs when optimization is enabled |
+| Clang | [46840](https://bugs.llvm.org/show_bug.cgi?id=46840) | API missing / incorrect | [AArch64] vqmovun* return types should be unsigned |
+| Clang | [~32827~](https://bugs.llvm.org/show_bug.cgi?id=32827) | API missing / incorrect | _mm_set_pd1 missing from emmintrin.h |
+| Clang | [44589](https://bugs.llvm.org/show_bug.cgi?id=44589) | Spurious warning | _mm_extract_pi16 and _mm_insert_pi16 warn with -Wvector-conversion |
+| Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
+| Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | ICE | Crash in WebAssembly Register Stackify with tot |
+| Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
+| Emscripten | [10563](https://github.com/emscripten-core/emscripten/issues/10563) | ICE | emcc crashes with SIMD without optimization |
+| Emscripten | [~10651~](https://github.com/emscripten-core/emscripten/issues/10651) | API missing / incorrect | emscripten errors in wasm_simd128.h |
+| ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/ICC-generates-incorrect-code/m-p/1200078#M37424) | Incorrect optimization | 
+ICC generates incorrect code for signed absolute difference |
+
