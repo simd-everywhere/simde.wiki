@@ -82,4 +82,4 @@ Looks like a pretty standard, but good, SIMD abstraction layer.
 Language: C89, C++98, C++11 and C++14
 License: MIT License
 
-Similar to xsimd, but differs slightly in scope. Has SVE, GPU, and SPMD support, but no STL algorithms.
+Similar to xsimd, but differs slightly in scope. Has SVE, GPU, and SPMD support, but [no STL algorithms](https://github.com/agenium-scale/nsimd/issues/5).
