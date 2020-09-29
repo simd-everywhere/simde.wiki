@@ -48,8 +48,8 @@ Using an abstraction layer in SIMDe is something we're willing to consider.  We 
 
 ### [Highway](https://github.com/google/highway)
 
-Language: C++
-License: Apache 2.0
+* Language: C++
+* License: Apache 2.0
 
 Highway does dynamic dispatch, which is interesting but there will be [a performance hit](https://github.com/nemequ/simde/wiki/FAQ#does-simde-do-dynamic-dispatching-based-on-available-isa-extensions).  OTOH, it makes it easier to implement dynamic dispatch since users don't have to do anything special.
 
@@ -57,8 +57,8 @@ It's also width-agnostic, which is very nice.
 
 ### [OpenCV Universal Intrinsics](https://docs.opencv.org/master/df/d91/group__core__hal__intrin.html)
 
-Language : C++
-License: 3-clause BSD
+* Language : C++
+* License: 3-clause BSD
 
 This seems to be private to OpenCV, but you should be able to rip it out and plug it into another codebase without too much effort.
 
@@ -72,14 +72,14 @@ It actually seems pretty cool, but limited.  If you want to try it now, see [VcD
 
 ### [xsimd](https://github.com/xtensor-stack/xsimd)
 
-Language: C++11
-License: 3-clause BSD
+* Language: C++11
+* License: 3-clause BSD
 
 Looks like a pretty standard, but good, SIMD abstraction layer.
 
 ### [nsimd](https://github.com/agenium-scale/nsimd)
 
-Language: C89, C++98, C++11 and C++14
-License: MIT License
+* Language: C89, C++98, C++11 and C++14
+* License: MIT License
 
 Similar to xsimd, but differs slightly in scope. Has SVE, GPU, and SPMD support, but [no STL algorithms](https://github.com/agenium-scale/nsimd/issues/5).
