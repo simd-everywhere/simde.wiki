@@ -68,7 +68,7 @@ It's obviously targeted at computer vision, so there may be some holes in the AP
 
 This as an effort to develop a standard interface to SIMD functions for C++.  AFAICT it relies pretty heavily on auto-vectorization, and the idea is that you basically annotate your code with `std::experimental::simd` stuff to help the compiler.
 
-It actually seems pretty cool, but limited.  If you want to try it now, see [VcDevel/std-simd](https://github.com/VcDevel/std-simd).
+It actually seems pretty cool, but limited.  If you want to try it now, see [VcDevel/std-simd](https://github.com/VcDevel/std-simd). (It should be already available for Clang.)
 
 ### [xsimd](https://github.com/xtensor-stack/xsimd)
 
@@ -76,3 +76,10 @@ Language: C++11
 License: 3-clause BSD
 
 Looks like a pretty standard, but good, SIMD abstraction layer.
+
+### [nsimd](https://github.com/agenium-scale/nsimd)
+
+Language: C89, C++98, C++11 and C++14
+License: MIT License
+
+Similar to xsimd, but differs slightly in scope. Has SVE support, but no STL algorithms.
