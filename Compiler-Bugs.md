@@ -51,6 +51,5 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
 | Emscripten | [10563](https://github.com/emscripten-core/emscripten/issues/10563) | ICE | emcc crashes with SIMD without optimization |
 | Emscripten | [~10651~](https://github.com/emscripten-core/emscripten/issues/10651) | API missing / incorrect | emscripten errors in wasm_simd128.h |
-| ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/ICC-generates-incorrect-code/m-p/1200078#M37424) | Incorrect optimization | 
-ICC generates incorrect code for signed absolute difference |
-
+| ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/ICC-generates-incorrect-code/m-p/1200078#M37424) | Incorrect optimization | ICC generates incorrect code for signed absolute difference |
+| GCC | [97248](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97248) | ICE | [mips] unrecognizable insn when left shifting uint64 vector by scalar with MSA |
