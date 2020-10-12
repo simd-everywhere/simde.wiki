@@ -65,7 +65,7 @@ like:
 
 ```sh
 mkdir test/build && cd test/build
-emcmake cmake .. -DCMAKE_{C,CXX}_FLAGS="-msimd128 -s SIMD=1 -O3"
+emcmake cmake .. -DCMAKE_{C,CXX}_FLAGS="-msimd128 -O3"
 make -j
 ~/.jsvu/v8 --experimental-wasm-simd run-tests.js
 ```
