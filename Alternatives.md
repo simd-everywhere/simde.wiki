@@ -28,6 +28,14 @@ Written by an Intel employee to implement NEON using SSE up to 4.2.  No fallback
 
 The implementations from this project were merged into SIMDe pretty early.  There are also a number of forks; [DLTcollab/sse2neon](https://github.com/DLTcollab/sse2neon/) seems to be the most advanced and is actively maintained.
 
+### [intel-intrinsics](https://github.com/AuburnSounds/intel-intrinsics)
+
+* Implements: SSE
+* Language: D
+* License: Boost
+
+Implements the Intel intrinsics API in D using AArch64 or a portable implementation.
+
 ## Abstraction Layers
 
 There are lots of projects which aim to create an abstraction layer which can be ported to different architectures.
