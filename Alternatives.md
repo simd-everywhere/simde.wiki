@@ -26,11 +26,11 @@ Written by an Intel employee to implement NEON using SSE up to 4.2.  No fallback
 * Language: C
 * License: MIT
 
-This implements various SSE ISA extensions using NEON.  Implementations tend to be quite good, but overall SIMDe is much more complete.
+This implements various SSE ISA extensions using NEON.  The implementations tend to be quite good, but overall SIMDe is much more complete.  Most of the implementations from sse2neon were merged into SIMDe pretty early (it's actually the main reason SIMDe is MIT licensed). Occasionally we try to go through and merge any new ones if they are improvements over what we have in SIMDe.
 
 NEON is a hard dependency and there are generally no non-NEON implementations (AltiVec, WASM, etc.) or attempts to implement later x86 functionality using earlier ones, nor is there any support for AVX and beyond or going in the other direction (implementing NEON using SSE).
 
-The implementations from this project were merged into SIMDe pretty early (it's actually the main reason SIMDe is MIT licensed), and occasionally we try to go through and merge any new ones if they are improvements over what we have in SIMDe.  There are also a number of forks; [DLTcollab/sse2neon](https://github.com/DLTcollab/sse2neon/) seems to be the most advanced and is actively maintained.
+There are also a number of forks; [DLTcollab/sse2neon](https://github.com/DLTcollab/sse2neon/) seems to be the most advanced and is actively maintained.
 
 ### [intel-intrinsics](https://github.com/AuburnSounds/intel-intrinsics)
 
