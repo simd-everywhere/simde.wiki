@@ -123,6 +123,12 @@ Not really.  Even if you read the SIMDe source code the answer isn't always clea
 
 Generally the best thing you can probably do is [profile](https://en.wikipedia.org/wiki/Profiling_(computer_programming)) your code (for example, [using gprof](https://users.cs.duke.edu/~ola/courses/programming/gprof.html)) to find where it is spending the most time, then take a close look at the top functions.  If there is already a target-specific implementations there is almost certainly nothing we can do.
 
+## My code has multiple SSE/AVX/AVX-512 implementations, which should I use with SIMDe?
+
+A lot of projects have multiple possible implementations; for example, an SSE2 version and an SSE4.1 version.  Unfortunately there is no rule for which would provide a faster implementation using SIMDe; it will depend heavily on which functions you use in each implementation, how often they are called, and what the target architecture is.
+
+The good news is that it should be pretty straightforward to port *both* to SIMDe, then benchmark to see which is faster.  Keep in mind that the result may also vary by target; it might be better to use your SSE4.1 path on NEON, but SSE2 on POWER.
+
 ## How can I help?
 
 First off, if you're reading this: thank you! Even considering contributing to SIMDe is very much appreciated!
