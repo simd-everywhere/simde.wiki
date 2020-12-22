@@ -12,6 +12,14 @@ each commit themselves.
 
 # Summary
 
+Issues found in 0.7-rc-1 via testing on Debian Experimental on the Debian release architectures (amd64, arm64, armel, armhf, i386, mips64el, mipsel, ppc64el, s390x) have been fixed.
+
+Various new and improved implementations for AltiVec, Neon, POWER architectures.
+
+The "new" SSE2 _mm_{load,store}u_si{16,32,64} intrinsics are now implemented along with the SSE _MM_HINT_* defines.
+
+All of the x86 CLMUL intrinsics have been implemented [Wikipedia](https://en.wikipedia.org/wiki/CLMUL_instruction_set) [Intel Intrinsics Guide](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#expand=682,682&othertechs=PCLMULQDQ).
+
 # Details
 
 ## Implementation of NEON intrinsics:
@@ -30,8 +38,6 @@ svml: add fallbacks on shorter functions to div/rem/hypot/erfc (#598) 9199002 @h
 ## x86 intrinsics
 
 features: GFNI needs <immintrin.h> 80a2e3d @rosbif
-
-### MMX
 
 ### SSE*
 
@@ -62,8 +68,6 @@ Add defines for AVX512VBMI 11c88e2 @rosbif
 avx512/permutexvar: add _mm512_{,mask_,maskz_}permutexvar_epi{8,16} _mm512_{,mask_,mask2_,maskz_}permutex2var_epi{8,16} intrinsics b341db7 35c0e5d @rosbif
 avx512/permutexvar: many AVX, SSE, NEON, PPC, and WASM implementations c2aa66b @rosbif
 avx512/permutexvar: add 128- and 256-bit intrinsics and translations 7ff4af6 @rosbif
-
-### GFNI 
 
 ### CLMUL
 
