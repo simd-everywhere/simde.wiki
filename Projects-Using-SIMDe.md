@@ -7,6 +7,7 @@ The following projects are known to use SIMDe:
  * [Surge](https://github.com/surge-synthesizer/surge) — an open source digital synthesizer
  * [Spoa](https://github.com/rvaser/spoa) ­— c++ implementation of the partial order alignment algorithm which is used to generate [consensus sequences](https://en.wikipedia.org/wiki/Consensus_sequence)
  * [pbcopper](https://github.com/PacificBiosciences/pbcopper) — The pbcopper library provides a suite of data structures, algorithms, and utilities for [PacBio](https://en.wikipedia.org/wiki/Pacific_Biosciences) C++ applications.
+ * [plink2](https://www.cog-genomics.org/plink/2.0/) — whole-genome association analysis toolset
 
 If you are using SIMDe, please add your project to the list.
 
