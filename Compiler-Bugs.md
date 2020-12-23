@@ -38,7 +38,8 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~94385~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94385) | ICE | [10 Regression] Internal compiler error for __builtin_convertvector + statement expr |
 | GCC | [~94488~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94488) | ICE | [AArch64] ICE on right shift of V2DImode by DImode shift |
 | GCC | [~96174~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=96174) | API missing / incorrect | AVX-512 functions missing when compiled without optimization |
-| Clang | [45541](https://bugs.llvm.org/show_bug.cgi?id=) | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
+| GCC | [98428](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98428) | ICE | ICE with omp simd loop + optimization |
+| Clang | [45541](https://bugs.llvm.org/show_bug.cgi?id=45541) | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int |
 | Clang | [45959](https://bugs.llvm.org/show_bug.cgi?id=45959) | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
 | Clang | [46770](https://bugs.llvm.org/show_bug.cgi?id=46770) | API missing / incorrect | [ppc] vec_sel variants missing |
