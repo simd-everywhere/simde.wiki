@@ -33,7 +33,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~95483~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95483) | API missing / incorrect | [i386] Missing SIMD functions. Fixed in GCC 11+.|
 | GCC | [95399](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95399) | API missing / incorrect | [ARM] 32/64-bit vcvtnq_* functions are missing |
 | GCC | [~96313~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=96313) | API missing / incorrect | [AArch64] vqmovun* return types should be unsigned. Fixed on GCC 8.5 onwards. |
-| GCC | [~94482~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94482) | Incorrect optimization | [8/9 Regression] Inserting into vector with optimization enabled on x86 generates incorrect result |
+| GCC | [~94482~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94482) | Incorrect optimization | [8/9 Regression] Inserting into vector with optimization enabled on x86 generates incorrect result. Fixed in GCC 10, will be fixed in GCC 8.5 and GCC 9.4. |
 | GCC | [~93557~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=93557) | Spurious warning | __builtin_convertvector doesn't mark input as used |
 | GCC | [~94385~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94385) | ICE | [10 Regression] Internal compiler error for __builtin_convertvector + statement expr |
 | GCC | [~94488~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94488) | ICE | [AArch64] ICE on right shift of V2DImode by DImode shift |
