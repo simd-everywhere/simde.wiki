@@ -46,7 +46,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [46844](https://bugs.llvm.org/show_bug.cgi?id=46844) | Incorrect optimization | [AArch64] incorrect results from vcvt* functions with negative inputs when optimization is enabled. Will be fixed for 64 bits in clang 12.0. |
 | Clang | [~46840~](https://bugs.llvm.org/show_bug.cgi?id=46840) | API missing / incorrect | [AArch64] vqmovun* return types should be unsigned. Will be fixed in clang 12.0 |
 | Clang | [~32827~](https://bugs.llvm.org/show_bug.cgi?id=32827) | API missing / incorrect | _mm_set_pd1 missing from emmintrin.h |
-| Clang | [44589](https://bugs.llvm.org/show_bug.cgi?id=44589) | Spurious warning | _mm_extract_pi16 and _mm_insert_pi16 warn with -Wvector-conversion |
+| Clang | [~44589~](https://bugs.llvm.org/show_bug.cgi?id=44589) | Spurious warning | _mm_extract_pi16 and _mm_insert_pi16 warn with -Wvector-conversion. Fixed in clang 11.0 |
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | ICE | Crash in WebAssembly Register Stackify with tot |
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
