@@ -49,6 +49,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [~32827~](https://bugs.llvm.org/show_bug.cgi?id=32827) | API missing / incorrect | _mm_set_pd1 missing from emmintrin.h |
 | Clang | [~44589~](https://bugs.llvm.org/show_bug.cgi?id=44589) | Spurious warning | _mm_extract_pi16 and _mm_insert_pi16 warn with -Wvector-conversion. Fixed in clang 11.0 |
 | Clang | [48257](https://bugs.llvm.org/show_bug.cgi?id=48257) | Spurious warning | vget_lane_p64 triggers -Wvector-conversion diagnostic |
+| Clang | [48591](https://bugs.llvm.org/show_bug.cgi?id=48591) | Code segfaults with -O1 -mavx2 |
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | ICE | Crash in WebAssembly Register Stackify with tot |
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
