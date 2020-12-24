@@ -35,7 +35,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~96313~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=96313) | API missing / incorrect | [AArch64] vqmovun* return types should be unsigned. Fixed on GCC 8.5 onwards. |
 | GCC | [~94482~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94482) | Incorrect optimization | [8/9 Regression] Inserting into vector with optimization enabled on x86 generates incorrect result. Fixed in GCC 10, will be fixed in GCC 8.5 and GCC 9.4. |
 | GCC | [~93557~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=93557) | Spurious warning | __builtin_convertvector doesn't mark input as used. Should be fixed as of GCC 9.3 and GCC 10.1  |
-| GCC | [~94385~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94385) | ICE | [10 Regression] Internal compiler error for __builtin_convertvector + statement expr |
+| GCC | [~94385~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94385) | ICE | [10 Regression] Internal compiler error for __builtin_convertvector + statement expr. Fixed in GCC 10.1. Latent bug in GCC 9 will be fixed in GCC 9.4. |
 | GCC | [~94488~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94488) | ICE | [AArch64] ICE on right shift of V2DImode by DImode shift |
 | GCC | [~96174~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=96174) | API missing / incorrect | AVX-512 functions missing when compiled without optimization |
 | GCC | [98428](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98428) | ICE | ICE with omp simd loop + optimization |
