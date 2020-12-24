@@ -43,7 +43,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int. Fixed in clang 11.0.|
 | Clang | [45959](https://bugs.llvm.org/show_bug.cgi?id=45959) | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
 | Clang | [46770](https://bugs.llvm.org/show_bug.cgi?id=46770) | API missing / incorrect | [ppc] vec_sel variants missing |
-| Clang | [46844](https://bugs.llvm.org/show_bug.cgi?id=46844) | Incorrect optimization | [AArch64] incorrect results from vcvt* functions with negative inputs when optimization is enabled |
+| Clang | [46844](https://bugs.llvm.org/show_bug.cgi?id=46844) | Incorrect optimization | [AArch64] incorrect results from vcvt* functions with negative inputs when optimization is enabled. Fixed for 64 bits in clang trunk. |
 | Clang | [46840](https://bugs.llvm.org/show_bug.cgi?id=46840) | API missing / incorrect | [AArch64] vqmovun* return types should be unsigned |
 | Clang | [~32827~](https://bugs.llvm.org/show_bug.cgi?id=32827) | API missing / incorrect | _mm_set_pd1 missing from emmintrin.h |
 | Clang | [44589](https://bugs.llvm.org/show_bug.cgi?id=44589) | Spurious warning | _mm_extract_pi16 and _mm_insert_pi16 warn with -Wvector-conversion |
