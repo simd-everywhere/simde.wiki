@@ -28,6 +28,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [95227](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95227) | Spurious warning | vec_extract doesn't mark input as used in C++ mode |
 | GCC | [95239](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95239) | Spurious warning | Unable to ignore -Wattribute-warning in macro |
 | GCC | [95421](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95421) | API missing / incorrect | [AArch64] Missing NEON functions documented on ARM's web site |
+| GCC | [95471](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95471) | API missing / incorrect | [ARMv8] vrndvq_f32 defined even when not supported by ARMv8 |
 | GCC | [95782](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95782) | ICE | [ppc64le] ICE in _cpp_pop_context |
 | GCC | [97016](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97016) | API missing / incorrect | _MM_CMPINT_ENUM type is missing |
 | GCC | [~95483~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95483) | API missing / incorrect | [i386] Missing SIMD functions. Fixed in GCC 11+.|
