@@ -8,7 +8,8 @@ if this change would be interesting/useful to them. For example, include the nam
 of the intrinsic/function in the summary so that users don't have to click through
 each commit themselves.
 
-# SIMDe 0.7-rc3
+# SIMDe 0.7.1
+
 # Summary
 
 # Details
@@ -36,7 +37,8 @@ each commit themselves.
 ## Testing with Docker/Podman & CI
 
 ## Misc
-***
+
+---
 
 Template for next time
 
