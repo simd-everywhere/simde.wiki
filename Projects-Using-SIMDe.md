@@ -6,6 +6,7 @@ The following projects are known to use SIMDe:
  * [MACS](https://github.com/macs3-project/MACS) — Model-based Analysis for ChIP-Seq
  * [MMseqs2](https://github.com/soedinglab/MMseqs2) — ultra fast and sensitive sequence search and clustering suite
  * [OBS Studio](https://obsproject.com/) — free and open source software for live streaming and screen recording 
+ * [parasail](https://github.com/jeffdaily/parasail) — Pairwise Sequence Alignment Library
  * [pbcopper](https://github.com/PacificBiosciences/pbcopper) — The pbcopper library provides a suite of data structures, algorithms, and utilities for [PacBio](https://en.wikipedia.org/wiki/Pacific_Biosciences) C++ applications.
  * [plink2](https://www.cog-genomics.org/plink/2.0/) — whole-genome association analysis toolset
  * [Spoa](https://github.com/rvaser/spoa) ­— c++ implementation of the partial order alignment algorithm which is used to generate [consensus sequences](https://en.wikipedia.org/wiki/Consensus_sequence)
