@@ -40,6 +40,8 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~94488~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94488) | ICE | [AArch64] ICE on right shift of V2DImode by DImode shift. Fixed in GCC 10.1, will be fixed in GCC 8.5 and 9.4. |
 | GCC | [~96174~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=96174) | API missing / incorrect | AVX-512 functions missing when compiled without optimization. Fixed in GCC 10.2 and will be fixed in GCC 9.4. |
 | GCC | [98428](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98428) | ICE | ICE with omp simd loop + optimization |
+| GCC | [~98521~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98521) | API missing / incorrect | [x86] _mm256_cmov_si256 XOP function is missing |
+| GCC | [97248](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97248) | ICE | [mips] unrecognizable insn when left shifting uint64 vector by scalar with MSA |
 | Clang | [45541](https://bugs.llvm.org/show_bug.cgi?id=45541) | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int. Fixed in clang 11.0.|
 | Clang | [45959](https://bugs.llvm.org/show_bug.cgi?id=45959) | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
@@ -49,11 +51,10 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [~32827~](https://bugs.llvm.org/show_bug.cgi?id=32827) | API missing / incorrect | _mm_set_pd1 missing from emmintrin.h |
 | Clang | [~44589~](https://bugs.llvm.org/show_bug.cgi?id=44589) | Spurious warning | _mm_extract_pi16 and _mm_insert_pi16 warn with -Wvector-conversion. Fixed in clang 11.0 |
 | Clang | [48257](https://bugs.llvm.org/show_bug.cgi?id=48257) | Spurious warning | vget_lane_p64 triggers -Wvector-conversion diagnostic |
-| Clang | [48591](https://bugs.llvm.org/show_bug.cgi?id=48591) | Incorrect optimization | Code segfaults with -O1 -mavx2 |
+| Clang | [48673](https://bugs.llvm.org/show_bug.cgi?id=48673) | API missing / incorrect | [x86] _mm_frcz_ss and _mm_frcz_sd should take two parameters |
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | ICE | Crash in WebAssembly Register Stackify with tot |
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
 | Emscripten | [10563](https://github.com/emscripten-core/emscripten/issues/10563) | ICE | emcc crashes with SIMD without optimization |
 | Emscripten | [~10651~](https://github.com/emscripten-core/emscripten/issues/10651) | API missing / incorrect | emscripten errors in wasm_simd128.h |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/ICC-generates-incorrect-code/m-p/1200078#M37424) | Incorrect optimization | ICC generates incorrect code for signed absolute difference |
-| GCC | [97248](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97248) | ICE | [mips] unrecognizable insn when left shifting uint64 vector by scalar with MSA |
