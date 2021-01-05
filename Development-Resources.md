@@ -14,7 +14,9 @@
 
 ## x86
 
-[Intel Intrinsics Guide](https://software.intel.com/en-us/forums/intel-c-compiler)
+ * [Intel Intrinsics Guide](https://software.intel.com/en-us/forums/intel-c-compiler)
+ * [AMD64 Architecture Programmer’s Manual](https://www.amd.com/system/files/TechDocs/40332.pdf)
+ * [New “Bulldozer” and “Piledriver” Instructions](https://developer.amd.com/wordpress/media/2012/10/New-Bulldozer-and-Piledriver-Instructions.pdf)
 
 ## POWER
 
