@@ -40,7 +40,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~94488~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94488) | ICE | [AArch64] ICE on right shift of V2DImode by DImode shift. Fixed in GCC 10.1, will be fixed in GCC 8.5 and 9.4. |
 | GCC | [~96174~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=96174) | API missing / incorrect | AVX-512 functions missing when compiled without optimization. Fixed in GCC 10.2 and will be fixed in GCC 9.4. |
 | GCC | [98428](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98428) | ICE | ICE with omp simd loop + optimization |
-| GCC | [~98521~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98521) | API missing / incorrect | [x86] _mm256_cmov_si256 XOP function is missing |
+| GCC | [~98521~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98521) | API missing / incorrect | [x86] _mm256_cmov_si256 XOP function is missing. Broken in GCC 10.2.1, fix in GCC 10.3|
 | GCC | [97248](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97248) | ICE | [mips] unrecognizable insn when left shifting uint64 vector by scalar with MSA |
 | Clang | [45541](https://bugs.llvm.org/show_bug.cgi?id=45541) | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int. Fixed in clang 11.0.|
