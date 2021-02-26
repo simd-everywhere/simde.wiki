@@ -8,80 +8,72 @@ if this change would be interesting/useful to them. For example, include the nam
 of the intrinsic/function in the summary so that users don't have to click through
 each commit themselves.
 
-# SIMDe 0.7.1
+# SIMDe 0.7.4
 
 # Summary
+- Minimum meson version is now 0.54
+- Initial support for [F16C](https://en.wikipedia.org/wiki/F16C)
+- Initial support for the E2K (Elbrus) architecture
 
 # Details
-- common: fix SIMDE_FLOAT64_C macro when SIMDE_FLOAT64_TYPE is defined 1d28a5d @rosbif
-- complex: split complex math out into separate header 0678336 @nemequ
-- diagnostic: silence a few -Weverything diagnostics on clang < 5 6f8d285 @nemequ
 
 ## Implementation of NEON intrinsics:
-- neon/ceq: implement vceq{s_f32,d_f64} f4f42dc @nemequ
-- neon/abd: trivial formatting fix 0b8c8ca @nemequ
-- neon/abd: add missing scalar functions 517a613 @nemequ
-- neon/abs: add vabsd_s64 4091e3e @nemequ
-- neon/abs: vabsd_s64 wasn't added to GCC until 9.1.0 52051cb @nemequ
-- neon/add: implement vaddd_s64 and vaddd_u64 03d4d1b @nemequ
-- neon/cagt: implement vcagt{s_f32,d_f64} 731cf71 @nemequ
-- neon/c{ge,gt,le,lt}: some improved 64-bit comparisons 97f4dfb @nemequ
-- neon/ext: work around bug in GCC prior to 9.0 0c29a5f @nemequ
-- neon/padd: vpadd_f32 was buggy in older clang versions 623cbf7 @nemequ
-- neon/rnd: add NaN and ties to test suite fa950a2 @nemequ
-- neon/rndm: initial implementation 5bf93ad @nemequ 
-- neon/rndn: initial implementation 2c624b5 @nemequ
-- neon/rndp: initial implementation 7f1f499 @nemequ
-- neon/uqadd: clang prior to 9 used incorrect types for the scalar funcs fa0eca0 @nemequ
-- neon/uzp1,neon/uzp2: change some dependencies from SSE to SSE2 c00a0e5 @rosbif
+- neon/ext: add `_mm_alignr_{,e}pi8` implementations 6d28f04 @nemequ
+- neon/rhadd: optimizations for rhaddq_xxx f730009 @aqrit
+- neon: test for MMX/SSE instead of x86 when choosing implementation 0366dab @nemequ
+- neon/abs: add SSE2 integer abs implementations 6396dc8 @aqrit
+
+## SVML
 
 ## x86 intrinsics
+- Fix native aliases for amd64-only functions f0e9755 @nemequ
+
+### MMX
 
 ### SSE*
-- sse: fix overflow handling for simde_mm_cvt_ss2si a4658d8 @mr-c
-- sse: add SIMDE_MM_{GET,SET}_FLUSH_ZERO_MODE 340bf13 @nemequ
-- sse, sse2: add range checks to several conversion functions c3d7abf @nemequ
-- sse2: update test for simde_mm_set1_epi32 8854ede @nemequ
-- sse2: fix armv7 NEON implementation for simde_mm_shufflehi_epi16 338dac0 @nemequ
-- sse2: change some dependencies from SSE to SSE2 c00a0e5 @rosbif
-- sse2: fix potentially unused variable in loadu functions f43bfed @nemequ
-- sse2: use void* for destinations of loadu functions 98c63ae @nemequ
-- sse4.1: check for SHUFFLE_VECTOR before using it in _mm_cvtepu32_epi64 cb73aec @nemequ
-- sse4.2: some improved 64-bit comparisons 97f4dfb @nemequ
+- sse2: workaround missing vcvtnq_s32_f32 on GCC e11258e @jpcima
+- sse2: fix incompatible argument in A32 impl. of _mm_cvtps_epi32 b5fbe39 @jpcima
+- ssse3: Add SSE2 integer abs implementation 2de8624 @aqrit
+- sse4.2: re-enable native `_mm_cmpgt_epi64` 7117c48 @aqrit
 
 ### AVX
-- avx: use void* for destinations of loadu functions 98c63ae @nemequ
+- avx: work around missing _mm256_{load,store}u_m128{,i,d} on LCC a3a39e2 @nemequ
+
+### AVX2
 
 ### AVX512
-- permutex2var: fix some signed/unsigned mismatch warnings 951caa1 @nemequ
-- avx512/s{r,l}li: the imm8 paramters should be unsigned ecc388d @nemequ
+- avx512/abs: add SSE2 implementation of _mm_abs_epi64 5c2f423 @aqrit
+- avx512/madd: fix arguments for native aliases ae545ce @nemequ
+- avx512: work around several bugs in older versions of clang e64231e @nemequ
+
+### GFNI 
 
 ### XOP
-- xop: initial implementation 6cc0cef @nemequ
-- xop: add a bunch of NEON implementations b602fbc @nemequ
-- xop: fix NEON implementation of simde_mm_maccsd_epi16 8d499b5 @nemequ
+
+### F16C
+- f16c: initial implementation 62c1087 @nemequ
 
 ## Testing with Docker/Podman & CI
-- docker: add gdb and valgrind to installed packages 4500040 @nemequ
-- ci: move icc build from Travis to GitHub Actions 712f01a @nemequ
-- gh-actions: run on pull requests 43e7053 @mr-c
-- drone: re-organize drone builds 73fe36a @nemequ
-- drone: adjust branch triggers 9eba966 @nemequ 
-- README: update CI information ca440ae @nemequ
-- circleci: add Circle CI 5d5350c @nemequ
-- circleci: actually build in 32-bit mode 4267926 @nemequ
-- cirrus: add Cirrus CI support 0212a07 @nemequ
-- cirrus: run asan/ubsan instead of just another GCC build a1c9f1d @nemequ
-- docker: allow for an optional persistent build directory 610fa3d @nemequ
-- gh-actions, semaphore: move GCC and clang builds to Semaphore 49d0d82 @nemequ
-- ci: disable ci/* builds for various providers 28f8775 @nemequ
-- travis: disable all builds 687851b @nemequ
+- gh-actions: add some bionic-era GCC builds ccdd24b @nemequ
+- gh-actions: add several clang builds e4b4646 @nemequ
+- drone: read testlog.txt if tests fail eb71d89 @nemequ
 
 ## Misc
-- cmake: don't explicitly list source files in the x86 directory 88c6f7e @nemequ 
-- meson: link to libm if available 251bc0d @nemequ
-- simde-align: allow alignment > 8 on MSVC ≥ 19.16 (VS 2017) 0968271 @jsbache
-- README: fix a couple of outdated links 6001182 @nemequ
+- testing: Require exact matches for abs functions 9085d94 @jpcima
+- test: replace 1e-##precision with to_slop functions 9adcc21 @nemequ
+- test: allow passing INT_MAX for precision for exact comparisons e903b7f @nemequ
+- Improve abs function performance on SSE/SSE2 093f6ee @jpcima
+- Upgrade Hedley to v15 0d070e1 @nemequ
+- detect-clang: fix version numbers for clang < 4.0 8a2c645 @nemequ
+- meson: require meson version 0.54 349da2b @makise-homura
+- e2k: Introduce E2K (Elbrus) architecture 093b2c5 @makise-homura
+- e2k, ppc: Make shifts unsigned 24ddeba @makise-homura
+- download-sde: be more tolerant of changes on Intel's web site 87bb927 @nemequ
+- align: add MCST LCC to compilers known to support `__alignof__` 38e3840 @nemequ
+- common: add an MCST LCC check for vector features. e38fe50 @nemequ
+- complex: fix checks for GCC C complex math support ad8c7e0 @nemequ
+- Fix SIMDe link in no-tests README 21f7a2a @maxbachmann
+
 ---
 
 Template for next time
@@ -107,6 +99,10 @@ Template for next time
 ### AVX512
 
 ### GFNI 
+
+### XOP
+
+### F16C
 
 ## Testing with Docker/Podman & CI
 
