@@ -19,7 +19,7 @@ each commit themselves.
 
 ## Implementation of NEON intrinsics:
 - neon/ext: add `_mm_alignr_{,e}pi8` implementations 6d28f04 @nemequ
-- neon/rhadd: optimizations for rhaddq_xxx f730009 @aqrit
+- neon/rhadd: optimizations for `rhaddq_xxx` f730009 @aqrit
 - neon: test for MMX/SSE instead of x86 when choosing implementation 0366dab @nemequ
 - neon/abs: add SSE2 integer abs implementations 6396dc8 @aqrit
 
@@ -31,18 +31,18 @@ each commit themselves.
 ### MMX
 
 ### SSE*
-- sse2: workaround missing vcvtnq_s32_f32 on GCC e11258e @jpcima
-- sse2: fix incompatible argument in A32 impl. of _mm_cvtps_epi32 b5fbe39 @jpcima
+- sse2: workaround missing `vcvtnq_s32_f32` on GCC e11258e @jpcima
+- sse2: fix incompatible argument in A32 impl. of `_mm_cvtps_epi32` b5fbe39 @jpcima
 - ssse3: Add SSE2 integer abs implementation 2de8624 @aqrit
 - sse4.2: re-enable native `_mm_cmpgt_epi64` 7117c48 @aqrit
 
 ### AVX
-- avx: work around missing _mm256_{load,store}u_m128{,i,d} on LCC a3a39e2 @nemequ
+- avx: work around missing `_mm256_{load,store}u_m128{,i,d}` on LCC a3a39e2 @nemequ
 
 ### AVX2
 
 ### AVX512
-- avx512/abs: add SSE2 implementation of _mm_abs_epi64 5c2f423 @aqrit
+- avx512/abs: add SSE2 implementation of `_mm_abs_epi64` 5c2f423 @aqrit
 - avx512/madd: fix arguments for native aliases ae545ce @nemequ
 - avx512: work around several bugs in older versions of clang e64231e @nemequ
 
