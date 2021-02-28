@@ -22,6 +22,10 @@
 
 The [AltiVec Technology Programming Interface Manual](https://www.nxp.com/files-static/32bit/doc/ref_manual/ALTIVECPIM.pdf) describes the original AltiVec (from 20 years ago).  There have been a several improvements made over the years, the best public documentation for *modern*  AltiVec/VSX I'm aware of is [IBM's XL C/C++ Compiler Reference](https://www.ibm.com/support/knowledgecenter/SSXVZZ_16.1.1/com.ibm.compilers.linux.doc/compiler.pdf?view=kc); specifically the "Vector built-in functions" section in Chapter 8.
 
+## z/Architecture
+
+The vector extensions for z/Arch are *very* similar to the ones for POWER, but more limited.  The best documentation I've found is [in the z/OS XL C/C++ Programming Guide](https://www.ibm.com/support/knowledgecenter/SSLTBW_2.1.0/com.ibm.zos.v2r1.cbcpx01/vectorbifsum.htm).
+
 ## WASM
 
 The most reliable source is probably [llvm's `wasm_simd128.h`](https://github.com/llvm/llvm-project/blob/master/clang/lib/Headers/wasm_simd128.h), but it doesn't really include documentation.  If you want more than a header, the [WebAssembly 128-bit packed SIMD Extension](https://github.com/WebAssembly/simd/blob/master/proposals/simd/SIMD.md) is probably your best bet, but be aware that it doesn't always *quite* correspond to what is in the header, so you'll want to check the header too.
