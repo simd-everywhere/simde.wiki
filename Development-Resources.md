@@ -22,6 +22,8 @@
 
 The [AltiVec Technology Programming Interface Manual](https://www.nxp.com/files-static/32bit/doc/ref_manual/ALTIVECPIM.pdf) describes the original AltiVec (from 20 years ago).  There have been a several improvements made over the years, the best public documentation for *modern*  AltiVec/VSX I'm aware of is [IBM's XL C/C++ Compiler Reference](https://www.ibm.com/support/knowledgecenter/SSXVZZ_16.1.1/com.ibm.compilers.linux.doc/compiler.pdf?view=kc); specifically the "Vector built-in functions" section in Chapter 8.
 
+To find out which version of the ISA a function was added in, you can use [this spreadsheet](https://docs.google.com/spreadsheets/d/1PuQNh3_KlKC41zfBJkjJTZjHBbooZMawFBHP8INeINI/edit).
+
 ## z/Architecture
 
 The vector extensions for z/Arch are *very* similar to the ones for POWER, but more limited.  The best documentation I've found is [in the z/OS XL C/C++ Programming Guide](https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.cbcpx01/vectorbifsum.htm).
