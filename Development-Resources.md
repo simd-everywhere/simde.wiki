@@ -24,7 +24,7 @@ The [AltiVec Technology Programming Interface Manual](https://www.nxp.com/files-
 
 ## z/Architecture
 
-The vector extensions for z/Arch are *very* similar to the ones for POWER, but more limited.  The best documentation I've found is [in the z/OS XL C/C++ Programming Guide](https://www.ibm.com/support/knowledgecenter/SSLTBW_2.1.0/com.ibm.zos.v2r1.cbcpx01/vectorbifsum.htm).
+The vector extensions for z/Arch are *very* similar to the ones for POWER, but more limited.  The best documentation I've found is [in the z/OS XL C/C++ Programming Guide](https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.cbcpx01/vectorbifsum.htm).
 
 ## WASM
 
