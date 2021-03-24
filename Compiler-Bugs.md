@@ -42,6 +42,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [98428](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98428) | |  | ICE | ICE with omp simd loop + optimization |
 | GCC | [~98521~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98521) | 10.2.1 | 10.3 | API missing / incorrect | [x86] _mm256_cmov_si256 XOP function is missing. |
 | GCC | [97248](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97248) | |  | ICE | [mips] unrecognizable insn when left shifting uint64 vector by scalar with MSA |
+| GCC | [99754](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=99754) | 12 |  | API missing / incorrect | [sse2] new _mm_loadu_si16 and _mm_loadu_si32 implemented incorrectly | Incorrect implementation |
 | Clang | [45541](https://bugs.llvm.org/show_bug.cgi?id=45541) | |  | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | |  | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int. Fixed in clang 11.0.|
 | Clang | [45959](https://bugs.llvm.org/show_bug.cgi?id=45959) | |  | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
@@ -53,6 +54,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [48257](https://bugs.llvm.org/show_bug.cgi?id=48257) | |  | Spurious warning | vget_lane_p64 triggers -Wvector-conversion diagnostic |
 | Clang | [48673](https://bugs.llvm.org/show_bug.cgi?id=48673) | |  | API missing / incorrect | [x86] _mm_frcz_ss and _mm_frcz_sd should take two parameters |
 | Clang | [48718](https://bugs.llvm.org/show_bug.cgi?id=48718) | |  | API missing / incorrect | NEON scalar comparison functions should return unsigned values |
+| Clang | [49716](https://bugs.llvm.org/show_bug.cgi?id=49716) | 7+ |  | clang segfault at -O2 in C mode |
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | |  | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | |  | ICE | Crash in WebAssembly Register Stackify with tot |
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | |  | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
