@@ -61,5 +61,8 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Emscripten | [10563](https://github.com/emscripten-core/emscripten/issues/10563) | |  | ICE | emcc crashes with SIMD without optimization |
 | Emscripten | [~10651~](https://github.com/emscripten-core/emscripten/issues/10651) | |  | API missing / incorrect | emscripten errors in wasm_simd128.h |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/ICC-generates-incorrect-code/m-p/1200078#M37424) | |  | Incorrect optimization | ICC generates incorrect code for signed absolute difference |
+| ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/builtin-expect-with-probability-unsupported-but-has-builtin/td-p/1275982) | | | False advertisement of feature | __builtin_expect_with_probability unsupported but __has_builtin claims otherwise |
+| ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/fallthrough-attribute-unsupported-contrary-to-icc-s-claims/td-p/1275977) | | | False advertisement of feature | fallthrough attribute unsupported, contrary to icc's claims |
+| ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/Internal-error-04010002-1671/td-p/1278117) | | | ICE | Internal error: 04010002_1671 |
 
 Note: some of the version number information may be incorrect or missing.  Sorry, it's a recent addition to the table.
