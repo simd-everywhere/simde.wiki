@@ -64,5 +64,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/builtin-expect-with-probability-unsupported-but-has-builtin/td-p/1275982) | | | False advertisement of feature | __builtin_expect_with_probability unsupported but __has_builtin claims otherwise |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/fallthrough-attribute-unsupported-contrary-to-icc-s-claims/td-p/1275977) | | | False advertisement of feature | fallthrough attribute unsupported, contrary to icc's claims |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/Internal-error-04010002-1671/td-p/1278117) | | | ICE | Internal error: 04010002_1671 |
+| NVC | [178421](https://forums.developer.nvidia.com/t/ice-from-operator-on-vector-extensions/178421) | 21.3 | | ICE | ICE from % operator on vector extensions |
+| NVC | [178428](https://forums.developer.nvidia.com/t/using-mm-cvtpd-epi32-results-in-compiler-error/178428) | 21.3 | | ICE | Using _mm_cvtpd_epi32 results in compiler error |
 
 Note: some of the version number information may be incorrect or missing.  Sorry, it's a recent addition to the table.
