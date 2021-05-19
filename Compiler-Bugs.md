@@ -58,14 +58,14 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | |  | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | |  | ICE | Crash in WebAssembly Register Stackify with tot |
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | |  | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
-| Emscripten | [10563](https://github.com/emscripten-core/emscripten/issues/10563) | |  | ICE | emcc crashes with SIMD without optimization |
+| Emscripten | [~10563~](https://github.com/emscripten-core/emscripten/issues/10563) | |  | ICE | emcc crashes with SIMD without optimization |
 | Emscripten | [~10651~](https://github.com/emscripten-core/emscripten/issues/10651) | |  | API missing / incorrect | emscripten errors in wasm_simd128.h |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/ICC-generates-incorrect-code/m-p/1200078#M37424) | |  | Incorrect optimization | ICC generates incorrect code for signed absolute difference |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/builtin-expect-with-probability-unsupported-but-has-builtin/td-p/1275982) | | | False advertisement of feature | __builtin_expect_with_probability unsupported but __has_builtin claims otherwise |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/fallthrough-attribute-unsupported-contrary-to-icc-s-claims/td-p/1275977) | | | False advertisement of feature | fallthrough attribute unsupported, contrary to icc's claims |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/Internal-error-04010002-1671/td-p/1278117) | | | ICE | Internal error: 04010002_1671 |
-| NVC | [178421](https://forums.developer.nvidia.com/t/ice-from-operator-on-vector-extensions/178421) | 21.3 | | ICE | ICE from % operator on vector extensions |
-| NVC | [178428](https://forums.developer.nvidia.com/t/using-mm-cvtpd-epi32-results-in-compiler-error/178428) | 21.3 | | ICE | Using _mm_cvtpd_epi32 results in compiler error |
-| NVC | [178431](https://forums.developer.nvidia.com/t/undefined-reference-to-builtin-ia32-palignr256-when-calling-mm256-alignr-epi8/178431) | 21.3 | | API missing/incorrect | Undefined reference to `__builtin_ia32_palignr256’ when calling _mm256_alignr_epi8 |
+| NVC | [30104](https://forums.developer.nvidia.com/t/ice-from-operator-on-vector-extensions/178421) | 21.3 | | ICE | ICE from % operator on vector extensions |
+| NVC | [30107](https://forums.developer.nvidia.com/t/using-mm-cvtpd-epi32-results-in-compiler-error/178428) | 21.3 | | ICE | Using _mm_cvtpd_epi32 results in compiler error |
+| NVC | [30106](https://forums.developer.nvidia.com/t/undefined-reference-to-builtin-ia32-palignr256-when-calling-mm256-alignr-epi8/178431) | 21.3 | | API missing/incorrect | Undefined reference to `__builtin_ia32_palignr256’ when calling _mm256_alignr_epi8 |
 
 Note: some of the version number information may be incorrect or missing.  Sorry, it's a recent addition to the table.
