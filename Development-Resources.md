@@ -40,7 +40,7 @@ The most reliable source is probably [llvm's `wasm_simd128.h`](https://github.co
 
 ## OpenMP SIMD
 
- * [Explicit Vector Programming with OpenMP 4.0 SIMD Extensions](http://primeurmagazine.com/repository/PrimeurMagazine-AE-PR-12-14-32.pdf) (tutorial)
+ * [Explicit Vector Programming with OpenMP 4.0 SIMD Extensions](https://web.archive.org/web/20190819075803/http://www.primeurmagazine.com/repository/PrimeurMagazine-AE-PR-12-14-32.pdf) (tutorial)
  * [OpenMP SIMD Directives](https://www.openmp.org/spec-html/5.0/openmpsu42.html) (reference)
 
 ## GCC-Style Vector Extensions
