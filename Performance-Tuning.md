@@ -87,3 +87,9 @@ Note that this mode only applies to functions where rounding is not the *primary
 ### `SIMDE_FAST_CONVERSION_RANGE`
 
 For functions which convert from floating-point to integer types, there can be differences between platforms regarding how out-of-range values are handled.  For example, if you're converting from 32-bit floats to 32-bit ints, how values outside of [`INT32_MIN`, `INT32_MAX`] are handled can vary; maybe on one platform out-of-range values return 0, whereas on others they are saturated.  `SIMDE_FAST_CONVERSION_RANGE` allows SIMDe to ignore these differences.
+
+It's worth noting that out-of-range conversions are undefined behavior in C, per § 6.3.1.4 of the standard:
+
+> When a finite value of real floating type is converted to an integer type other than `_Bool`, the fractional part is discarded (i.e., the value is truncated toward zero). If the value of the integral part cannot be represented by the integer type, the behavior is undefined.
+
+The SIMD APIs which SIMDe provides, however, were originally intended to be hardware-specific so out-of-range conversions are defined by the hardware, and SIMDe has to honor that.
