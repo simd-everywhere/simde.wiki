@@ -49,14 +49,12 @@ In my experience, most software doesn't really handle `NaN`s, or "handles" them 
 
 Different platforms tend to have roughly equivalent functions which handle `NaN` very differently.  For example, consider the x86 [`_mm_min_ps`](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#text=_mm_min_ps&expand=3763) function and [`vminq_f32`](https://developer.arm.com/architectures/instruction-sets/simd-isas/neon/intrinsics?search=vminq_f32).  These functions are both intended to return the minimum of two values, but if one of those values is `NaN` they behave differently:
 
-```
 |  a   |  b   | `_mm_min_ps` | `vminq_f32` |
 | ---- | ---- | ------------ | ----------- |
 | Real | Real |         Real |        Real |
 | Real | NaN  |          NaN |         NaN |
 | NaN  | Real |         Real |         NaN |
 | NaN  | NaN  |          NaN |         NaN |
-```
 
 In SIMDe, that means that we can't normally implement `_mm_min_ps` using `vminq_f32`; we have to do something like `vec_sel(b, a, vec_cmpgt(b, a))`.  On the NEON side we can't use `_mm_min_ps` to implement `vminq_f32`; we have to do something like `_mm_blendv_ps(_mm_set1_ps(NaN), _mm_min_ps(a, b), _mm_cmpord_ps(a, b))`.
 
@@ -92,4 +90,4 @@ It's worth noting that out-of-range conversions are undefined behavior in C, per
 
 > When a finite value of real floating type is converted to an integer type other than `_Bool`, the fractional part is discarded (i.e., the value is truncated toward zero). If the value of the integral part cannot be represented by the integer type, the behavior is undefined.
 
-The SIMD APIs which SIMDe provides, however, were originally intended to be hardware-specific so out-of-range conversions are defined by the hardware, and SIMDe has to honor that.
+The SIMD APIs which SIMDe provides, however, were originally intended to be hardware-specific so out-of-range conversions are defined by the hardware, and SIMDe has to honor that.  However, most applications do not rely on out-of-range conversions, and it should generally be pretty safe to enable this.
