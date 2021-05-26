@@ -43,6 +43,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~98521~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98521) | 10.2.1 | 10.3 | API missing / incorrect | [x86] _mm256_cmov_si256 XOP function is missing. |
 | GCC | [97248](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97248) | |  | ICE | [mips] unrecognizable insn when left shifting uint64 vector by scalar with MSA |
 | GCC | [99754](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=99754) | 12 |  | API missing / incorrect | [sse2] new _mm_loadu_si16 and _mm_loadu_si32 implemented incorrectly | Incorrect implementation |
+| GCC | [100760](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100760) | 10.2 | | ICE | [mips + msa] ICE: maximum number of generated reload insns per insn achieved |
 | Clang | [45541](https://bugs.llvm.org/show_bug.cgi?id=45541) | |  | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | |  | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int. Fixed in clang 11.0.|
 | Clang | [45959](https://bugs.llvm.org/show_bug.cgi?id=45959) | |  | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
