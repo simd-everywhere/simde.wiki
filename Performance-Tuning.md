@@ -91,3 +91,11 @@ It's worth noting that out-of-range conversions are undefined behavior in C, per
 > When a finite value of real floating type is converted to an integer type other than `_Bool`, the fractional part is discarded (i.e., the value is truncated toward zero). If the value of the integral part cannot be represented by the integer type, the behavior is undefined.
 
 The SIMD APIs which SIMDe provides, however, were originally intended to be hardware-specific so out-of-range conversions are defined by the hardware, and SIMDe has to honor that.  However, most applications do not rely on out-of-range conversions, and it should generally be pretty safe to enable this.
+
+## Finding Performance Problems
+
+Not all of the implementations in SIMDe as are as well-optimized as they could be.  While our goal is to make sure that *every* function in SIMDe is as fast as we can make it on every platform, the reality is that SIMDe is enormous and our resources are limited, which means we have to focus our efforts.  To that end, if you have real-world code using SIMDe on any target, any data you have about where in SIMDe your code is spending time would be extremely valuable to us.
+
+Profiling tools and usage will vary by platform, but we'll take whatever we can get.  If you'd like to add a section (or link) below on gathering profiling data on a specific platform or using a specific tool, please feel free.
+
+Since SIMDe inlines everything by default, getting good profiling data can be a bit tricky.  However, definining [`SIMDE_NO_INLINE`](https://github.com/simd-everywhere/simde/blob/d9260dc441b487f80db4b1b58dd49cee5ba1cfa1/simde/simde-common.h#L389-L393) prior to including SIMDe (for example, by adding `-DSIMDE_NO_INLINE` to your `CFLAGS` or `CXXFLAGS` environment variable(s)) will change this to never inline.  It will be a big performance hit so you should never do it in production, but it can be invaluable for profiling!
