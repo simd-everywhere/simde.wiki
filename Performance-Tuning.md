@@ -99,3 +99,13 @@ Not all of the implementations in SIMDe as are as well-optimized as they could b
 Profiling tools and usage will vary by platform, but we'll take whatever we can get.  If you'd like to add a section (or link) below on gathering profiling data on a specific platform or using a specific tool, please feel free.
 
 Since SIMDe inlines everything by default, getting good profiling data can be a bit tricky.  However, definining [`SIMDE_NO_INLINE`](https://github.com/simd-everywhere/simde/blob/d9260dc441b487f80db4b1b58dd49cee5ba1cfa1/simde/simde-common.h#L389-L393) prior to including SIMDe (for example, by adding `-DSIMDE_NO_INLINE` to your `CFLAGS` or `CXXFLAGS` environment variable(s)) will change this to never inline.  It will be a big performance hit so you should never do it in production, but it can be invaluable for profiling!
+
+### WebAssembly
+
+To figure out exactly what is slow, we use [V8's built-in sampling profiler](https://v8.dev/docs/profile).
+
+We also need to [enable debug information](https://emscripten.org/docs/porting/Debugging.html#debug-information) to get function names (pass `-g` to the compiler), and also turn of SIMDe's inlining declarations (using `-DSIMDE_NO_INLINE`) so that we can see which intrinsics spend the most time.
+
+Run benchmarks using `d8 --prof Test.js`, which generates a `v8.log` in the current working directory.
+
+Next, [process the generated output](https://v8.dev/docs/profile#process-the-generated-output) using `tools/linux-tick-processor v8.log`.
