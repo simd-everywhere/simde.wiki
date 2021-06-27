@@ -61,6 +61,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [49716](https://bugs.llvm.org/show_bug.cgi?id=49716) | 7+ |  | clang segfault at -O2 in C mode |
 | Clang | [50893](https://bugs.llvm.org/show_bug.cgi?id=50893) | 11.0 |  | ICE | Compiler error when converting from vector of 2x32 to 2x64-bit int on POWER7 |
 | Clang | [50901](https://bugs.llvm.org/show_bug.cgi?id=50901) | 11.0 |  | ICE | [power7] error in backend: Cannot select v16i8 = PPCISD::SCALAR_TO_VECTOR_PERMUTED |
+| Clang | [50905](https://bugs.llvm.org/show_bug.cgi?id=50905) | 11.0 |  | Perf | slow code for absolute value of int8 x 16 vector on POWER9 at -O3 |
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | |  | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | |  | ICE | Crash in WebAssembly Register Stackify with tot |
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | |  | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
