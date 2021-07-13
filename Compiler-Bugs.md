@@ -58,7 +58,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [48257](https://bugs.llvm.org/show_bug.cgi?id=48257) | |  | Spurious warning | vget_lane_p64 triggers -Wvector-conversion diagnostic |
 | Clang | [48673](https://bugs.llvm.org/show_bug.cgi?id=48673) | |  | API missing / incorrect | [x86] _mm_frcz_ss and _mm_frcz_sd should take two parameters |
 | Clang | [48718](https://bugs.llvm.org/show_bug.cgi?id=48718) | |  | API missing / incorrect | NEON scalar comparison functions should return unsigned values |
-| Clang | [49716](https://bugs.llvm.org/show_bug.cgi?id=49716) | 7+ |  | clang segfault at -O2 in C mode |
+| Clang | ~[49716](https://bugs.llvm.org/show_bug.cgi?id=49716)~ | 7+ | | ICE | clang segfault at -O2 in C mode |
 | Clang | [50893](https://bugs.llvm.org/show_bug.cgi?id=50893) | 11.0 |  | ICE | Compiler error when converting from vector of 2x32 to 2x64-bit int on POWER7 |
 | Clang | [50901](https://bugs.llvm.org/show_bug.cgi?id=50901) | 11.0 |  | ICE | [power7] error in backend: Cannot select v16i8 = PPCISD::SCALAR_TO_VECTOR_PERMUTED |
 | Clang | [50905](https://bugs.llvm.org/show_bug.cgi?id=50905) | 11.0 |  | Perf | slow code for absolute value of int8 x 16 vector on POWER9 at -O3 |
@@ -68,6 +68,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | |  | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
 | Emscripten | [~10563~](https://github.com/emscripten-core/emscripten/issues/10563) | |  | ICE | emcc crashes with SIMD without optimization |
 | Emscripten | [~10651~](https://github.com/emscripten-core/emscripten/issues/10651) | |  | API missing / incorrect | emscripten errors in wasm_simd128.h |
+| Emscripten | [14629](https://github.com/emscripten-core/emscripten/issues/14629) | |  | ICE | UNREACHABLE executed at …/binaryen/src/wasm-interpreter.h:503! |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/ICC-generates-incorrect-code/m-p/1200078#M37424) | |  | Incorrect optimization | ICC generates incorrect code for signed absolute difference |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/builtin-expect-with-probability-unsupported-but-has-builtin/td-p/1275982) | | | False advertisement of feature | __builtin_expect_with_probability unsupported but __has_builtin claims otherwise |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/fallthrough-attribute-unsupported-contrary-to-icc-s-claims/td-p/1275977) | | | False advertisement of feature | fallthrough attribute unsupported, contrary to icc's claims |
