@@ -34,7 +34,7 @@ The most reliable source is probably [llvm's `wasm_simd128.h`](https://github.co
 
 ## MIPS
 
-[MIPS SIMD](https://www.mips.com/products/architectures/ase/simd/) has references for the SIMD ISA extensions for both 32 and 64 bit MIPS.
+[MIPS SIMD](https://www.mips.com/products/architectures/ase/simd/) has references for the SIMD ISA extensions for both 32 and 64 bit MIPS.  The instruction names correspond closely to the names of the [intrinsics](https://gcc.gnu.org/onlinedocs/gcc/MIPS-SIMD-Architecture-Built-in-Functions.html).
 
 # Partly Portable
 
