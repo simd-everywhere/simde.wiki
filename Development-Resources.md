@@ -20,9 +20,9 @@
 
 ## POWER
 
-The [AltiVec Technology Programming Interface Manual](https://www.nxp.com/files-static/32bit/doc/ref_manual/ALTIVECPIM.pdf) describes the original AltiVec (from 20 years ago).  There have been a several improvements made over the years, the best public documentation for *modern*  AltiVec/VSX I'm aware of is [IBM's XL C/C++ Compiler Reference](https://www.ibm.com/support/knowledgecenter/SSXVZZ_16.1.1/com.ibm.compilers.linux.doc/compiler.pdf?view=kc); specifically the "Vector built-in functions" section in Chapter 8.
+The best documentation I'm aware of right now is the [Power Vector Intrinsic Programming Reference](http://cdn.openpowerfoundation.org/wp-content/uploads/resources/Intrinsics-Reference/content/VIPR.reference.vecfns.html).  It doesn't show when various functions were added; for that information, see [this spreadsheet](https://docs.google.com/spreadsheets/d/1PuQNh3_KlKC41zfBJkjJTZjHBbooZMawFBHP8INeINI/edit).
 
-To find out which version of the ISA a function was added in, you can use [this spreadsheet](https://docs.google.com/spreadsheets/d/1PuQNh3_KlKC41zfBJkjJTZjHBbooZMawFBHP8INeINI/edit).
+The [AltiVec Technology Programming Interface Manual](https://www.nxp.com/files-static/32bit/doc/ref_manual/ALTIVECPIM.pdf) describes the original AltiVec (from 20 years ago), so it doesn't have everything, but it's great if you're a visual learner since there are a lot of diagrams.  [IBM's XL C/C++ Compiler Reference](https://www.ibm.com/support/knowledgecenter/SSXVZZ_16.1.1/com.ibm.compilers.linux.doc/compiler.pdf?view=kc), specifically the "Vector built-in functions" section in Chapter 8, can also be useful.
 
 ## z/Architecture
 
