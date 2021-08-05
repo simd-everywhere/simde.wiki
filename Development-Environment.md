@@ -106,6 +106,13 @@ If you need something a bit faster, Debian offers excellent support for cross-co
 
 Once all that is done, just set CC/CXX to the relevant compiler when configuring.  For example, `CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ meson ..` and everything should just work.
 
+Alternatively, you can use one of the cross-files checked into  `docker/cross-files`. For example:
+
+```
+meson setup builddir --cross-file docker/cross-files/aarch64-gcc-10.cross
+meson test -C builddir
+```
+
 Note that you can also use this technique for other architectures.
 
 #### CI
