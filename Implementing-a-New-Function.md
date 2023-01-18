@@ -23,27 +23,29 @@ test_simde_mm256_xxx_epi32(SIMDE_MUNIT_TEST_ARGS) {
   (void) data;
 
   const struct {
-    simde__m256i a;
-    simde__m256i b;
-    simde__m256i r;
+    int8_t a[32];
+    int8_t b[32];
+    int8_t r[32];
   } test_vec[8] = {
 
   };
 
   printf("\n");
   for (size_t i = 0 ; i < (sizeof(test_vec) / (sizeof(test_vec[0]))) ; i++) {
-    simde__m256i a = simde_test_x86_random_i32x8();
-    simde_test_x86_write_i32x8(8, a, SIMDE_TEST_VEC_POS_FIRST);
-    simde__m256i b = simde_test_x86_random_i32x8();
-    simde_test_x86_write_i32x8(8, b, SIMDE_TEST_VEC_POS_MIDDLE);
+    simde__m256i a = simde_test_x86_random_i8x32();
+    simde__m256i b = simde_test_x86_random_i8x32();
     simde__m256i r = simde_mm256_xxx_epi32(a, b);
-    simde_test_x86_write_i32x8(8, r, SIMDE_TEST_VEC_POS_LAST);
+    simde_test_x86_write_i8x32(2, a, SIMDE_TEST_VEC_POS_FIRST);
+    simde_test_x86_write_i8x32(2, b, SIMDE_TEST_VEC_POS_MIDDLE);
+    simde_test_x86_write_i8x32(2, r, SIMDE_TEST_VEC_POS_LAST);
   }
   return 1;
 
   for (size_t i = 0 ; i < (sizeof(test_vec) / sizeof(test_vec[0])); i++) {
-    simde__m256i r = simde_mm256_xxx_epi32(test_vec[i].a, test_vec[i].b);
-    simde_assert_m256i_i32(r, ==, test_vec[i].r);
+    simde__m256i a = simde_x_mm256_loadu_epi8(test_vec[i].a);                   
+    simde__m256i b = simde_x_mm256_loadu_epi8(test_vec[i].b);
+    simde__m256i r = simde_mm256_xxx_epi32(a, b);
+    simde_test_x86_assert_equal_i8x32(r, simde_x_mm256_loadu_epi8(test_vec[i].r));
   }
 
   return 0;
