@@ -32,22 +32,12 @@ test_simde_mm256_xxx_epi32(SIMDE_MUNIT_TEST_ARGS) {
 
   printf("\n");
   for (size_t i = 0 ; i < (sizeof(test_vec) / (sizeof(test_vec[0]))) ; i++) {
-    simde__m256i a, b, r;
-
-    munit_rand_memory(sizeof(a), (uint8_t*) &a);
-    munit_rand_memory(sizeof(b), (uint8_t*) &b);
-
-    r = simde_mm256_xxx_epi32(a, b);
-
-    printf("    { simde_mm256_set_epi32(INT32_C(%11d), INT32_C(%11d), INT32_C(%11d), INT32_C(%11d),\n"
-           "                            INT32_C(%11d), INT32_C(%11d), INT32_C(%11d), INT32_C(%11d)),\n",
-           a.i32[7], a.i32[6], a.i32[5], a.i32[4], a.i32[3], a.i32[2], a.i32[1], a.i32[0]);
-    printf("      simde_mm256_set_epi32(INT32_C(%11d), INT32_C(%11d), INT32_C(%11d), INT32_C(%11d),\n"
-           "                            INT32_C(%11d), INT32_C(%11d), INT32_C(%11d), INT32_C(%11d)),\n",
-           b.i32[7], b.i32[6], b.i32[5], b.i32[4], b.i32[3], b.i32[2], b.i32[1], b.i32[0]);
-    printf("      simde_mm256_set_epi32(INT32_C(%11d), INT32_C(%11d), INT32_C(%11d), INT32_C(%11d),\n"
-           "                            INT32_C(%11d), INT32_C(%11d), INT32_C(%11d), INT32_C(%11d)) },\n",
-           r.i32[7], r.i32[6], r.i32[5], r.i32[4], r.i32[3], r.i32[2], r.i32[1], r.i32[0]);
+    simde__m256i a = simde_test_x86_random_i32x8();
+    simde_test_x86_write_i32x8(8, a, SIMDE_TEST_VEC_POS_FIRST);
+    simde__m256i b = simde_test_x86_random_i32x8();
+    simde_test_x86_write_i32x8(8, b, SIMDE_TEST_VEC_POS_MIDDLE);
+    simde__m256i r = simde_mm256_xxx_epi32(a, b);
+    simde_test_x86_write_i32x8(8, r, SIMDE_TEST_VEC_POS_LAST);
   }
   return 1;
 
