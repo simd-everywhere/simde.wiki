@@ -17,8 +17,8 @@ All functions in SIMDe require at least one test case; patches missing a test wi
 Here is what that function looks like at the time this document was written:
 
 ```c
-static MunitResult
-test_simde_mm256_xxx_epi32(const MunitParameter params[], void* data) {
+static int
+test_simde_mm256_xxx_epi32(SIMDE_MUNIT_TEST_ARGS) {
   (void) params;
   (void) data;
 
@@ -49,25 +49,25 @@ test_simde_mm256_xxx_epi32(const MunitParameter params[], void* data) {
            "                            INT32_C(%11d), INT32_C(%11d), INT32_C(%11d), INT32_C(%11d)) },\n",
            r.i32[7], r.i32[6], r.i32[5], r.i32[4], r.i32[3], r.i32[2], r.i32[1], r.i32[0]);
   }
-  return MUNIT_FAIL;
+  return 1;
 
   for (size_t i = 0 ; i < (sizeof(test_vec) / sizeof(test_vec[0])); i++) {
     simde__m256i r = simde_mm256_xxx_epi32(test_vec[i].a, test_vec[i].b);
     simde_assert_m256i_i32(r, ==, test_vec[i].r);
   }
 
-  return MUNIT_OK;
+  return 0;
 }
 ```
 
 Copy the code into the file with all the other test cases for the ISA extension you're working on; in this case, it's [`test/x86/avx2.c`](https://github.com/nemequ/simde/blob/master/test/x86/avx2.c) and change the name to reflect the function you're working on, which is `test_simde_mm256_xxx_epi32` for this example.  Don't forget to also change the function calls in the body of the function; you can usually just to a find and replace in the file to replace "xxx" with whatever you need ("add") in this case.
 
-You'll also need to tell the test runner about the function; at the end of the file, there is an array called `test_suite_tests`, just add an entry to that:
+You'll also need to tell the test runner about the function; at the end of the file, there is a list of macro calls `SIMDE_TEST_FUNC_LIST_BEGIN`, just add an entry to that:
 
 ```c
-static MunitTest test_suite_tests[] = {
+SIMDE_TEST_FUNC_LIST_BEGIN
   /* ... */
-  TEST_FUNC(mm256_add_epi32),
+  SIMDE_TEST_FUNC_LIST_ENTRY(mm256_add_epi32),
   /* ... */
 ```
 
@@ -126,7 +126,7 @@ Most of the test function is currently not actually used for testing, but rather
                             INT32_C( -918134223), INT32_C( -903073064), INT32_C( 2006341908), INT32_C( -588122264)) }
 ```
 
-Go ahead and copy that, and paste it right into the empty `test_vector` array near the beginning of the function.  Then you can get rid of all the code to generate the test vector, which is everything from the `printf("\n");` to the `return MUNIT_FAIL;`.
+Go ahead and copy that, and paste it right into the empty `test_vector` array near the beginning of the function.  Then you can get rid of all the code to generate the test vector, which is everything from the `printf("\n");` to the `return 1;`.
 
 Now you're done with the test, and you can get on with the implementation.
 
