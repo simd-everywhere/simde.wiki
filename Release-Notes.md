@@ -59,21 +59,23 @@ each commit themselves.
 - drone: read testlog.txt if tests fail eb71d89 @nemequ
 
 ## Misc
-- testing: Require exact matches for abs functions 9085d94 @jpcima
-- test: replace 1e-##precision with to_slop functions 9adcc21 @nemequ
-- test: allow passing INT_MAX for precision for exact comparisons e903b7f @nemequ
 - Improve abs function performance on SSE/SSE2 093f6ee @jpcima
 - Upgrade Hedley to v15 0d070e1 @nemequ
 - detect-clang: fix version numbers for clang < 4.0 8a2c645 @nemequ
-- meson: require meson version 0.54 349da2b @makise-homura
 - e2k: Introduce E2K (Elbrus) architecture 093b2c5 @makise-homura
 - e2k, ppc: Make shifts unsigned 24ddeba @makise-homura
-- download-sde: be more tolerant of changes on Intel's web site 87bb927 @nemequ
 - align: add MCST LCC to compilers known to support `__alignof__` 38e3840 @nemequ
 - common: add an MCST LCC check for vector features. e38fe50 @nemequ
 - complex: fix checks for GCC C complex math support ad8c7e0 @nemequ
 - Fix SIMDe link in no-tests README 21f7a2a @maxbachmann
-
+### Testing
+- download-sde: be more tolerant of changes on Intel's web site 87bb927 @nemequ
+- meson: require meson version 0.54 349da2b @makise-homura
+- testing: Require exact matches for abs functions 9085d94 @jpcima
+- test: replace 1e-##precision with to_slop functions 9adcc21 @nemequ
+- test: allow passing INT_MAX for precision for exact comparisons e903b7f @nemequ
+### CI
+- gh-actions: add some bionic-era GCC builds. ccdd24b @nemequ
 ---
 
 Template for next time
