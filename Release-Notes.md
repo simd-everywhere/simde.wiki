@@ -23,213 +23,204 @@ each commit themselves.
 ## Implementation of Arm intrinsics
 
 ### NEON
-- neon/ext: add `_mm_alignr_{,e}pi8` implementations 6d28f04 @nemequ
-- neon/rhadd: optimizations for `rhaddq_xxx` f730009 @aqrit
-- neon: test for MMX/SSE instead of x86 when choosing implementation 0366dab @nemequ
-- neon/abs: add SSE2 integer abs implementations 6396dc8 @aqrit
-- neon/shr_n: fix variable name in GFNI implementation of vshrq_n_s8 e751352 @nemequ
-- neon/sqadd: initial implementation eab9d99 @Glitch18
-- neon/cvt: don't use vec_ctsl on POWER 8f9582a @nemequ
-- neon/cvt, simd128: fix compiler errors on PPC 965e68e @nemequ
-- neon/sqadd: work around bug in older clang < 9 1c0dabf @nemequ
-- neon/cvt: add __builtin_convertvector implementations d06ea5b @nemequ
-- neon/xar: initial implementation 50cd8af @Glitch18
-- neon/bcax: initial implementation 96ce481 @Glitch18
-- neon/bcax: Adds WASM and SSE2 implementations 0ed3dea @Glitch18
-- neon/cmla, neon/cmla_rot{90,180,270}: check compiler versions e98152f @nemequ
-- neon/cmla, neon/cmla_rot{90,180,270}, neon/fma: initial implementation 2aff4f9 @Glitch18
-- neon/cmla, neon/cmla_rot{90,180,270}: CMLA requires armv8.3+ 280faae @nemequ
-- neon/fma: add more extensive feature checking e541dd1 @nemequ
-- neon/rndi, sse2: work around several functions missing in GCC 0b6a9c1 @nemequ
-- neon/cnt: add x86 implementations of vcntq_s8 a558d6d @nemequ
-- neon/cge: implement remaining functions in CGE family f3ad0d4 @Glitch18
-- neon/recpe: add some additional implementations stolen from SSE eb18b7c @nemequ
-- neon/recpe: recpe_f32 and recpe_f64, native and portable 629d129 @ngzhian
-- neon/vld2_u8: native and portable implementation 85d2ed2 @ngzhian
-- neon/recpe: Remove duplicate code and fix copyright year 5a27732 @ngzhian
-- neon/recps: recps/recpsq for native and portable e8a8a09 @ngzhian
-- neon/rsqrte: vrsqrte_f32 and vrsqrteq_f32 on native and portable 8781eb6 @ngzhian
-- neon/{min,max}nm: use simde_math_* prefixed min/max functions c1607d2 @nemequ
-- neon/ld{2,3,4}: silence false positive diagnostic on GCC 7 3f737a3 @nemequ
-- neon/st2: vst2(q) f32 s8 s16 s32 u8 u16 u32 1e38dcb @ngzhian
-- neon/vld2: vld2_{u16,u32} and vld2q_{u8,u16,u32,f32} b43d434 @ngzhian
-- neon/fma_n: initial implementation 06d5a62 @nemequ
-- neon/rsqrte: use vmls for fallbacks. 990b458 @nemequ
-- neon/fma: add a couple x86 and PPC implementations 7a2860b @nemequ
-- neon/mls: add _mm_fnmadd_* implementations of vmls*_f* 70e0c20 @nemequ
-- neon/rsqrts: vrsqrts_f32 and vrsqrtsq_f32 native and portable de8c592 @ngzhian
-- neon: replace some more abs/labs/llabs usage with simde_math_* versions c59853a @nemequ
-- neon/cvt: cast result of float/double comparison dc215cd @ngzhian
-- neon/shrn_n: s16 s32 s64 u16 u32 u64 portable and native 8810cdd @ngzhian
+- aarch64 + clang-1[345] fix for "implicit conversion changes signedness" a22c3cc @mr-c
+- neon: Implement f16 types 21496f6 @Glitch18
 - neon: port additional code to new style 1c744fd @nemequ
-- neon/types: reverse logic for SIMDE_ARM_NEON_FORCE_NATIVE_TYPES 7776a8c @nemequ
-- neon/types: use vector extensions for public types when available 790e263 @nemequ
+- neon: replace some more abs/labs/llabs usage with simde_math_* versions c59853a @nemequ
 - neon: refactor to use different types on all targets c17957a @nemequ
-- neon/{min,max}nm: add some headers for -ffast-math ebe5c7d @nemequ
-- neon/vmovq: define vmovq_n as aliases for vdup_n ff7472b @ngzhian
-- neon/vdup: vdupq_lane_f32 native and portable e2ae5dc @ngzhian
-- neon/ld1_dup: split from ld1, dup_n fallbacks, WASM implementations 4c586e0 @nemequ
-- neon/vld1q_dup: native and portable implementations 650d531 @ngzhian
-- neon/get_low: use __builtin_shufflevector if available ea3f75e @ngzhian
-- neon/get_high: add __builtin_shufflevector optimizations 4003afa @ngzhian
-- neon/cgez: complete implementation of CGEZ family 6d86a20 @Glitch18
+- neon/abd: add much better implementations c3ddbbe @nemequ
 - neon/abd: Wasm SIMD implementation 220db33 @ngzhian
-- neon/ext: add __builtin_shufflevector implementation de8fe89 @ngzhian
-- neon/ld1: add Wasm SIMD implementation a79bc15 @ngzhian
-- neon/ld2: apply optimizations from previous commit to other extensions 078bb00 @nemequ
-- neon/ld2: Wasm optimizations 3b3014f @ngzhian
-- neon/mls_n: initial implementation 042c6eb @nemequ
-- neon/shrn_n: Wasm SIMD optimizations 40b4549 @ngzhian
-- neon/dot_lane: correct implementations of dot_lane functions 4a9ca8a @Glitch18
-- neon/st2,st1: use zip + st1 to implement st2 7929406 @ngzhian
-- neon/dup_n: replace remaining functions with dup_n implementations 27a13b0 @nemequ
-- neon/dup_lane: use dup_n 2b4a009 @ngzhian
-- neon/dup_lane: add shuffle-based implementations 014ee00 @nemequ
-- neon/cvt: add out-of-range and NaN tests 7d0e2ac @nemequ
-- neon/dot_lane: add remaining implementation 3f1c1fa @Glitch18
-- neon/recps: Use vector ops instead of relying on autovec 7e420a1 @ngzhian
-- neon/qrshrun_n: native and portable implementations d5e805b @ngzhian
-- neon/rshrn_n: native and portable implementations a703711 @ngzhian
-- neon/cle: Add implementations for remaining functions 7894c7d @Glitch18
-- neon/fma_n: the 32-bit functions are missing on GCC on arm dab4342 @nemequ
-- neon/ld4: work around spurious warning on clang < 10 64e9db0 @nemequ
-- neon/qdmulh: add shuffle-based implementations 8cf3afc @nemequ
-- neon/qdmulh_n: native and portable implementations 55a9c07 @ngzhian
-- neon/qrshrn_n: native and portable implementations 2595b3e @ngzhian
-- neon/ld1_lane: portable and native implementations 9051a51 @ngzhian
-- neon/cgtz: Add implementations of remaining functions 4d749b5 @Glitch18
-- neon/cgt: Add implementation of remaining functions 9930c43 @Glitch18
-- neon/ld4_lane: move private type usage to inside loop 0d1ab79 @nemequ
-- neon/ld4_lane: native and portable implementations a973cab @ngzhian
-- neon/ld1_dup: native and portable (64-bit vectors) debb3c8 @ngzhian
-- neon/dup_lane: implement vdupq_lane_f64 df320d1 @Glitch18
-- neon/shll_n: native and portable implementations 98ac861 @ngzhian
-- neon/dupq_lane: native and portable 893db57 @ngzhian
-- neon/st4_lane: portable and native *_{s,u}{8,16,32} b231820 @ngzhian
-- neon/st3_lane: portable and native *_{s,u}{8,16,32} ae308b2 @ngzhian
-- neon/st2_lane: portable and native for _{u,s}{8,16,32} 8ee1eb4 @ngzhian
-- neon/cltz: Add scalar functions and natural vector fallbacks 2960ef0 @Glitch18
-- neon/clt: Add implementations of scalar functions bc636e1 @Glitch18
-- neon/clez: Add implementaions of scalar functions bc72880 @Glitch18
+- neon/abs: add SSE2 integer abs implementations 6396dc8 @aqrit
 - neon/addhn: initial implementation e9ee066 @nemequ
-- neon/qshrn_n: initial implementation d9260dc @nemequ
-- neon/qrdmulh: native aliases for scalar functions should be A64 f7820fc @nemequ
-- neon/qrdmulh_lane: initial implementation dc2ea75 @nemequ
-- neon/subhn: initial implementation ca62754 @nemequ
-- neon/sri_n: add 128-bit implementations aa832e1 @nemequ
-- neon/mull_lane: initial implementation 4dd488d @nemequ
-- neon/mlsl_lane: initial implementation de78ae9 @nemequ
-- neon/mlal_lane: initial implementation 82e36ed @nemequ
-- neon/dup_lane: fix macro for simde_vdup_laneq_u16 9461557 @nemequ
+- neon/add: Implement f16 functions e69239c @Glitch18
 - neon/{add,sub}w_high: use vmovl_high instead of vmovl + get_high b897331 @nemequ
-- neon/sri_n: native and portable f6cf839 @ngzhian
-- neon/qshrun_n: native and portable implementations c29f9fb @ngzhian
-- neon/qdmulh_lane: native and portable 79dc1ee @ngzhian
-- neon/qrdmulh_lane: fix typo in undefs 3794620 @ngzhian
-- neon/ld{2,3,4}: disable -Wmaybe-uninitialized on all recent GCC e142a59 @nemequ
-- neon/fma_lane: portable and native implementations 555ef3e @Glitch18
-- neon/mul_lane: finish implementation of function family 5d2e4bc @Glitch18
-- neon/;shlu_n: faster WASM implementations 5576d8a @nemequ
-- neon/qshlu_n: initial implementation 77af9f1 @Glitch18
-- neon/ld4: use conformant array parameters 723a8a8 @nemequ
-- neon/vld4: Wasm optimization of vld4q_u8 07387bf @ngzhian
-- neon/st3q_u8: Wasm optimization 687460c @ngzhian
-- neon/qdmull: add WASM implementations 7d7a43b @nemequ
-- neon/movl: improve WASM implementation ccffc23 @nemequ
-- neon/tbl: add WASM implementation of vtbl1_u8 d05fa59 @nemequ
-- neon/tst: implement scalar functions 41c2f8a @Glitch18
-- neon/hadd,hsub: optimization for Wasm ebe09d8 @ngzhian
-- neon/st3: Add shuffle vector implementations 52da8d4 @Glitch18
-- neon/ext: clean up shuffle-based implementation f1de709 @nemequ
-- neon/qrshrun_n: Add scalar function implementations 49300fa @Glitch18
-- neon/rshr_n: Add scalar function implementations 465c1ec @Glitch18
-- neon/rndn: Add macro corrections d01618a @Glitch18
-- neon/qshrun_n: Add scalar function implementations eeaad75 @Glitch18
-- neon/rshl: Add scalar function implementations c641cbd @Glitch18
-- neon/rndn: Add scalar function implementation d5d6509 @Glitch18
-- neon/qdmulh: Add scalar function implementations 68e7a0e @Glitch18
-- neon/pmin: Add scalar function implementations 38f7499 @Glitch18
-- neon/pmax: Add scalar function implementations a287eaa @Glitch18
-- neon/padd: Add scalar function implementations fe21dc1 @Glitch18
-- neon/neg: Complete implementation of function family 6423a26 @Glitch18
-- neon/dup_lane: Complete implementation of function family 12fb731 @Glitch18
-- neon/fma_lane: Implement fmaq_lane functions a77e6ad @Glitch18
-- neon/sra_n: Add scalar function implementations 272c2cf @Glitch18
-- neon/shr_n: Add scalar function implementations e3e4b8e @Glitch18
-- neon/sub: Implements the two remaining scalar functions 74e5b82 @Glitch18
-- neon/zip1: add armv7 implementations d4ded0a @nemequ
-- neon/cvt: fix a couple of s390x implementations' NaN handling a8bd33d @nemequ
-- neon/mul_lane: Add mul_laneq functions 86b039c @Glitch18
-- neon/sri_n: Add scalar function implementations dcbcab5 @Glitch18
-- neon/shl_n: Add scalar function implementations 267ab66 @Glitch18
-- neon/shl: Add scalar implementations 89fdad8 @Glitch18
-- neon/rsra_n: Add scalar function implementations 4944075 @Glitch18
-- neon/qshrn_n: Add scalar function implementations b4eed3e @Glitch18
-- neon/qrshrn_n: Add scalar function implementations ffa09ca @Glitch18
-- neon/rshr_n: Add custom scalar function for utility 3a0ef81 @Glitch18
-- neon/ld2: Implement remaining functions e68f728 @Glitch18
-- neon/ld1_lane: Implement remaining functions de2de8d @Glitch18
-- neon/rsqrte: Implement remaining functions 75c1495 @Glitch18
-- neon/rsqrts: Add remaining function implementations ed5e971 @Glitch18
-- neon/qdmulh_lane: Add remaining function implementations 1c64794 @Glitch18
-- neon/recpe: Add remaining function implementations 9d8e77f @Glitch18
-- neon/recps: Add scalar function implementations 9c67d34 @Glitch18
-- neon/qrdmulh_lane: Add scalar function implementations 9ab1446 @Glitch18
-- neon/cle: add some x86 implementations 5906cc9 @nemequ
-- neon/cle: improve formatting of some x86 implementations d81c7e7 @nemequ
-- neon/st4_lane: Implement remaining functions 5be1b07 @Glitch18
-- neon/st3_lane: Implement remaining functions 982d2a9 @Glitch18
-- neon/st2_lane: Implement remaining functions 4cbed4a @Glitch18
-- neon/ld1_dup: Add f64 function implementations 6c71aac @Glitch18
+- neon/bcax: initial implementation 96ce481 0ed3dea @Glitch18
+- neon/bsl: Implement f16 functions edb75b5 @Glitch18
+- neon/cage: Initial f16 implementations 20df81d @Glitch18
+- neon/cagt: Implement f16 functions 452a6d3 @Glitch18
+- neon/ceq: Implement f16 functions f24ab3d @Glitch18
+- neon/ceqz: Implement f16 functions dd2ebf2 de301cd @Glitch18
+- neon/cge: Implement f16 functions a512986 f3ad0d4 647dc12 @Glitch18
+- neon/cgez: complete implementation of CGEZ family 6d86a20 @Glitch18
+- neon/cgt: Add implementation of remaining functions 9930c43 @Glitch18
+- neon/cgt, simd128: improve some unsigned comparisons on x86 ae6702a @nemequ
+- neon/cgtz: Add implementations of remaining functions 4d749b5 @Glitch18
+- neon/cle: add some x86 implementations 5906cc9 d81c7e7 @nemequ 7894c7d @Glitch18
+- neon/clez: Add implementaions of scalar functions bc72880 @Glitch18
+- neon/clt: Add implementations of scalar functions & SSE/AVX512 fallbacks bc636e1 6a19637 @Glitch18
+- neon/cltz: Add scalar functions and natural vector fallbacks 2960ef0 @Glitch18
+- neon/cmla, neon/cmla_rot{90,180,270}: check compiler versions e98152f @nemequ
+- neon/cmla, neon/cmla_rot{90,180,270}: CMLA requires armv8.3+ 280faae @nemequ
+- neon/cmla, neon/cmla_rot{90,180,270}, neon/fma: initial implementation 2aff4f9 @Glitch18
+- neon/cnt: add x86 implementations of vcntq_s8 a558d6d @nemequ
+- neon/cvt: add `__builtin_convertvector` implementations d06ea5b @nemequ
+- neon/cvt: add out-of-range and NaN tests 7d0e2ac @nemequ
 - neon/cvt: add some faster x86 float->int/uint conversions ceaaf13 @nemequ
 - neon/cvt: Add vcvt_f32_f64 and vcvt_f64_f32 implementations 8398f73 @Glitch18
-- neon/st2: Implement remaining functions 43c4b52 @Glitch18
+- neon/cvt: cast result of float/double comparison dc215cd @ngzhian
+- neon/cvt: disable some code on 32-bit x86 which uses _mm_cvttsd_si64 48edfa9 @nemequ
+- neon/cvt: don't use vec_ctsl on POWER 8f9582a @nemequ
+- neon/cvt: fix a couple of s390x implementations' NaN handling a8bd33d @nemequ
+- neon/cvt: fix compilation with -ffast-math d1d070d @nemequ
+- neon/cvt: Implement f16 functions b6a9882 @Glitch18
+- neon/cvt, relaxed-simd: add work-around for GCC bug #101614 11aa006 @nemequ
+- neon/cvt, simd128: fix compiler errors on PPC 965e68e @nemequ
+- neon/dot_lane: add remaining implementation 3f1c1fa @Glitch18
+- neon/dot_lane: correct implementations of dot_lane functions 4a9ca8a @Glitch18
+- neon/dup_lane: add shuffle-based implementations 014ee00 @nemequ
+- neon/dup_lane: Complete implementation of function family 12fb731 @Glitch18
+- neon/dup_lane: fix macro for simde_vdup_laneq_u16 9461557 @nemequ
+- neon/dup_lane: implement vdupq_lane_f64 df320d1 @Glitch18
+- neon/dup_lane: use dup_n 2b4a009 @ngzhian
+- neon/dup_n: Implement f16 functions 14fdf88 @Glitch18
+- neon/dup_n: replace remaining functions with dup_n implementations 27a13b0 @nemequ
+- neon/dupq_lane: native and portable 893db57 @ngzhian
+- neon/ext: add `__builtin_shufflevector` implementation de8fe89 @ngzhian
+- neon/ext: add `_mm_alignr_{,e}pi8` implementations 6d28f04 @nemequ
+- neon/ext: clean up shuffle-based implementation f1de709 @nemequ
+- neon/fma: add a couple x86 and PPC implementations 7a2860b @nemequ
+- neon/fma: add more extensive feature checking e541dd1 @nemequ
+- neon/fma_lane: Implement fmaq_lane functions a77e6ad @Glitch18
+- neon/fma_lane: portable and native implementations 555ef3e @Glitch18
+- neon/fma_n: initial implementation 06d5a62 @nemequ
+- neon/fma_n: the 32-bit functions are missing on GCC on arm dab4342 @nemequ
+- neon/get_high: add `__builtin_shufflevector` optimizations 4003afa @ngzhian
+- neon/get_low: use `__builtin_shufflevector` if available ea3f75e @ngzhian
+- neon/hadd,hsub: optimization for Wasm ebe09d8 @ngzhian
+- neon/ld1: add Wasm SIMD implementation a79bc15 @ngzhian
+- neon/ld1_dup: Add f64 function implementations 6c71aac @Glitch18
+- neon/ld1_dup: native and portable (64-bit vectors) debb3c8 @ngzhian
+- neon/ld1_dup: split from ld1, dup_n fallbacks, WASM implementations 4c586e0 @nemequ
+- neon/ld1: Fix macros in order to workaround bugs f26f775 @Glitch18
+- neon/ld1: Implement f16 functions 6e89a9c @Glitch18
+- neon/ld1_lane: Implement remaining functions de2de8d @Glitch18
+- neon/ld1_lane: portable and native implementations 9051a51 @ngzhian
+- neon/ld1q: u8_x2, u8_x3, u8_x4 341006c @ngzhian
+- neon/ld1[q]_*_x2: initial implementation cd14634 @dgazzoni
+- neon/ld{2,3,4}: disable -Wmaybe-uninitialized on all recent GCC e142a59 @nemequ
+- neon/ld{2,3,4}: silence false positive diagnostic on GCC 7 3f737a3 @nemequ
+- neon/ld2: apply optimizations from previous commit to other extensions 078bb00 @nemequ
+- neon ld2: gcc-12 fixes 041b1bd @mr-c
+- neon/ld2: Implement remaining functions e68f728 @Glitch18
+- neon/ld2: Wasm optimizations 3b3014f @ngzhian
 - neon/ld4_lane: Implement remaining functions 179fb79 @Glitch18
-- neon/qshlu_n: Add scalar function implementations f7b59a5 @Glitch18
-- neon/qadd: add several improved x86 and vector extension versions 4e48e5c @nemequ
-- neon/qadd: improve SSE implementation 8fbe7cd @nemequ
-- neon/qsub: add some SSE and vector extension implementations 1cb520a @nemequ
+- neon/ld4_lane: move private type usage to inside loop 0d1ab79 @nemequ
+- neon/ld4_lane: native and portable implementations a973cab @ngzhian
+- neon/ld4: use conformant array parameters 723a8a8 @nemequ
+- neon/ld4: work around spurious warning on clang < 10 64e9db0 @nemequ
 - neon/min: add SSE2 vminq_u32 implementation 2cf165e @nemequ
 - neon/min: add SSE2 vqsubq_u32 implementation 117de35 @nemequ
-- neon/qrdmulh: steal WASM q15mulr_sat implementation for qrdmulhq_s16 ccacf94 @nemequ
-- neon/cgt, simd128: improve some unsigned comparisons on x86 ae6702a @nemequ
-- neon/abd: add much better implementations c3ddbbe @nemequ
-- neon/cvt, relaxed-simd: add work-around for GCC bug #101614 11aa006 @nemequ
-- neon/cvt: disable some code on 32-bit x86 which uses _mm_cvttsd_si64 48edfa9 @nemequ
-- neon/mlal_lane: remove stray include 2168ca0 @nemequ
-- neon/rndn: work around some missing functions in GCC on armv8 050f935 @nemequ
-- neon/mul: implement unsigned multiplication using signed functions 979552a @nemequ
-- neon/qadd: fix warning in ternarylogic call in vaddq_u32 fad2470 @nemequ
-- neon/qabs: add some faster implementations 6cd925e @nemequ
-- neon/ld1q: u8_x2, u8_x3, u8_x4 341006c @ngzhian
-- neon/mul: add improved SSE2 vmulq_s8 implementation c6c6361 @nemequ
-- neon/rndn: Fix macros to workaround bugs 90c910b @Glitch18
-- neon/ld1: Fix macros in order to workaround bugs f26f775 @Glitch18
-- neon/cge: Implement f16 functions a512986 @Glitch18
-- neon/cagt: Implement f16 functions 452a6d3 @Glitch18
-- neon/bsl: Implement f16 functions edb75b5 @Glitch18
-- neon/reinterpret: f16_u16 and u16_f16 implementations 9aedd5d @Glitch18
-- neon/add: Implement f16 functions e69239c @Glitch18
-- neon/ceqz: Implement f16 functions dd2ebf2 @Glitch18
-- neon/dup_n: Implement f16 functions 14fdf88 @Glitch18
-- neon/ceq: Implement f16 functions f24ab3d @Glitch18
-- neon/st1: Add f16 functions f58bd3c @Glitch18
-- neon/cvt: Implement f16 functions b6a9882 @Glitch18
-- neon/ld1: Implement f16 functions 6e89a9c @Glitch18
-- neon/cage: Initial f16 implementations 20df81d @Glitch18
-- neon: Implement f16 types 21496f6 @Glitch18
-- neon/reinterpret: change defines to work with templated callers 7f9794a @ngzhian
-- neon/cge: Improve some of the SSE2 fallbacks 647dc12 @Glitch18
-- neon/clt: Add SSE/AVX512 fallbacks 6a19637 @Glitch18
-- neon/mlsl_high_n: initial implementation ca1a4c3 @dgazzoni
+- neon/{min,max}nm: add some headers for -ffast-math ebe5c7d @nemequ
+- neon/{min,max}nm: use simde_math_* prefixed min/max functions c1607d2 @nemequ
 - neon/mlal_high_n: initial implementation d6f75fa @dgazzoni
+- neon/mlal_lane: initial implementation 82e36ed 2168ca0 @nemequ
+- neon/mls: add `_mm_fnmadd_*` implementations of vmls*_f* 70e0c20 @nemequ
+- neon/mlsl_high_n: initial implementation ca1a4c3 @dgazzoni
+- neon/mlsl_lane: initial implementation de78ae9 @nemequ
+- neon/mls_n: initial implementation 042c6eb @nemequ
+- neon/movl: improve WASM implementation ccffc23 @nemequ
+- neon/mul: add improved SSE2 vmulq_s8 implementation c6c6361 @nemequ
+- neon/mul: implement unsigned multiplication using signed functions 979552a @nemequ
+- neon/mul_lane: Add mul_laneq functions 86b039c 5d2e4bc @Glitch18
+- neon/mull_lane: initial implementation 4dd488d @nemequ
+- neon/neg: Complete implementation of function family 6423a26 @Glitch18
+- neon/padd: Add scalar function implementations fe21dc1 @Glitch18
+- neon/pmax: Add scalar function implementations a287eaa @Glitch18
+- neon/pmin: Add scalar function implementations 38f7499 @Glitch18
+- neon/qabs: add some faster implementations 6cd925e @nemequ
+- neon/qadd: add several improved x86 and vector extension versions 4e48e5c @nemequ
+- neon/qadd: fix warning in ternarylogic call in vaddq_u32 fad2470 @nemequ
+- neon/qadd: improve SSE implementation 8fbe7cd @nemequ
+- neon/qdmulh: Add scalar function implementations 68e7a0e @Glitch18
+- neon/qdmulh: add shuffle-based implementations 8cf3afc @nemequ
+- neon/qdmulh_lane: Add remaining function implementations 1c64794 @Glitch18
+- neon/qdmulh_lane: native and portable 79dc1ee @ngzhian
+- neon/qdmulh_n: native and portable implementations 55a9c07 @ngzhian
+- neon/qdmull: add WASM implementations 7d7a43b @nemequ
+- neon/qrdmulh_lane: Add scalar function implementations 9ab1446 @Glitch18
+- neon/qrdmulh_lane: fix typo in undefs 3794620 @ngzhian
+- neon/qrdmulh_lane: initial implementation dc2ea75 @nemequ
+- neon/qrdmulh: native aliases for scalar functions should be A64 f7820fc @nemequ
+- neon/qrdmulh: steal WASM q15mulr_sat implementation for qrdmulhq_s16 ccacf94 @nemequ
+- neon/qrshrn_n: Add scalar function implementations ffa09ca @Glitch18
+- neon/qrshrn_n: native and portable implementations 2595b3e @ngzhian
+- neon/qrshrun_n: Add scalar function implementations 49300fa @Glitch18
+- neon/qrshrun_n: native and portable implementations d5e805b @ngzhian
+- neon/qshlu_n: Add scalar function implementations f7b59a5 @Glitch18
+- neon/qshlu_n: initial implementation 77af9f1 @Glitch18
+- neon/qshrn_n: Add scalar function implementations b4eed3e @Glitch18
+- neon/qshrn_n: initial implementation d9260dc @nemequ
+- neon/qshrun_n: Add scalar function implementations eeaad75 @Glitch18
+- neon/qshrun_n: native and portable implementations c29f9fb @ngzhian
+- neon/qsub: add some SSE and vector extension implementations 1cb520a @nemequ
+- neon/recpe: Add remaining function implementations 9d8e77f @Glitch18
+- neon/recpe: add some additional implementations stolen from SSE eb18b7c @nemequ
+- neon/recpe: recpe_f32 and recpe_f64, native and portable 629d129 @ngzhian
+- neon/recpe: Remove duplicate code and fix copyright year 5a27732 @ngzhian
+- neon/recps: Add scalar function implementations 9c67d34 @Glitch18
+- neon/recps: recps/recpsq for native and portable e8a8a09 @ngzhian
+- neon/recps: Use vector ops instead of relying on autovec 7e420a1 @ngzhian
+- neon/reinterpret: change defines to work with templated callers 7f9794a @ngzhian
+- neon/reinterpret: f16_u16 and u16_f16 implementations 9aedd5d @Glitch18
+- neon/rhadd: optimizations for `rhaddq_xxx` f730009 @aqrit
+- neon/rndi, sse2: work around several functions missing in GCC 0b6a9c1 @nemequ
+- neon/rndn: Add macro corrections d01618a @Glitch18
+- neon/rndn: Add scalar function implementation d5d6509 @Glitch18
+- neon/rndn: Fix macros to workaround bugs 90c910b @Glitch18
+- neon/rndn: work around some missing functions in GCC on armv8 050f935 @nemequ
+- neon/rshl: Add scalar function implementations c641cbd @Glitch18
+- neon/rshr_n: Add custom scalar function for utility 3a0ef81 @Glitch18
+- neon/rshr_n: Add scalar function implementations 465c1ec @Glitch18
+- neon/rshrn_n: native and portable implementations a703711 @ngzhian
+- neon/rsqrte: Implement remaining functions 75c1495 @Glitch18
+- neon/rsqrte: use vmls for fallbacks. 990b458 @nemequ
+- neon/rsqrte: vrsqrte_f32 and vrsqrteq_f32 on native and portable 8781eb6 @ngzhian
+- neon/rsqrts: Add remaining function implementations ed5e971 @Glitch18
+- neon/rsqrts: vrsqrts_f32 and vrsqrtsq_f32 native and portable de8c592 @ngzhian
+- neon/rsra_n: Add scalar function implementations 4944075 @Glitch18
+- neon/shl: Add scalar implementations 89fdad8 @Glitch18
+- neon/shll_n: native and portable implementations 98ac861 @ngzhian
+- neon/shl_n: Add scalar function implementations 267ab66 @Glitch18
+- neon/;shlu_n: faster WASM implementations 5576d8a @nemequ
+- neon/shr_n: Add scalar function implementations e3e4b8e @Glitch18
+- neon/shr_n: fix variable name in GFNI implementation of vshrq_n_s8 e751352 @nemequ
+- neon/shrn_n: s16 s32 s64 u16 u32 u64 portable and native 8810cdd @ngzhian
+- neon/shrn_n: Wasm SIMD optimizations 40b4549 @ngzhian
+- neon/sqadd: initial implementation eab9d99 @Glitch18
+- neon/sqadd: work around bug in older clang < 9 1c0dabf @nemequ
+- neon/sra_n: Add scalar function implementations 272c2cf @Glitch18
+- neon/sri_n: add 128-bit implementations aa832e1 @nemequ
+- neon/sri_n: Add scalar function implementations dcbcab5 @Glitch18
+- neon/sri_n: native and portable f6cf839 @ngzhian
+- neon/st1: Add f16 functions f58bd3c @Glitch18
+- neon/st2: Implement remaining functions 43c4b52 @Glitch18
+- neon/st2_lane: Implement remaining functions 4cbed4a @Glitch18
+- neon/st2_lane: portable and native for _{u,s}{8,16,32} 8ee1eb4 @ngzhian
+- neon/st2,st1: use zip + st1 to implement st2 7929406 @ngzhian
+- neon/st2: vst2(q) f32 s8 s16 s32 u8 u16 u32 1e38dcb @ngzhian
+- neon/st3: Add shuffle vector implementations 52da8d4 @Glitch18
+- neon/st3_lane: Implement remaining functions 982d2a9 @Glitch18
+- neon/st3_lane: portable and native *_{s,u}{8,16,32} ae308b2 @ngzhian
+- neon/st3q_u8: Wasm optimization 687460c @ngzhian
+- neon/st4_lane: Implement remaining functions 5be1b07 @Glitch18
+- neon/st4_lane: portable and native *_{s,u}{8,16,32} b231820 @ngzhian
+- neon/subhn: initial implementation ca62754 @nemequ
+- neon/sub: Implements the two remaining scalar functions 74e5b82 @Glitch18
 - neon/subl_high: initial implementation 36d6d11 @dgazzoni
+- neon/tbl: add WASM implementation of vtbl1_u8 d05fa59 @nemequ
+- neon: test for MMX/SSE instead of x86 when choosing implementation 0366dab @nemequ
+- neon/tst: implement scalar functions 41c2f8a @Glitch18
 - neon/types: remove duplicate NEON float16_t definitions 7f40f35 @dgazzoni
-- neon ld2: gcc-12 fixes 041b1bd @mr-c
-- neon/ld1[q]_*_x2: initial implementation cd14634 @dgazzoni
-- neon/ceqz: finish implementation of ceqz family de301cd @Glitch18
-- neon/cvt: fix compilation with -ffast-math d1d070d @nemequ
-- aarch64 + clang-1[345] fix for "implicit conversion changes signedness" a22c3cc @mr-c
+- neon/types: reverse logic for SIMDE_ARM_NEON_FORCE_NATIVE_TYPES 7776a8c @nemequ
+- neon/types: use vector extensions for public types when available 790e263 @nemequ
+- neon/vdup: vdupq_lane_f32 native and portable e2ae5dc @ngzhian
+- neon/vld1q_dup: native and portable implementations 650d531 @ngzhian
+- neon/vld2_u8: native and portable implementation 85d2ed2 @ngzhian
+- neon/vld2: vld2_{u16,u32} and vld2q_{u8,u16,u32,f32} b43d434 @ngzhian
+- neon/vld4: Wasm optimization of vld4q_u8 07387bf @ngzhian
+- neon/vmovq: define vmovq_n as aliases for vdup_n ff7472b @ngzhian
+- neon/xar: initial implementation 50cd8af @Glitch18
+- neon/zip1: add armv7 implementations d4ded0a @nemequ
 
 ### SVE Intrinsics
 - Initial import of a portable SVE implementation. f8f8382 @nemequ
