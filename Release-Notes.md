@@ -25,8 +25,8 @@ each commit themselves.
 - neon/rhadd: optimizations for `rhaddq_xxx` f730009 @aqrit
 - neon: test for MMX/SSE instead of x86 when choosing implementation 0366dab @nemequ
 - neon/abs: add SSE2 integer abs implementations 6396dc8 @aqrit
+- neon/shr_n: fix variable name in GFNI implementation of vshrq_n_s8 e751352 @nemequ
 
-## SVML
 
 ## x86 intrinsics
 - Fix native aliases for amd64-only functions f0e9755 @nemequ
@@ -47,14 +47,53 @@ each commit themselves.
 ### AVX512
 - avx512/abs: add SSE2 implementation of `_mm_abs_epi64` 5c2f423 @aqrit
 - avx512/madd: fix arguments for native aliases ae545ce @nemequ
+- avx512/madd: explicitly promote 16-bit elements to 32-bit e5dd146 @nemequ
 - avx512: work around several bugs in older versions of clang e64231e @nemequ
 
 ### GFNI 
+- gfni: improve ARM NEON implementation a99a3ec @rosbif
+- gfni: add ARM, PPC and WASM implementations of *gf2p8mul* intrinsics 61126b3 @rosbif
+- gfni: add cast to work around -Wimplicit-int-conversion warning d066a1c @nemequ
+- gfni: remove unintentional dependency on vector extensions bdfa828 @nemequ
+- gfni: work around clang bug #50932 7d4beba @nemequ
+- gfni: work around error with vec_bperm on clang-10 on POWER 8620bd0 @nemequ
+- gfni: replace vec_and and vec_xor with & and ^ on z/arch f5577dc @nemequ
+- gfni: add many x86, ARM, z/Arch, PPC and WASM implementations 97eb961 @rosbif
 
 ### XOP
 
 ### F16C
 - f16c: initial implementation 62c1087 @nemequ
+
+### SVML
+- svml: trivial indentation fix 2176652 @nemequ
+
+## Arch support
+- various: correct PPC and z/Arch versions plus typo ac8d722 @rosbif
+
+### z/Arch
+- Correctly detect and handle z/Arch and its vector extensions 4a3f466 @nemequ
+- Fix z/Arch without zvector. b8af226 @nemequ
+- sse, sse2: add several z/Arch implementations 4f628ac @nemequ
+- sse2, sse4.1: additional z/Arch implementations for ksw2 ee24439 @milot-mirdita
+- Many additional z/Architecture implementations of x86 functions 5a2b035 @nemequ
+- se2, sse4.1: additional z/Arch implementations for ksw2 ee24439 @milot-mirdita
+- sse4.1, neon/bsl: v/Arch implementations of blendv/bsl functions 80a8484 @nemequ
+- z/Architecture implementations for remaining min/max functions 694d547 @nemequ
+- neon/cvt: z/Arch implementations 107fab8 @nemequ
+- sse, sse4.1: z/Arch implementations of some rounding functions 9fb1509 @nemequ
+- sse, sse2, neon/dup_n: lots of z/Arch splat-based implementations 874d51f @nemequ
+- gfni: add z/Arch version c12f111 @rosbif
+- x86,arm/neon: Correct z/Arch versions 50fba9b @rosbif
+- docker: add -march=z14 -mzvector to s390x-gcc-10 build. 8f60406 @nemeq
+- docker: use z13 instead of z14 for s390x architecture a524be2 @nemequ
+
+### Altivec
+- sse, sse2: generate to/from altivec functions for SSE/SSE2 types. dd3ff53 @nemequ
+- docker: power9-clang ignore deprecated-altivec-src-compat warnings b70f1a2 @mr-c
+- sse4.1: PPC AltiVec has no vec_splat_s64 debbf73 @rosbif
+- arch: fix SIMDE_ARCH_POWER_ALTIVEC_CHECK to include AltiVec check 8534e64 @nemequ
+- simd128: add AltiVec implementations of any/all_true a3b2630 @nemequ
 
 ## Testing with Docker/Podman & CI
 - gh-actions: add some bionic-era GCC builds ccdd24b @nemequ
@@ -71,6 +110,10 @@ each commit themselves.
 - common: add an MCST LCC check for vector features. e38fe50 @nemequ
 - complex: fix checks for GCC C complex math support ad8c7e0 @nemequ
 - Fix SIMDe link in no-tests README 21f7a2a @maxbachmann
+- common: enable OpenMP by default on LCC ff34d1b @nemequ
+- README: more thoroughly document OpenMP support 46c65e1 @nemequ
+
+
 ### Testing
 - download-sde: be more tolerant of changes on Intel's web site 87bb927 @nemequ
 - meson: require meson version 0.54 349da2b @makise-homura
