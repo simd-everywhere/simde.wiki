@@ -20,7 +20,9 @@ each commit themselves.
 
 # Details
 
-## Implementation of NEON intrinsics:
+## Implementation of Arm intrinsics
+
+### NEON
 - neon/ext: add `_mm_alignr_{,e}pi8` implementations 6d28f04 @nemequ
 - neon/rhadd: optimizations for `rhaddq_xxx` f730009 @aqrit
 - neon: test for MMX/SSE instead of x86 when choosing implementation 0366dab @nemequ
@@ -227,6 +229,31 @@ each commit themselves.
 - neon/ld1[q]_*_x2: initial implementation cd14634 @dgazzoni
 - neon/ceqz: finish implementation of ceqz family de301cd @Glitch18
 - neon/cvt: fix compilation with -ffast-math d1d070d @nemequ
+- aarch64 + clang-1[345] fix for "implicit conversion changes signedness" a22c3cc @mr-c
+
+### SVE Intrinsics
+- Initial import of a portable SVE implementation. f8f8382 @nemequ
+- sve/ptest: simplify svptest_first c7e4699 @nemequ
+- sve/whilelt: small optimizations for all whilelt functions 2b29fef @nemequ
+- sve: add native aliases for overloads 9fd7d68 @nemequ
+- sve/add: add svadd_n_* functions 747e076 @nemequ
+- sve/add: switch to using svsel for implementations of _z/_m variants 971aefb @nemequ
+- sve/whilelt: add svwhilelt_*_{u32,s64,u64} implementations 36927be @nemequ
+- sve/and: switch implementations to use svsel 3382f4e @nemequ
+- sve/sel: initial implementation 113ec2b @nemequ
+- sve/types: add mmask4 functions for 256-bit vectors 33fbaa2 @nemequ
+- sve: some tweaks to get s390x working 7311dd3 @nemequ
+- sve/and: initial implementation 5c56617 @nemequ
+- sve/dup: add *_m variants b90ae4d @nemequ
+- sve/dup: switch implementations to use svsel 1da79a2 @nemequ
+- sve/dup: rename from dup_n bad00e9 @nemequ
+- sve/qadd: initial implementation 8aaa62b @nemequ
+- sve/sel: add cast to make GCC on s/390x happy a1e423e @nemequ
+- sve/add: switch some _x implementations to use _x instead of _z dd42b49 @nemequ
+- sve/add: clean up some minor codegen issues in the tests 21b39aa @nemequ
+- sve/add: initial implementation 70d5b0a @nemequ
+- sve/cmplt: replace vec_and with & for s390 implementations 7c599ea @nemequ
+
 
 ## WASM intrinsics
 - Add WebAssembly SIMD128 implementation. db758eb @nemequ
@@ -282,11 +309,20 @@ each commit themselves.
 - simd128: add fast implementations of extend_low/extend_high 09d8f79 @nemequ
 - wasm: load lane memcpy instead of cast to address UBSAN issues 7631312 @wrv
 - wasm: f32x4 and f64x2 nearest roundeven dc75f4c @wrv
+- deal with WASM SIMD128 API changes. e1bc968 @nemequ
+- relaxed-simd: initial support for the WASM relaxed SIMD proposal 083bd2f @nemequ
+- relaxed-simd: add trunc functions 3e5515a @nemequ
+- relaxed-simd: add blend functions bf136e7 @nemequ
+- relaxed-simd: add fms functions 48954b6 @nemequ
+- relaxed-simd: add fma functions 9715924 @nemequ
 
 ## x86 intrinsics
 - Fix native aliases for amd64-only functions f0e9755 @nemequ
 - Add @aqrit's SSE2 min/max implementations d90e835 @nemeq
 - x86: fix AVX native → SSE4.2 native f6fc25a @mr-c
+- x86: ignore warnings about inefficient functions on lcc 416c243 @makise-homura
+- The fix for GCC bug #95483 wasn't in a release until 11.2 11d95f8 @nemequ
+- fix array size wrong size (caught by GCC 12) c6179cb @Lithrein
 
 ### MMX
 
@@ -325,6 +361,7 @@ each commit themselves.
 - sse: avoid including windows.h when possible 750f20d @boris-kuz
 - _mm_insert_ps: incorrect handling of the control 94e7569 @????
 - fix A32V7 version of _mm_test{nz,}c_si128 e7c70a2 @mr-c
+- sse, mmx: fix clang-11 on POWER a0e9f9f @nemequ
 
 ### AVX
 - avx: work around missing `_mm256_{load,store}u_m128{,i,d}` on LCC a3a39e2 @nemequ
@@ -333,7 +370,6 @@ each commit themselves.
 - avx: use internal symbols in clang fallbacks for cmp_ps/pd functions 35b86b7 @nemequ
 - avx: work around incorrect maskload/store definitions on clang < 3.8 a9313de @nemequ
 - avx: add native calls for _mm256_insertf128_{pd,ps,si256} bab30bb @LaurentThomas
-
 
 ### AVX2
 - avx2: add vector/shuffle implementation of _mm256_madd_epi16 2c2dd73 @nemequ
@@ -427,6 +463,8 @@ each commit themselves.
 - avx512/load_ps: initial implementation d588049 @operasfantom
 - avx512/setzero: fix native aliases c900d5e @????
 - avx512/rorv: implement _mm{256,512}{,_mask,_maskz}_rorv_epi{32,64} b1745c5 @simba611
+- simde/scalef: add scalef_ss/sd d9898e5 @simba611
+- Properly map __mm functions to __simde_mm 96c963f @psaab
 
 ### GFNI 
 - gfni: improve ARM NEON implementation a99a3ec @rosbif
@@ -439,15 +477,41 @@ each commit themselves.
 - gfni: add many x86, ARM, z/Arch, PPC and WASM implementations 97eb961 @rosbif
 
 ### XOP
+- xop: fix NEON implementation of maccs functions to use NEON types 6ecc0e3 @nemequ
 
 ### F16C
 - f16c: initial implementation 62c1087 @nemequ
+- f16c: use __ARM_FEATURE_FP16_VECTOR_ARITHMETIC to detect Arm support eaeac09 @nemequ
+
+### FMA
+- fma: work around broken implementations of some functions on MCST LCC 269db2a @makise-homura
+- fma: add mls-based NEON implementations of fnmadd functions 55416aa @nemequ
+- fma: drop weird high-priority implementation in _mm_fmadd_ps 20922ff @nemequ
+- fma: use fma/fms instead of mla/mls on NEON 2fe84e5 @nemequ
+- fma: use NEON types in simde_mm_fnmadd_ps NEON implementation 44d38bd @nemequ
+- fma: fix return value of simde_mm_fnmadd_ps on NEON 87198d9 @nemequ
+- Fixed FMA detection macro on msvc 286ba3d @dhbloo
 
 ### SVML
 - svml: trivial indentation fix 2176652 @nemequ
+- svml: remove some dead stores from cdfnorminv 11d97ba @nemequ
+
+## MIPS MSA intrinics
+- Begin working on implementing MIPS MSA. e9c002a @nemequ
+- msa/add_a: initial implementation 6b37bb3 @nemequ
+- msa/addvi: initial implementation 8711327 @nemequ
+- msa/subv: initial implementation 75b3b73 @nemequ
+- msa/andi: initial implementation 31b7ce7 @nemequ
+- msa/and: initial implementation 6635520 @nemequ
+- msa/adds: initial implementation c37559c @nemequ
+- msa/adds_a: initial implementation bb84c44 @nemequ
+- msa/madd: initial implementation 1b89ab3 @nemequ
+- Many work-arounds for GCC with MSA, and support in the docker image. e5dbb93 @nemequ
 
 ## Arch support
 - various: correct PPC and z/Arch versions plus typo ac8d722 @rosbif
+- arch: __ARM_ARCH now (v8.1+) encodes the minor version b0b22d1 @nemequ
+- arch: set SIMDE_ARCH_ARM for AArch64 on MSVC 1d8befc @nemequ
 
 ### z/Arch
 - Correctly detect and handle z/Arch and its vector extensions 4a3f466 @nemequ
@@ -553,6 +617,24 @@ each commit themselves.
 - docker: icx ignore no-tautological-constant-compare warning 97315b8 @mr-c
 - docker: add test with Debian default flags, also for armel 0a44b50 @mr-c
 - docker:sde tigerlake allows for advanced AVX512 testing 54b5d4e @mr-c
+- netlify: build amalgamated SVE header 41898ab @nemequ
+- travis: bring back some Travis builds 0ec9926 @nemequ
+- gh-actions: remove GCC 4.7 build 3997b8f @nemequ
+- docker: apt-get update before each other apt command 5560ca0 @nemequ
+- github-actions: add action to push to the simde-no-tests repository 1b4647f @milot-mirdita
+- gh-actions: move push-to-no-tests.yml into the right directory. 7fbb9c9 @nemequ
+- check-flags.sh: add lock around installing SDE 373e1e3 @nemequ
+- docker: add a bunch of cross files b718597 @nemequ
+- gh-actions: give up on getting commit ID in message for status repo 05ecb5d @nemequ
+- netlify: deploy wasm/simd128.h aa29a8b @nemequ
+- docker/Dockerfile: Use netselect-apt to speed up image build e98cf70 @Glitch18
+- gh-actions: add missing jobs property ddd453a @nemequ
+- download-iig: tweak script to fix download location 082a875 @nemequ
+- gh-actions, docker: add -fno-lax-vector-conversions to clang flags ccdfca9 @nemequ
+- sde: don't print URL in download-sde script. 55fc0e2 @nemequ
+- gh-actions: add -ffast-math builds for GCC and clang de616e7 @nemequ
+- Default to -DSIMDE_CONSTRAINED_COMPILATION when building tests 3d14f8e @nemequ
+- docker emscripten: remove experimental wasm flag for v8 496d88d @wrv
 
 ## Misc
 - Improve abs function performance on SSE/SSE2 093f6ee @jpcima
@@ -566,13 +648,35 @@ each commit themselves.
 - README: more thoroughly document OpenMP support 46c65e1 @nemequ
 - Add some files to .gitignore 8381a57 @nemequ
 - check-flags.sh: move download location from ~ to /opt/intel a361527 @nemequ
-- netlify: build amalgamated SVE header 41898ab @nemequ
-- travis: bring back some Travis builds 0ec9926 @nemequ
-- gh-actions: remove GCC 4.7 build 3997b8f @nemequ
-- docker: apt-get update before each other apt command 5560ca0 @nemequ
-- github-actions: add action to push to the simde-no-tests repository 1b4647f @milot-mirdita
-- gh-actions: move push-to-no-tests.yml into the right directory. 7fbb9c9 @nemequ
+- simde-features: fix C&P error 00fd88d @rosbif
+- {neon,simd128,avx512/abs}: provide vector versions of i64 abs d3976e0 @nemequ
+- common: improve check for C11 generic selections 11d2a6d @nemequ
+- common: don't use aligned OpenMP clause on MCST LCC a9a5a0d @nemequ
+- math: use simde_math_-prefixed abs/labs/llabs 813f4f0 @nemequ
+- diagnostic: silence -Wreserved-identifier warning from LLVM 0b6f5b2 @nemequ
+- Fix compilation with clang on POWER 5c43ac0 @nemequ
+- Work around issues preventing compilation on NVCC 3815c04 @nemequ
+- Don't set SIMDE_NO_CHECK_IMMEDIATE_CONSTANT in tests. 0c9fe4c @nemequ
+- common: move conversion functions for u32 <-> f32 into common 37e187c @nemequ
+- Add SIMDE_FAST_EXCEPTIONS option d01d58e @nemequ
+- Use SIMDE_HUGE_FUNCTION_ATTRIBUTES on several functions. 552c202 @nemequ
+- Add -s ENVIRONMENT=shell to emscripten flags 69d7655 @nemequ
+- Fix an assortment of small bugs 8b5d68c @simba611
+- Remove all `&& 0`s in preprocessor macros. b6f21a9 @nemequ
+- Add constrained compilation mode a992f5b @simba611
+- Fix gcc-10 compilation on s/390x a10f12e @nemequ
+- simde-diagnostic: Include simde-arch 61cd8aa @Glitch18
+- Add many fast floating point to integer conversion functions 1fbe712 @nemequ
+- common: Use AArch64 intrinsics if _M_ARM64EC is defined 2a9e7b7 @tommyvct
+- Add -Wdeclaration-after-statement to the list of ignored warnings. bba815d @nemequ
+- Work around compound literal warning with clang 90523a2 @dgazzoni
+- Various fixes for -fno-lax-vector-conversions 39d902e @nemequ
+- Fix warnings with -fno-lax-vector-conversions e5ff228 @ngzhian
+- Improve widening pairwise addition implementations 3b950bb @nemequ
+- Wrap static assertions in code to disable -Wreserved-identifier d1fc7b5 @nemequ
+- Add missing `static const` in simde-math.h. NFC 6bd6562 @sbc100
 
+~~~
 Template for next time
 
 # Summary
