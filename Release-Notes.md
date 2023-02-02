@@ -223,89 +223,22 @@ each commit themselves.
 - neon/zip1: add armv7 implementations d4ded0a @nemequ
 
 ### SVE Intrinsics
-- Initial import of a portable SVE implementation. f8f8382 @nemequ
-- sve/ptest: simplify svptest_first c7e4699 @nemequ
-- sve/whilelt: small optimizations for all whilelt functions 2b29fef @nemequ
-- sve: add native aliases for overloads 9fd7d68 @nemequ
-- sve/add: add svadd_n_* functions 747e076 @nemequ
-- sve/add: switch to using svsel for implementations of _z/_m variants 971aefb @nemequ
-- sve/whilelt: add svwhilelt_*_{u32,s64,u64} implementations 36927be @nemequ
-- sve/and: switch implementations to use svsel 3382f4e @nemequ
-- sve/sel: initial implementation 113ec2b @nemequ
-- sve/types: add mmask4 functions for 256-bit vectors 33fbaa2 @nemequ
-- sve: some tweaks to get s390x working 7311dd3 @nemequ
-- sve/and: initial implementation 5c56617 @nemequ
-- sve/dup: add *_m variants b90ae4d @nemequ
-- sve/dup: switch implementations to use svsel 1da79a2 @nemequ
-- sve/dup: rename from dup_n bad00e9 @nemequ
-- sve/qadd: initial implementation 8aaa62b @nemequ
-- sve/sel: add cast to make GCC on s/390x happy a1e423e @nemequ
-- sve/add: switch some _x implementations to use _x instead of _z dd42b49 @nemequ
-- sve/add: clean up some minor codegen issues in the tests 21b39aa @nemequ
-- sve/add: initial implementation 70d5b0a @nemequ
+- Initial import of a portable SVE implementation. f8f8382 9fd7d68 7311dd3 @nemequ
+- sve/add: initial implementation 70d5b0a 21b39aa 747e076 dd42b49 971aefb @nemequ
+- sve/and: initial implementation 5c56617 3382f4e @nemequ
 - sve/cmplt: replace vec_and with & for s390 implementations 7c599ea @nemequ
-
+- sve/dup: add *_m variants b90ae4d bad00e9 1da79a2 @nemequ
+- sve/ptest: simplify svptest_first c7e4699 @nemequ
+- sve/qadd: initial implementation 8aaa62b @nemequ
+- sve/sel: initial implementation 113ec2b a1e423e @nemequ
+- sve/types: add mmask4 functions for 256-bit vectors 33fbaa2 @nemequ
+- sve/whilelt: add svwhilelt_*_{u32,s64,u64} implementations 36927be 2b29fef @nemequ
 
 ## WASM intrinsics
-- Add WebAssembly SIMD128 implementation. db758eb @nemequ
-- README: include WASM SIMD128 in list of completed extensions 20664a6 @nemequ
-- features: don't define __wasm_unimplemented_simd128__ 57efb02 @nemequ
-- Update WASM SIMD intrinsics to match new names. 20682c1 @nemequ
-- simd128: add clang implementation of wasm_f64x2_promote_low_f32x4 804b833 @nemequ
-- simd128: cast to int ptrs instead of void* in wasm_v128_load*_lane 65db4cf @nemequ
-- simd128: add some implementations of convert functions bdc8698 @nemequ
-- simd128: implement remaining functions 271d1e4 @nemequ
-- simd128: don't call 64-bit only functions on 32-bit targets 631cf53 @nemequ
-- simd128: fix native aliases 7078ab4 @nemequ
-- simd128: clean up some -Wvector-conversion warnings 5c8d7b3 @nemequ
-- simd128: lots of NEON implementations 0e43903 @nemequ
-- simd128: add more implementations of splat and bitselect functions c734535 @nemequ
-- simd128: add additional cast in wasm_i32x4_abs 34b775d @nemequ
-- simd128: add movemask-based implementations of any/all_true functions 22609d4 @nemequ
-- simd128: add missing WASM SIMD128 functions f4ee32a @nemequ
-- simd128: add simde_wasm_i64x2_ne 2380aa4 @coderzh
-- Add NEON, SSE3, and AltiVec implementations of wasm_i8x16_swizzle 516eb02 @nemequ
-- simd128: add vec_abs implementation of wasm_i8x16_abs 1d4075c @nemequ
-- simd128: work around clang bugs 50893 and 50901. f73db2d @nemequ
-- simd128: remove stray `&& 0` c66df66 @nemequ
-- simd128: add optimized f32x4.floor implementations c2fda16 @nemequ
-- simd128: add some Arm implementations of all_true 06b3462 @nemequ
-- simd128: any_true implementations for Arm d45f735 @nemequ
-- simd128: add improved add_sat implementations b7b69fb @nemequ
-- wasm128, sse2: disable -Wvector-conversion when calling vgetq_lane_s64 679b970 @nemequ
-- simd128: add x86/Arm/POWER implementations 8a748d7 @nemequ
-- simd128: fix portable fallback for wasm_i8x16_swizzle 6c57794 @nemequ
-- simd128: work around bad diagnostic from clang < 7 e60f1e0 @nemequ
-- simd128: move tests from wasm/ to wasm/simd128/ c37dfd3 @nemequ
-- simd128: add several some AArch64 and Altivec trunc_sat implementations fdfa16a @nemequ
-- Fix several places where we assumed NEON used vector extensions. c4aa8b4 @nemequ
-- simd128: add more pmin/pmax implementations 96226ff @nemequ
-- simd128: add SSE2 q15mulr_sat implementation 732f519 @nemequ
-- simd128: add improved min implementations on several architectures 2890ad4 @nemequ
-- simd128: add fast max/pmax implementations 706de03 @nemequ
-- simd128: add NEON, Altivec, & vector extension sub_sat implementations fca719e @nemequ
-- simd128, sse2: more cvtpd_ps/f32x4_demote_f64x2_zero implementations 5638afa @nemequ
-- simd128, sse2: add more madd_epi16 / i32x4_dot_i16x8 implementations d013847 @nemequ
-- simd128: vector extension implementation of floating-point abs 3d4b2ff @nemequ
-- simd128, neon/neg: add VSX implementations of abs and neg functions 783c752 @nemequ
-- simd128: use vec_cmpgt instead of vec_cmplt in pmin 3378ab3 @nemequ
-- simd128: add fast ceil implementations 42f0a0b @nemequ
-- simd128: improve many lt and gt implementation e8da237 @nemequ
-- simd128: add fast sqrt implementations 22c0dee @nemequ
-- simd128: add fast extmul_low/high implementations d9e3615 @nemequ
-- simd128: add NEON and POWER shift implementations 9848a4c @nemequ
-- simd128: add fast promote/demote implementations 8a21137 @nemequ
-- simd128: add dedicated functions for unsigned extract_lane 5b1a330 @nemequ
-- simd128: add fast narrow implementations dbd2e5c @nemequ
-- simd128: add fast implementations of extend_low/extend_high 09d8f79 @nemequ
+- Add WebAssembly SIMD128 implementation. db758eb 20664a6 57efb02 20682c1 804b833 65db4cf bdc8698 271d1e4 631cf53 7078ab4 5c8d7b3 0e43903 c734535 34b775d 22609d4 f4ee32a 516eb02 1d4075c f73db2d c66df66 c2fda16 06b3462 d45f735 b7b69fb 8a748d7 6c57794 e60f1e0 c37dfd3 fdfa16a c4aa8b4 96226ff 732f519 2890ad4 706de03 fca719e 5638afa d013847 3d4b2ff 783c752 3378ab3 42f0a0b e8da237 22c0dee d9e3615 9848a4c 8a21137 5b1a330 dbd2e5c 09d8f79 e1bc968 @nemequ 2380aa4 @coderzh
 - wasm: load lane memcpy instead of cast to address UBSAN issues 7631312 @wrv
 - wasm: f32x4 and f64x2 nearest roundeven dc75f4c @wrv
-- deal with WASM SIMD128 API changes. e1bc968 @nemequ
-- relaxed-simd: initial support for the WASM relaxed SIMD proposal 083bd2f @nemequ
-- relaxed-simd: add trunc functions 3e5515a @nemequ
-- relaxed-simd: add blend functions bf136e7 @nemequ
-- relaxed-simd: add fms functions 48954b6 @nemequ
-- relaxed-simd: add fma functions 9715924 @nemequ
+- relaxed-simd: initial support for the WASM relaxed SIMD proposal 083bd2f 3e5515a bf136e7 48954b6 9715924 @nemequ
 
 ## x86 intrinsics
 - Fix native aliases for amd64-only functions f0e9755 @nemequ
@@ -666,6 +599,7 @@ each commit themselves.
 - Improve widening pairwise addition implementations 3b950bb @nemequ
 - Wrap static assertions in code to disable -Wreserved-identifier d1fc7b5 @nemequ
 - Add missing `static const` in simde-math.h. NFC 6bd6562 @sbc100
+- wasm128, sse2: disable -Wvector-conversion when calling vgetq_lane_s64 679b970 @nemequ
 
 ~~~
 Template for next time
