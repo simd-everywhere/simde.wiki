@@ -1,4 +1,4 @@
-- [ ] write [release notes](https://github.com/simd-everywhere/simde/wiki/Release-Notes)
+- [ ] write [release notes](https://github.com/simd-everywhere/simde/wiki/Release-Notes) using the [Release Notes Helper](https://github.com/simd-everywhere/simde/wiki/release-notes-helper)
 - [ ] bump `version` in `meson.build` to an even `minor` release number
 - [ ] bump `SIMDE_VERSION_{MAJOR,MINOR,MICRO}` in `simde/simde-common.h` to match
 - [ ] make release candidate (make sure to mark it as a "pre-release" in GitHub)
