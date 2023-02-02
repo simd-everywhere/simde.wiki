@@ -1,6 +1,9 @@
 Here we draft the release notes for the next release.
 
-Note: format is [summary] [commit hash or PR#] [author(s)]
+Note: format is `[summary] [commit hash or PR#] [author(s)]`
+
+Use the [release notes helper script](https://github.com/simd-everywhere/simde/wiki/release-notes-helper)
+to generate the preliminary list. Then group the changes and review the descriptions and look out for `????`
 
 Mostly the first line of the commit line is a good summary, but please think
 through each entry and (re)write a summary that helps users quickly determine
