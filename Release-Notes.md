@@ -28,8 +28,8 @@ each commit themselves.
 - neon: port additional code to new style 1c744fd @nemequ
 - neon: replace some more abs/labs/llabs usage with simde_math_* versions c59853a @nemequ
 - neon: refactor to use different types on all targets c17957a @nemequ
-- neon/abd: add much better implementations c3ddbbe @nemequ
-- neon/abd: Wasm SIMD implementation 220db33 @ngzhian
+- neon: test for MMX/SSE instead of x86 when choosing implementation 0366dab @nemequ
+- neon/abd: add much better implementations c3ddbbe @nemequ 220db33 @ngzhian
 - neon/abs: add SSE2 integer abs implementations 6396dc8 @aqrit
 - neon/addhn: initial implementation e9ee066 @nemequ
 - neon/add: Implement f16 functions e69239c @Glitch18
@@ -65,12 +65,8 @@ each commit themselves.
 - neon/cvt: Implement f16 functions b6a9882 @Glitch18
 - neon/cvt, relaxed-simd: add work-around for GCC bug #101614 11aa006 @nemequ
 - neon/cvt, simd128: fix compiler errors on PPC 965e68e @nemequ
-- neon/dot_lane: add remaining implementation 3f1c1fa @Glitch18
-- neon/dot_lane: correct implementations of dot_lane functions 4a9ca8a @Glitch18
-- neon/dup_lane: add shuffle-based implementations 014ee00 @nemequ
-- neon/dup_lane: Complete implementation of function family 12fb731 @Glitch18
-- neon/dup_lane: fix macro for simde_vdup_laneq_u16 9461557 @nemequ
-- neon/dup_lane: implement vdupq_lane_f64 df320d1 @Glitch18
+- neon/dot_lane: add remaining implementation 3f1c1fa 4a9ca8a @Glitch18
+- neon/dup_lane: Complete implementation of function family 12fb731 df320d1 @Glitch18 014ee00 9461557 @nemequ
 - neon/dup_lane: use dup_n 2b4a009 @ngzhian
 - neon/dup_n: Implement f16 functions 14fdf88 @Glitch18
 - neon/dup_n: replace remaining functions with dup_n implementations 27a13b0 @nemequ
@@ -80,36 +76,25 @@ each commit themselves.
 - neon/ext: clean up shuffle-based implementation f1de709 @nemequ
 - neon/fma: add a couple x86 and PPC implementations 7a2860b @nemequ
 - neon/fma: add more extensive feature checking e541dd1 @nemequ
-- neon/fma_lane: Implement fmaq_lane functions a77e6ad @Glitch18
-- neon/fma_lane: portable and native implementations 555ef3e @Glitch18
-- neon/fma_n: initial implementation 06d5a62 @nemequ
-- neon/fma_n: the 32-bit functions are missing on GCC on arm dab4342 @nemequ
+- neon/fma_lane: Implement fmaq_lane functions a77e6ad 555ef3e @Glitch18
+- neon/fma_n: initial implementation 06d5a62 @nemequ dab4342 @nemequ
 - neon/get_high: add `__builtin_shufflevector` optimizations 4003afa @ngzhian
 - neon/get_low: use `__builtin_shufflevector` if available ea3f75e @ngzhian
 - neon/hadd,hsub: optimization for Wasm ebe09d8 @ngzhian
 - neon/ld1: add Wasm SIMD implementation a79bc15 @ngzhian
-- neon/ld1_dup: Add f64 function implementations 6c71aac @Glitch18
-- neon/ld1_dup: native and portable (64-bit vectors) debb3c8 @ngzhian
+- neon/ld1_dup: native and portable (64-bit vectors), f64 debb3c8 @ngzhian 6c71aac @Glitch18
 - neon/ld1_dup: split from ld1, dup_n fallbacks, WASM implementations 4c586e0 @nemequ
-- neon/ld1: Fix macros in order to workaround bugs f26f775 @Glitch18
-- neon/ld1: Implement f16 functions 6e89a9c @Glitch18
-- neon/ld1_lane: Implement remaining functions de2de8d @Glitch18
-- neon/ld1_lane: portable and native implementations 9051a51 @ngzhian
+- neon/ld1: Implement f16 functions 6e89a9c f26f775 @Glitch18
+- neon/ld1_lane: Implement remaining functions de2de8d @Glitch18 9051a51 @ngzhian
 - neon/ld1q: u8_x2, u8_x3, u8_x4 341006c @ngzhian
 - neon/ld1[q]_*_x2: initial implementation cd14634 @dgazzoni
 - neon/ld{2,3,4}: disable -Wmaybe-uninitialized on all recent GCC e142a59 @nemequ
 - neon/ld{2,3,4}: silence false positive diagnostic on GCC 7 3f737a3 @nemequ
-- neon/ld2: apply optimizations from previous commit to other extensions 078bb00 @nemequ
-- neon ld2: gcc-12 fixes 041b1bd @mr-c
-- neon/ld2: Implement remaining functions e68f728 @Glitch18
-- neon/ld2: Wasm optimizations 3b3014f @ngzhian
-- neon/ld4_lane: Implement remaining functions 179fb79 @Glitch18
-- neon/ld4_lane: move private type usage to inside loop 0d1ab79 @nemequ
-- neon/ld4_lane: native and portable implementations a973cab @ngzhian
+- neon/ld2: Implement remaining functions e68f728 @Glitch18 3b3014f @ngzhian 078bb00 @nemequ 041b1bd @mr-c
+- neon/ld4_lane: native and portable implementations a973cab @ngzhian 179fb79 @Glitch18 0d1ab79 @nemequ
 - neon/ld4: use conformant array parameters 723a8a8 @nemequ
 - neon/ld4: work around spurious warning on clang < 10 64e9db0 @nemequ
-- neon/min: add SSE2 vminq_u32 implementation 2cf165e @nemequ
-- neon/min: add SSE2 vqsubq_u32 implementation 117de35 @nemequ
+- neon/min: add SSE2 vminq_u32 & vqsubq_u32 implementation 2cf165e 117de35 @nemequ
 - neon/{min,max}nm: add some headers for -ffast-math ebe5c7d @nemequ
 - neon/{min,max}nm: use simde_math_* prefixed min/max functions c1607d2 @nemequ
 - neon/mlal_high_n: initial implementation d6f75fa @dgazzoni
@@ -131,84 +116,53 @@ each commit themselves.
 - neon/qadd: add several improved x86 and vector extension versions 4e48e5c @nemequ
 - neon/qadd: fix warning in ternarylogic call in vaddq_u32 fad2470 @nemequ
 - neon/qadd: improve SSE implementation 8fbe7cd @nemequ
-- neon/qdmulh: Add scalar function implementations 68e7a0e @Glitch18
-- neon/qdmulh: add shuffle-based implementations 8cf3afc @nemequ
-- neon/qdmulh_lane: Add remaining function implementations 1c64794 @Glitch18
-- neon/qdmulh_lane: native and portable 79dc1ee @ngzhian
+- neon/qdmulh: add scalar & shuffle-based implementations 8cf3afc @nemequ 68e7a0e @Glitch18
+- neon/qdmulh_lane: native and portable 79dc1ee @ngzhian 1c64794 @Glitch18
 - neon/qdmulh_n: native and portable implementations 55a9c07 @ngzhian
 - neon/qdmull: add WASM implementations 7d7a43b @nemequ
-- neon/qrdmulh_lane: Add scalar function implementations 9ab1446 @Glitch18
-- neon/qrdmulh_lane: fix typo in undefs 3794620 @ngzhian
-- neon/qrdmulh_lane: initial implementation dc2ea75 @nemequ
+- neon/qrdmulh_lane: initial implementation dc2ea75 @nemequ 3794620 @ngzhian 9ab1446 @Glitch18
 - neon/qrdmulh: native aliases for scalar functions should be A64 f7820fc @nemequ
 - neon/qrdmulh: steal WASM q15mulr_sat implementation for qrdmulhq_s16 ccacf94 @nemequ
-- neon/qrshrn_n: Add scalar function implementations ffa09ca @Glitch18
-- neon/qrshrn_n: native and portable implementations 2595b3e @ngzhian
-- neon/qrshrun_n: Add scalar function implementations 49300fa @Glitch18
-- neon/qrshrun_n: native and portable implementations d5e805b @ngzhian
-- neon/qshlu_n: Add scalar function implementations f7b59a5 @Glitch18
-- neon/qshlu_n: initial implementation 77af9f1 @Glitch18
-- neon/qshrn_n: Add scalar function implementations b4eed3e @Glitch18
-- neon/qshrn_n: initial implementation d9260dc @nemequ
-- neon/qshrun_n: Add scalar function implementations eeaad75 @Glitch18
-- neon/qshrun_n: native and portable implementations c29f9fb @ngzhian
+- neon/qrshrn_n: Add scalar, native and portable function implementations ffa09ca @Glitch18 2595b3e @ngzhian
+- neon/qrshrun_n: Add scalar, native and portable function implementations 49300fa @Glitch18 d5e805b @ngzhian
+- neon/qshlu_n: initial implementation 77af9f1 f7b59a5 @Glitch18
+- neon/qshrn_n: initial implementation d9260dc @nemequ b4eed3e @Glitch18
+- neon/qshrun_n: native, scalar, and portable implementations c29f9fb @ngzhian eeaad75 @Glitch18
 - neon/qsub: add some SSE and vector extension implementations 1cb520a @nemequ
-- neon/recpe: Add remaining function implementations 9d8e77f @Glitch18
-- neon/recpe: add some additional implementations stolen from SSE eb18b7c @nemequ
-- neon/recpe: recpe_f32 and recpe_f64, native and portable 629d129 @ngzhian
-- neon/recpe: Remove duplicate code and fix copyright year 5a27732 @ngzhian
-- neon/recps: Add scalar function implementations 9c67d34 @Glitch18
-- neon/recps: recps/recpsq for native and portable e8a8a09 @ngzhian
-- neon/recps: Use vector ops instead of relying on autovec 7e420a1 @ngzhian
-- neon/reinterpret: change defines to work with templated callers 7f9794a @ngzhian
-- neon/reinterpret: f16_u16 and u16_f16 implementations 9aedd5d @Glitch18
+- neon/recpe: recpe_f32 and recpe_f64, native and portable 629d129 5a27732 @ngzhian eb18b7c @nemequ 9d8e77f @Glitch18
+- neon/recps: recps/recpsq for native, scalar, and portable e8a8a09 7e420a1 @ngzhian 9c67d34 @Glitch18
+- neon/reinterpret: f16_u16 and u16_f16 implementations 9aedd5d @Glitch18 7f9794a @ngzhian
 - neon/rhadd: optimizations for `rhaddq_xxx` f730009 @aqrit
 - neon/rndi, sse2: work around several functions missing in GCC 0b6a9c1 @nemequ
-- neon/rndn: Add macro corrections d01618a @Glitch18
-- neon/rndn: Add scalar function implementation d5d6509 @Glitch18
-- neon/rndn: Fix macros to workaround bugs 90c910b @Glitch18
-- neon/rndn: work around some missing functions in GCC on armv8 050f935 @nemequ
+- neon/rndn: Add scalar function implementation d5d6509 d01618a 90c910b @Glitch18 050f935 @nemequ
 - neon/rshl: Add scalar function implementations c641cbd @Glitch18
-- neon/rshr_n: Add custom scalar function for utility 3a0ef81 @Glitch18
-- neon/rshr_n: Add scalar function implementations 465c1ec @Glitch18
+- neon/rshr_n: Add scalar function implementations 465c1ec 3a0ef81 @Glitch18
 - neon/rshrn_n: native and portable implementations a703711 @ngzhian
-- neon/rsqrte: Implement remaining functions 75c1495 @Glitch18
-- neon/rsqrte: use vmls for fallbacks. 990b458 @nemequ
-- neon/rsqrte: vrsqrte_f32 and vrsqrteq_f32 on native and portable 8781eb6 @ngzhian
-- neon/rsqrts: Add remaining function implementations ed5e971 @Glitch18
-- neon/rsqrts: vrsqrts_f32 and vrsqrtsq_f32 native and portable de8c592 @ngzhian
+- neon/rsqrte: Implement remaining functions 75c1495 @Glitch18 990b458 @nemequ 8781eb6 @ngzhian
+- neon/rsqrts: vrsqrts_f32 and vrsqrtsq_f32 native and portable de8c592 @ngzhian ed5e971 @Glitch18
 - neon/rsra_n: Add scalar function implementations 4944075 @Glitch18
 - neon/shl: Add scalar implementations 89fdad8 @Glitch18
 - neon/shll_n: native and portable implementations 98ac861 @ngzhian
 - neon/shl_n: Add scalar function implementations 267ab66 @Glitch18
-- neon/;shlu_n: faster WASM implementations 5576d8a @nemequ
-- neon/shr_n: Add scalar function implementations e3e4b8e @Glitch18
-- neon/shr_n: fix variable name in GFNI implementation of vshrq_n_s8 e751352 @nemequ
-- neon/shrn_n: s16 s32 s64 u16 u32 u64 portable and native 8810cdd @ngzhian
-- neon/shrn_n: Wasm SIMD optimizations 40b4549 @ngzhian
-- neon/sqadd: initial implementation eab9d99 @Glitch18
-- neon/sqadd: work around bug in older clang < 9 1c0dabf @nemequ
+- neon/shlu_n: faster WASM implementations 5576d8a @nemequ
+- neon/shr_n: Add scalar function implementations e3e4b8e @Glitch18 e751352 @nemequ
+- neon/shrn_n: s16 s32 s64 u16 u32 u64 portable, native, WASM 8810cdd @ngzhian 40b4549 @ngzhian
+- neon/sqadd: initial implementation eab9d99 @Glitch18 1c0dabf @nemequ
 - neon/sra_n: Add scalar function implementations 272c2cf @Glitch18
-- neon/sri_n: add 128-bit implementations aa832e1 @nemequ
-- neon/sri_n: Add scalar function implementations dcbcab5 @Glitch18
-- neon/sri_n: native and portable f6cf839 @ngzhian
+- neon/sri_n: add 128-bit, native, portable & scalar implementations aa832e1 @nemequ dcbcab5 @Glitch18 f6cf839 @ngzhian
 - neon/st1: Add f16 functions f58bd3c @Glitch18
 - neon/st2: Implement remaining functions 43c4b52 @Glitch18
-- neon/st2_lane: Implement remaining functions 4cbed4a @Glitch18
-- neon/st2_lane: portable and native for _{u,s}{8,16,32} 8ee1eb4 @ngzhian
+- neon/st2_lane: portable and native for 8ee1eb4 @ngzhian 4cbed4a @Glitch18
 - neon/st2,st1: use zip + st1 to implement st2 7929406 @ngzhian
 - neon/st2: vst2(q) f32 s8 s16 s32 u8 u16 u32 1e38dcb @ngzhian
 - neon/st3: Add shuffle vector implementations 52da8d4 @Glitch18
-- neon/st3_lane: Implement remaining functions 982d2a9 @Glitch18
-- neon/st3_lane: portable and native *_{s,u}{8,16,32} ae308b2 @ngzhian
+- neon/st3_lane: portable and native  ae308b2 @ngzhian 982d2a9 @Glitch18
 - neon/st3q_u8: Wasm optimization 687460c @ngzhian
-- neon/st4_lane: Implement remaining functions 5be1b07 @Glitch18
-- neon/st4_lane: portable and native *_{s,u}{8,16,32} b231820 @ngzhian
+- neon/st4_lane: portable and native b231820 @ngzhian 5be1b07 @Glitch18
 - neon/subhn: initial implementation ca62754 @nemequ
 - neon/sub: Implements the two remaining scalar functions 74e5b82 @Glitch18
 - neon/subl_high: initial implementation 36d6d11 @dgazzoni
 - neon/tbl: add WASM implementation of vtbl1_u8 d05fa59 @nemequ
-- neon: test for MMX/SSE instead of x86 when choosing implementation 0366dab @nemequ
 - neon/tst: implement scalar functions 41c2f8a @Glitch18
 - neon/types: remove duplicate NEON float16_t definitions 7f40f35 @dgazzoni
 - neon/types: reverse logic for SIMDE_ARM_NEON_FORCE_NATIVE_TYPES 7776a8c @nemequ
@@ -248,44 +202,42 @@ each commit themselves.
 - The fix for GCC bug #95483 wasn't in a release until 11.2 11d95f8 @nemequ
 - fix array size wrong size (caught by GCC 12) c6179cb @Lithrein
 
-### MMX
-
 ### SSE*
-- sse2: workaround missing `vcvtnq_s32_f32` on GCC e11258e @jpcima
-- sse2: fix incompatible argument in A32 impl. of `_mm_cvtps_epi32` b5fbe39 @jpcima
-- ssse3: Add SSE2 integer abs implementation 2de8624 @aqrit
-- sse4.2: re-enable native `_mm_cmpgt_epi64` 7117c48 @aqrit
-- sse2: remove AArch64 implementation of _mm_movemask_epi8 c595f6b @nemequ
-- sse4.1: fix AArch64 implementation of simde_x_mm_blendv_epi64 978d1f7 @milot-mirdita
-- sse2: ignore broken _mm_loadu_si{16,32} on GCC 4b7394f @nemequ
-- sse2: use simde_math_{add,sub}s_* for _mm_{add,sub}s_* functions 09d725d @nemequ
-- sse4.1: _mm_blendv_epi8: add sse2 and update wasm_simd128 implementions 2dbc124 @aqrit
-- sse4.1: add some casts to make clang -Weverything happy 5f000af @nemequ
-- sse2: vcvtnq_s32_f32 is armv8-specific 98075d0 @nemequ
-- sse2: don't require constants for _mm_srai_epi{16,32} 8bee92a @????
-- sse2: add fast-math WASM implementation of _mm_cvtps_epi32 24c503f @nemequ
-- sse2: prefer shuffle implementation of _mm_shuffle_epi32 to NEON d2ce706 @nemequ
-- sse2: correct typos in simde_x_mm_broadcastlow_pd f8ce9bb @rosbif
-- sse: prefer SIMDE_SHUFFLE_VECTOR implementation of _mm_shuffle_ps 377e350 @nemequ
-- sse: don't use armv7 impl of _MM_TRANSPOSE4_PS on armv8 b5fb757 @nemequ
-- sse, sse2: work around GCC bug #100927 80472b7 @nemequ
-- sse2: fix set but not used variable in _mm_cvtps_epi32 f460666 @nemequ
-- sse, sse2: sync clang-12 changes for vec_cpsgn 1ba1596 @simba611
-- sse, sse2: fix vec_cpsign order test 1465c48 @nemequ
-- sse, sse2: clean up several shuffle macros cc6dc18 @nemequ
-- sse2: add parenthesis around macro arguments b394520 @nemequ
-- sse2: remove statement expr requirement for NEON srli/srai macros da4d24f @nemequ
-- sse4.1: replace NEON implementations with shuffle-based implementations 29a3cb4 @nemequ
-- sse4.1: remove statement expr dependency in blend functions 01fb894 @nemequ
-- sse4.1: use NEON types instead of vector in insert implementations 489e36c @nemequ
-- sse2, sse4.1: pull in improved packs/packus implementations from WASM 7b1df61 @nemequ
-- sse: replace _mm_prefetch implementation 26d515f @nemequ
-- sse: use portable implementation to work around llvm bug #344589 79738de @nemequ
-- sse4.2: work around more warnings on old clang 3f186a0 @nemequ
 - sse: avoid including windows.h when possible 750f20d @boris-kuz
-- _mm_insert_ps: incorrect handling of the control 94e7569 @????
-- fix A32V7 version of _mm_test{nz,}c_si128 e7c70a2 @mr-c
+- sse: don't use armv7 impl of _MM_TRANSPOSE4_PS on armv8 b5fb757 @nemequ
 - sse, mmx: fix clang-11 on POWER a0e9f9f @nemequ
+- sse: prefer SIMDE_SHUFFLE_VECTOR implementation of _mm_shuffle_ps 377e350 @nemequ
+- sse: replace _mm_prefetch implementation 26d515f @nemequ
+- sse, sse2: clean up several shuffle macros cc6dc18 @nemequ
+- sse, sse2: fix vec_cpsign order test 1465c48 @nemequ
+- sse, sse2: sync clang-12 changes for vec_cpsgn 1ba1596 @simba611
+- sse, sse2: work around GCC bug #100927 80472b7 @nemequ
+- sse: use portable implementation to work around llvm bug #344589 79738de @nemequ
+- sse2: add fast-math WASM implementation of _mm_cvtps_epi32 24c503f @nemequ
+- sse2: add parenthesis around macro arguments b394520 @nemequ
+- sse2: correct typos in simde_x_mm_broadcastlow_pd f8ce9bb @rosbif
+- sse2: don't require constants for _mm_srai_epi{16,32} 8bee92a @????
+- sse2: fix incompatible argument in A32 impl. of `_mm_cvtps_epi32` b5fbe39 @jpcima
+- sse2: fix set but not used variable in _mm_cvtps_epi32 f460666 @nemequ
+- sse2: ignore broken _mm_loadu_si{16,32} on GCC 4b7394f @nemequ
+- sse2: prefer shuffle implementation of _mm_shuffle_epi32 to NEON d2ce706 @nemequ
+- sse2: remove AArch64 implementation of _mm_movemask_epi8 c595f6b @nemequ
+- sse2: remove statement expr requirement for NEON srli/srai macros da4d24f @nemequ
+- sse2, sse4.1: pull in improved packs/packus implementations from WASM 7b1df61 @nemequ
+- sse2: use simde_math_{add,sub}s_* for _mm_{add,sub}s_* functions 09d725d @nemequ
+- sse2: vcvtnq_s32_f32 is armv8-specific 98075d0 @nemequ
+- sse2: workaround missing `vcvtnq_s32_f32` on GCC e11258e @jpcima
+- ssse3: Add SSE2 integer abs implementation 2de8624 @aqrit
+- sse4.1 `_mm_insert_ps`: incorrect handling of the control 94e7569 @MirJawadMairaj
+- sse4.1: add some casts to make clang -Weverything happy 5f000af @nemequ
+- sse4.1: fix AArch64 implementation of simde_x_mm_blendv_epi64 978d1f7 @milot-mirdita
+- sse4.1: _mm_blendv_epi8: add sse2 and update wasm_simd128 implementions 2dbc124 @aqrit
+- sse4.1: remove statement expr dependency in blend functions 01fb894 @nemequ
+- sse4.1: replace NEON implementations with shuffle-based implementations 29a3cb4 @nemequ
+- sse4.1: use NEON types instead of vector in insert implementations 489e36c @nemequ
+- sse4.2: re-enable native `_mm_cmpgt_epi64` 7117c48 @aqrit
+- sse4.2: work around more warnings on old clang 3f186a0 @nemequ
+- sse4.1: fix A32V7 version of `_mm_test{nz,}c_si128` e7c70a2 @mr-c
 
 ### AVX
 - avx: work around missing `_mm256_{load,store}u_m128{,i,d}` on LCC a3a39e2 @nemequ
@@ -302,93 +254,66 @@ each commit themselves.
 - avx2: separate natural vector length for float, int, and double types 6d1896d @nemequ
 
 ### AVX512
-- avx512/abs: add SSE2 implementation of `_mm_abs_epi64` 5c2f423 @aqrit
-- avx512/madd: fix arguments for native aliases ae545ce @nemequ
-- avx512/madd: explicitly promote 16-bit elements to 32-bit e5dd146 @nemequ
 - avx512: work around several bugs in older versions of clang e64231e @nemequ
-- axv512/or: implement _mm512_mask_or_pd function b7933e6 @????
-- avx512/insert: implement inserti{,_mask,_maskz}_{32x8,64x2} 8e306d1 @simba611
-- avx512/or, avx512/xor: regenerate tests using 32-bit ints instead of 64 e1de51d @nemequ
-- avx512/insert: implement mm512{_mask,_maskz}_insert{f32x8,64x2} 2c8b052 @????
-- avx512/xor: implement mm512_mask(z)_xor_pd/s functions 854f913 @????
-- avx512/or: implement mm512_mask(z)_or_ps/d functions 6cda738 @????
-- avx512/mullo: implement mm512_mullo_epi64 with mask(z) 8545d26 @????
-- avx512:compress: implement mm256_mask(z)_compress(storeu)_p* a7386b5 @simba611
-- avx512/insert: convert macros to functions, regenerate old-style tests 0ba2085 @nemequ
-- avx512/fmsub: implement _fmsub_ functions for AXV512VL b7df811 @simba611
-- avx512/compress: implement _mm256_mask_compress_pd d1223d4 @simba611
-- avx512/cmpeq: implement _mm512_mask_cmpeq_epi8_mask 88d2faf @nemequ
-- avx512/cmpneq: initial implementation of 128-bit and 256-bit functions 34194f2 @nemequ
-- avx512/abs: work around buggy pd functions in GCC 7 - 8.2 605c92a @anrodrig
+- avx512: add several new functions ccc0757 @anrodrig b3535c3 @nemequ
 - avx512: implement mm*_mask(z)_compress(storeu)_* dab908e @simba611
-- avx512: add tests for previous commit (104a99bc) b3535c3 @nemequ
-- avx512: add several new functions ccc0757 @anrodrig
-- avx512/cvtt: add simde_mm{_mask,_maskz}_cvttpd_epi64 d2f518a @nemequ
-- avx512/cvt: add simde_mm{_mask,_maskz}_cvtepi64_pd 292e1e2 @nemequ
-- avx512/unpacklo: added vector size conditional 3924339 @simba611
-- avx512/unpacklo: implement mm512_unpacklo_* functions 8582277 @simba611
-- avx512/unpacklo: implement mask variants of unpacklo 0c4775e @simba611
-- avx512/unpack{hi,lo}: implement mm256_mask(z)_unpack* functions ca8c102 @simba611
-- avx512/unpack{hi,lo}: implement mask variants of unpacklo b2c176f @simba611
-- avx512/range: remove CONSTIFY macro usage 8bc81ca @nemequ
-- avx512/range: implement mm512_range_ps/d functions d59e3f5 @simba611
 - avx512: implement mm_mask(z)_unpack* funcs 7aa3155 @simba611
-- avx512/range: fix variable names in macro implementations 8ccb363 @nemequ
-- avx512/range: implement mm(256, 512)_mask(z)_range_p* 8bf0305 @simba611
-- avx512/roundscale: initial implementation e47e703 @simba611
-- avx512/round, avx512/roundscale: add shorter vector fallbacks b542b01 @simba611
-- avx512/roundscale: implement simde_mm{256,512}_roundscale_ps 6ddf1a2 @simba611
-- avx512/range: don't used masked comparisons for 128/256-bit versions b8e63b4 @nemequ
-- avx512/range: fix fallback macros 6b8d8b8 @nemequ
-- avx512/roundscale_round: implement remaining functions db7a52a @simba611
-- avx512/range_rounnd,round: move range_round functions out of round d382488 @simba611
+- avx512: initial implementation f35090a @simba611
+- avx512/4dpwssd: implement complete function family 5bbf50f @simba611
+- avx512/4dpwssds: initial implementation 22b8b97 @simba611
+- avx512/abs: add SSE2 implementation of `_mm_abs_epi64` 5c2f423 @aqrit
+- avx512/abs: work around buggy pd functions in GCC 7 - 8.2 605c92a @anrodrig
+- avx512/bitshuffle: initial implementation c92a13b @simba611
+- avx512/cmpeq: implement _mm512_mask_cmpeq_epi8_mask 88d2faf @nemequ
+- avx512/cmpge: finish implementing all functions 9a4d0de 0b5de15 @nemequ
 - avx512/cmp{g,l}e: AVX-512 implementations of non-mask functions ca1812d @nemequ
 - avx512/cmple: finish implementations of all cmple functions 06aa828 @nemequ
-- avx512/cmpge: fix bad _mm512_cmpge_epi64_mask implementation 0b5de15 @nemequ
-- avx512/cmpge: finish implementing all functions 9a4d0de @nemequ
-- avx512/range: implement mm{,512}{,_mask,_maskz}_range_round* 37ab069 @simba611
-- avx512/rorv: initial implementation of _mm_rorv_epi32 1fa7764 @simba611
-- avx512/scalef: implement remaining functions 482bf32 @simba611
-- avx512/conflict: implements mm_conflict_epi32 c8f2755 @simba611
-- avx512/scalef: initial implementation 581bf31 @simba611
-- avx512/rol: implement remaining functions 9a52011 @simba611
-- avx512/rolv: initial implementation a2e7632 @simba611
-- avx512: initial implementation f35090a @simba611
-- avx512/ternarylogic: initial implementation 30eb81e @nemequ
-- avx512/conflict: implement missing functions b6887ce @simba611
-- avx512/multishift: initial implementation 6b125ec @simba611
-- avx512/dbsad: initial implementation d659f42 @simba611
-- avx512/dpbusd: initial implementation 913a0a4 @simba611
-- avx512/ternarylogic: implement remaining functions 7faedd6 @simba611
-- avx512/shldv: initial implementation cddc500 @simba611
-- avx512/popcnt: initial implementation d5ec32a @simba611
-- avx512/dbsad: add vector extension impl. and improve scalar version 0c76c5e @simba611
-- avx512/cvtt: _mm_cvttpd_epi64 is only available on x86_64 e842f29 @nemequ
-- avx512/shldv: limit shuffle-based version to little endian 9b08cfc @nemequ
-- avx512/popcnt: implement remaining functions b17b646 @simba611
-- avx512/dpbf16: initial implementation 18b4e74 @simba611
-- avx512/4dpwssd: implement complete function family 5bbf50f @simba611
-- avx512/dpwssd: initial implementation 973df0e @simba611
-- avx512/bitshuffle: initial implementation c92a13b @simba611
-- avx512/dpbusd: implement remaining functions ff0d35a @simba611
-- avx512/set, avx512/popcnt: use _mm512_set_epi8 only when available aa5746f @nemequ
-- avx512/roundscale: don't assume IEEE 754 storage 98e6a60 @simba611
-- avx512/4dpwssds: initial implementation 22b8b97 @simba611
-- avx512/dpbf16: implement remaining functions 0ec8d72 @simba611
-- avx512/dpwssds: initial implementation fe93582 @simba611
-- avx512/cvt: add _mm512_cvtepu32_ps 93d3619 @nemequ
+- avx512/cmpneq: initial implementation of 128-bit and 256-bit functions 34194f2 @nemequ
+- avx512/compress: implement `_mm256_mask_compress_pd` d1223d4 @simba611
+- avx512:compress: implement `_mm256_mask(z)_compress(storeu)_p*` a7386b5 @simba611
+- avx512/conflict: implement missing functions b6887ce c8f2755 @simba611
+- avx512/cvt: add `_mm512_cvtepu32_ps` `_mm{_mask,_maskz}_cvtepi64_pd 292e1e2 @nemequ
+- avx512/cvtt: add `_mm{_mask,_maskz}_cvttpd_epi64` d2f518a e842f29 @nemequ
+- avx512/dbsad: initial implementation d659f42 0c76c5e @simba611
+- avx512/dpbf16: initial implementation 18b4e74 0ec8d72 @simba611
+- avx512/dpbusd: initial implementation 913a0a4 ff0d35a @simba611
 - avx512/dpbusds: complete function family 34f2488 @simba611
+- avx512/dpwssd: initial implementation 973df0e @simba611
+- avx512/dpwssds: initial implementation fe93582 @simba611
 - avx512/fixupimm: initial implementation 441339e @simba611
-- avx512/permutex2var: work around incorrect definition on old clang 647279d @nemequ
-- avx512/scalef: _mm_mask_scalef_round_ss is still missing in GCC 22be4e8 @nemeq
-- avx512/scalef: work around for GCC bug #101614 f60c159 @nemequ
-- avx512/permutex2var: hard-code types in casts instead of using typeof 8893116 @nemequ
+- avx512/fmsub: implement _fmsub_ functions for AXV512VL b7df811 @simba611
+- avx512/insert: implement inserti{,_mask,_maskz}_{32x8,64x2} mm512{_mask,_maskz}_insert{f32x8,64x2} 2c8b052 @simba611 8e306d1 @simba611 0ba2085 @nemequ
 - avx512/load_pd: initial implementation 8445684 @operasfantom
 - avx512/load_ps: initial implementation d588049 @operasfantom
-- avx512/setzero: fix native aliases c900d5e @????
-- avx512/rorv: implement _mm{256,512}{,_mask,_maskz}_rorv_epi{32,64} b1745c5 @simba611
-- simde/scalef: add scalef_ss/sd d9898e5 @simba611
+- avx512/madd: explicitly promote 16-bit elements to 32-bit e5dd146 @nemequ
+- avx512/madd: fix arguments for native aliases ae545ce @nemequ
+- avx512/mullo: implement mm512_mullo_epi64 with mask(z) 8545d26 @8545d26
+- avx512/multishift: initial implementation 6b125ec @simba611
+- avx512/or, avx512/xor: regenerate tests using 32-bit ints instead of 64 e1de51d @nemequ
+- avx512/or: implement mm512_mask(z)_or_ps/d functions 6cda738 b7933e6 @simba611
+- avx512/permutex2var: hard-code types in casts instead of using typeof 8893116 @nemequ
+- avx512/permutex2var: work around incorrect definition on old clang 647279d @nemequ
+- avx512/popcnt: initial implementation d5ec32a b17b646 @simba611
+- avx512/range: initial implementation mm512_range_ps/d functions d59e3f5 37ab069 8bf0305  @simba611 8bc81ca 8ccb363 6b8d8b8 b8e63b4 @nemequ
+- avx512/range_rounnd,round: move range_round functions out of round d382488 @simba611
+- avx512/rol: implement remaining functions 9a52011 @simba611
+- avx512/rolv: initial implementation a2e7632 b1745c5 1fa7764 @simba611
+- avx512/round, avx512/roundscale: add shorter vector fallbacks b542b01 @simba611
+- avx512/roundscale: initial implementation e47e703 6ddf1a2 98e6a60 @simba611
+- avx512/roundscale_round: implement remaining functions db7a52a @simba611
+- avx512/scalef: initial implementation 581bf31 482bf32 @simba611 22be4e8f60c159 @nemequ
+- avx512/set, avx512/popcnt: use _mm512_set_epi8 only when available aa5746f @nemequ
+- avx512/setzero: fix native aliases c900d5e @EleonoreMizo
+- avx512/shldv: initial implementation cddc500 @simba611 9b08cfc @nemequ
+- avx512/ternarylogic: initial implementation 30eb81e @nemequ 7faedd6 @simba611
+- avx512/unpack{hi,lo}: implement mask variants of unpacklo b2c176f @simba611
+- avx512/unpack{hi,lo}: implement mm256_mask(z)_unpack* functions ca8c102 @simba611
+- avx512/unpacklo: added vector size conditional 3924339 @simba611
+- avx512/unpacklo: implement mask variants of unpacklo 0c4775e @simba611
+- avx512/unpacklo: implement mm512_unpacklo_* functions 8582277 @simba611
+- avx512/xor: implement mm512_mask(z)_xor_pd/s functions 854f913 @simba611
 - Properly map __mm functions to __simde_mm 96c963f @psaab
+- simde/scalef: add scalef_ss/sd d9898e5 @simba611
 
 ### GFNI 
 - gfni: improve ARM NEON implementation a99a3ec @rosbif
