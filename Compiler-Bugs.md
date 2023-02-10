@@ -51,7 +51,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~101714~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101714) | 10.2.1 | 12.1 | Implementation incorrect | [POWER] vec_min / vec_max handles NaN incorrectly when evaluated at compile time |
 | GCC | [~101985~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101985) | 9, 10, 11 | 12.0 | Implementation incorrect | [POWER] vec_cpsgn parameter order was reversed |
 | Clang | [45541](https://bugs.llvm.org/show_bug.cgi?id=45541) | |  | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
-| Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | |  | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int. Fixed in clang 11.0.|
+| Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | | 11 | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int.|
 | Clang | [45959](https://bugs.llvm.org/show_bug.cgi?id=45959) | |  | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
 | Clang | [46770](https://bugs.llvm.org/show_bug.cgi?id=46770) | |  | API missing / incorrect | [ppc] vec_sel variants missing |
 | Clang | [46844](https://bugs.llvm.org/show_bug.cgi?id=46844) | | 12 (AArch64-only) | Incorrect optimization | [AArch64] incorrect results from vcvt* functions with negative inputs when optimization is enabled. |
@@ -60,12 +60,12 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [~44589~](https://bugs.llvm.org/show_bug.cgi?id=44589) | |  | Spurious warning | _mm_extract_pi16 and _mm_insert_pi16 warn with -Wvector-conversion. Fixed in clang 11.0 |
 | Clang | [48257](https://bugs.llvm.org/show_bug.cgi?id=48257) | |  | Spurious warning | vget_lane_p64 triggers -Wvector-conversion diagnostic |
 | Clang | [48673](https://bugs.llvm.org/show_bug.cgi?id=48673) | |  | API missing / incorrect | [x86] _mm_frcz_ss and _mm_frcz_sd should take two parameters |
-| Clang | [48718](https://bugs.llvm.org/show_bug.cgi?id=48718) | |  | API missing / incorrect | NEON scalar comparison functions should return unsigned values |
-| Clang | ~[49716](https://bugs.llvm.org/show_bug.cgi?id=49716)~ | 7+ | | ICE | clang segfault at -O2 in C mode |
-| Clang | [50893](https://bugs.llvm.org/show_bug.cgi?id=50893) | 11.0 |  | ICE | Compiler error when converting from vector of 2x32 to 2x64-bit int on POWER7 |
-| Clang | [50901](https://bugs.llvm.org/show_bug.cgi?id=50901) | 11.0 |  | ICE | [power7] error in backend: Cannot select v16i8 = PPCISD::SCALAR_TO_VECTOR_PERMUTED |
-| Clang | [50905](https://bugs.llvm.org/show_bug.cgi?id=50905) | 11.0 |  | Perf | slow code for absolute value of int8 x 16 vector on POWER9 at -O3 |
-| Clang | [50932](https://bugs.llvm.org/show_bug.cgi?id=50932) |  |  | API missing / incorrect | [POWER] vec_bperm missing documented signatures |
+| Clang | [~48718~](https://bugs.llvm.org/show_bug.cgi?id=48718) | | 12 | API missing / incorrect | NEON scalar comparison functions should return unsigned values |
+| Clang | ~[49716](https://bugs.llvm.org/show_bug.cgi?id=49716)~ | 7+ | 13 | ICE | clang segfault at -O2 in C mode |
+| Clang | [~BZ50893~](https://bugs.llvm.org/show_bug.cgi?id=50893) [~GH50237~](https://github.com/llvm/llvm-project/issues/50237) | 11.0 | 13.0 | ICE | Compiler error when converting from vector of 2x32 to 2x64-bit int on POWER7 |
+| Clang | [~BZ50901~](https://bugs.llvm.org/show_bug.cgi?id=50901) [~GH50245~](https://github.com/llvm/llvm-project/issues/50245) | 11.0 | 13.0 | ICE | [power7] error in backend: Cannot select v16i8 = PPCISD::SCALAR_TO_VECTOR_PERMUTED |
+| Clang | [BZ50905](https://bugs.llvm.org/show_bug.cgi?id=50905) [GH50249](https://github.com/llvm/llvm-project/issues/50249) | 11.0 |  | Perf | slow code for absolute value of int8 x 16 vector on POWER9 at -O3 |
+| Clang | [BZ50932](https://bugs.llvm.org/show_bug.cgi?id=50932) [GH50276](https://github.com/llvm/llvm-project/issues/50276) |  |  | API missing / incorrect | [POWER] vec_bperm missing documented signatures |
 | Clang | ~[51992](https://bugs.llvm.org/show_bug.cgi?id=51992)~ | 14-dev | [14-dev](https://reviews.llvm.org/rGe2f6290e06be) |  ICE | Regression [VectorCombine] ScalarizationResult destructor assertion due to SafeWithFreeze and scalarizeLoadExtract |
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | |  | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | |  | ICE | Crash in WebAssembly Register Stackify with tot |
