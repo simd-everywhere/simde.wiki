@@ -39,7 +39,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~94385~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94385) |  | 9.4/10.1 | ICE | [10 Regression] Internal compiler error for __builtin_convertvector + statement expr. Latent bug in GCC 9. |
 | GCC | [~94488~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94488) |  | 8.5/9.4/10.1 | ICE | [AArch64] ICE on right shift of V2DImode by DImode shift. |
 | GCC | [~96174~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=96174) | | 9.4/10.2 | API missing / incorrect | AVX-512 functions missing when compiled without optimization. |
-| GCC | [98428](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98428) | |  | ICE | ICE with omp simd loop + optimization |
+| GCC | [~98428~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98428) | 11 | 11.1 | ICE | ICE with omp simd loop + optimization |
 | GCC | [~98521~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98521) | 10.2.1 | 10.3 | API missing / incorrect | [x86] _mm256_cmov_si256 XOP function is missing. |
 | GCC | [97248](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97248) | |  | ICE | [mips] unrecognizable insn when left shifting uint64 vector by scalar with MSA |
 | GCC | [~99754~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=99754) | 11 12 | 11.4 12.1 | API missing / incorrect | [sse2] new _mm_loadu_si16 and _mm_loadu_si32 implemented incorrectly | Incorrect implementation |
