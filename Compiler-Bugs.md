@@ -48,8 +48,8 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~100762~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100762) | 10.2 | 12.1 | ICE | [mips+msa] ICE when comparing 64 bit vectors |
 | GCC | [100927](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100927) | 10.2 | | Incorrect optimization | [sse2] floating point to integer conversion functions incorrect results w/ NaN constants + optimization |
 | GCC | [~105339~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=105339) | 9, 10, 11, 12 | 9.5, 10.4, 11.4, 12.1 | API missing / incorrect | [x86] missing AVX-512F scalef functions when optimization is disabled|
-| GCC | [101714](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101714) | | | Implementation incorrect | [POWER] vec_min / vec_max handles NaN incorrectly when evaluated at compile time |
-| GCC | [101985](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101985) | 9, 10, 11 | 12.0 | Implementation incorrect | [POWER] vec_cpsgn parameter order was reversed |
+| GCC | [~101714~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101714) | 10.2.1 | 12.1 | Implementation incorrect | [POWER] vec_min / vec_max handles NaN incorrectly when evaluated at compile time |
+| GCC | [~101985~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101985) | 9, 10, 11 | 12.0 | Implementation incorrect | [POWER] vec_cpsgn parameter order was reversed |
 | Clang | [45541](https://bugs.llvm.org/show_bug.cgi?id=45541) | |  | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | |  | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int. Fixed in clang 11.0.|
 | Clang | [45959](https://bugs.llvm.org/show_bug.cgi?id=45959) | |  | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
