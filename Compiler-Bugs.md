@@ -44,8 +44,8 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [97248](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97248) | |  | ICE | [mips] unrecognizable insn when left shifting uint64 vector by scalar with MSA |
 | GCC | [~99754~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=99754) | 11 12 | 11.4 12.1 | API missing / incorrect | [sse2] new _mm_loadu_si16 and _mm_loadu_si32 implemented incorrectly | Incorrect implementation |
 | GCC | [~100760~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100760) | 10.2 | 12.1 | ICE | [mips + msa] ICE: maximum number of generated reload insns per insn achieved |
-| GCC | [100761](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100761) | 10.2 |  | ICE | [mips+msa] ICE when using __builtin_convertvector to convert from u8x8 to u8x16 |
-| GCC | [100762](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100762) | 10.2 | | ICE | [mips+msa] ICE when comparing 64 bit vectors |
+| GCC | [~100761~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100761) | 10.2 | 12.1 | ICE | [mips+msa] ICE when using __builtin_convertvector to convert from u8x8 to u8x16 |
+| GCC | [~100762~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100762) | 10.2 | 12.1 | ICE | [mips+msa] ICE when comparing 64 bit vectors |
 | GCC | [100927](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100927) | 10.2 | | Incorrect optimization | [sse2] floating point to integer conversion functions incorrect results w/ NaN constants + optimization |
 | GCC | [~105339~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=105339) | 9, 10, 11, 12 | 9.5, 10.4, 11.4, 12.1 | API missing / incorrect | [x86] missing AVX-512F scalef functions when optimization is disabled|
 | GCC | [101714](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101714) | | | Implementation incorrect | [POWER] vec_min / vec_max handles NaN incorrectly when evaluated at compile time |
