@@ -12,6 +12,7 @@ The following projects are known to use SIMDe:
  * [Spoa](https://github.com/rvaser/spoa) ­— c++ implementation of the partial order alignment algorithm which is used to generate [consensus sequences](https://en.wikipedia.org/wiki/Consensus_sequence)
  * [Surge](https://github.com/surge-synthesizer/surge) — an open source digital synthesizer
  * [wabt](https://github.com/WebAssembly/wabt) - The WebAssembly Binary Toolkit, a suite of tools for WebAssembly
+ * [scikit-bio](http://scikit-bio.org/) - Python package providing data structures, algorithms, and educational resources for bioinformatics. 
 
 If you are using SIMDe, please add your project to the list.
 
