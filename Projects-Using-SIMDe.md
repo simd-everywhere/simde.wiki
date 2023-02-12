@@ -19,6 +19,8 @@ The following projects are known to use SIMDe:
  * [SuperTuxKart](https://supertuxkart.net) - 3D arcade racer with a variety of characters, tracks, and modes to play
  * [rna-star](https://github.com/alexdobin/STAR/) - ultrafast universal RNA-seq aligner
  * [abPOA](https://github.com/yangao07/abPOA) - a SIMD-based C library for fast partial order alignment using adaptive band 
+ * [hhsuite](https://github.com/soedinglab/hh-suite) - sensitive protein sequence searching based on HMM-HMM alignment
+
 
 If you are using SIMDe, please add your project to the list.
 
