@@ -14,6 +14,11 @@ The following projects are known to use SIMDe:
  * [wabt](https://github.com/WebAssembly/wabt) - The WebAssembly Binary Toolkit, a suite of tools for WebAssembly
  * [scikit-bio](http://scikit-bio.org/) - Python package providing data structures, algorithms, and educational resources for bioinformatics. 
  * [vg](https://github.com/vgteam/vg#vg) - variation graph data structures, interchange formats, alignment, genotyping, and variant calling methods
+ * [Emscripten](https://emscripten.org/) - a complete compiler toolchain to WebAssembly, using LLVM, with a special focus on speed, size, and the Web platform.
+ * [Raptor](https://github.com/seqan/raptor) - pre-filter for querying very large collections of nucleotide sequences\
+ * [SuperTuxKart](https://supertuxkart.net) - 3D arcade racer with a variety of characters, tracks, and modes to play
+ * [rna-star](https://github.com/alexdobin/STAR/) - ultrafast universal RNA-seq aligner
+ * [abPOA](https://github.com/yangao07/abPOA) - a SIMD-based C library for fast partial order alignment using adaptive band 
 
 If you are using SIMDe, please add your project to the list.
 
