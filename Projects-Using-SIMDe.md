@@ -13,6 +13,7 @@ The following projects are known to use SIMDe:
  * [Surge](https://github.com/surge-synthesizer/surge) — an open source digital synthesizer
  * [wabt](https://github.com/WebAssembly/wabt) - The WebAssembly Binary Toolkit, a suite of tools for WebAssembly
  * [scikit-bio](http://scikit-bio.org/) - Python package providing data structures, algorithms, and educational resources for bioinformatics. 
+ * [vg](https://github.com/vgteam/vg#vg) - variation graph data structures, interchange formats, alignment, genotyping, and variant calling methods
 
 If you are using SIMDe, please add your project to the list.
 
