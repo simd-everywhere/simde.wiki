@@ -20,6 +20,7 @@ The following projects are known to use SIMDe:
  * [rna-star](https://github.com/alexdobin/STAR/) - ultrafast universal RNA-seq aligner
  * [abPOA](https://github.com/yangao07/abPOA) - a SIMD-based C library for fast partial order alignment using adaptive band 
  * [hhsuite](https://github.com/soedinglab/hh-suite) - sensitive protein sequence searching based on HMM-HMM alignment
+ * [Boxedwine](https://github.com/danoon2/Boxedwine) - an emulator that runs Windows applications
 
 
 If you are using SIMDe, please add your project to the list.
