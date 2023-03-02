@@ -21,7 +21,8 @@ The following projects are known to use SIMDe:
  * [abPOA](https://github.com/yangao07/abPOA) - a SIMD-based C library for fast partial order alignment using adaptive band 
  * [hhsuite](https://github.com/soedinglab/hh-suite) - sensitive protein sequence searching based on HMM-HMM alignment
  * [Boxedwine](https://github.com/danoon2/Boxedwine) - an emulator that runs Windows applications
-
+ * [VVdeC](https://github.com/fraunhoferhhi/vvdec) - H.266/VVC software decoder
+ * [VVenC](https://github.com/fraunhoferhhi/vvenc) - H.266/VVC software encoder 
 
 If you are using SIMDe, please add your project to the list.
 
