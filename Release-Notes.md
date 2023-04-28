@@ -65,6 +65,7 @@ each commit themselves.
 - neon/cvt: Implement f16 functions b6a9882 @Glitch18
 - neon/cvt, relaxed-simd: add work-around for GCC bug #101614 11aa006 @nemequ
 - neon/cvt, simd128: fix compiler errors on PPC 965e68e @nemequ
+- neon/cvt: clang bug 46844 was fixed in clang 12.0 71e03a6 @mr-c
 - neon/dot_lane: add remaining implementation 3f1c1fa 4a9ca8a @Glitch18
 - neon/dup_lane: Complete implementation of function family 12fb731 df320d1 @Glitch18 014ee00 9461557 @nemequ
 - neon/dup_lane: use dup_n 2b4a009 @ngzhian
@@ -193,6 +194,9 @@ each commit themselves.
 - wasm: load lane memcpy instead of cast to address UBSAN issues 7631312 @wrv
 - wasm: f32x4 and f64x2 nearest roundeven dc75f4c @wrv
 - relaxed-simd: initial support for the WASM relaxed SIMD proposal 083bd2f 3e5515a bf136e7 48954b6 9715924 @nemequ
+- clang wasm: add workaround to fix wasm_i64x2_shl bug 256d9df @Changqing-JING
+- simd128: clang 13 fixed bugs affecting simde_wasm_{v128_load8_lane,i64x2_load32x2} 7bc774f @mr-c
+- wasm simd128: correct trunc_sat _FAST_CONVERSION_RANGE target type e861f2c @mr-c
 
 ## x86 intrinsics
 - Fix native aliases for amd64-only functions f0e9755 @nemequ
@@ -213,6 +217,8 @@ each commit themselves.
 - sse, sse2: sync clang-12 changes for vec_cpsgn 1ba1596 @simba611
 - sse, sse2: work around GCC bug #100927 80472b7 @nemequ
 - sse: use portable implementation to work around llvm bug #344589 79738de @nemequ
+- sse: Suppress min/max macro definitions from windows.h 3465b57 @quyykk
+- sse: Fixed simde_mm_prefetch warnings 9c3d0dc @Epixu
 - sse2: add fast-math WASM implementation of _mm_cvtps_epi32 24c503f @nemequ
 - sse2: add parenthesis around macro arguments b394520 @nemequ
 - sse2: correct typos in simde_x_mm_broadcastlow_pd f8ce9bb @rosbif
@@ -227,6 +233,8 @@ each commit themselves.
 - sse2: use simde_math_{add,sub}s_* for _mm_{add,sub}s_* functions 09d725d @nemequ
 - sse2: vcvtnq_s32_f32 is armv8-specific 98075d0 @nemequ
 - sse2: workaround missing `vcvtnq_s32_f32` on GCC e11258e @jpcima
+- sse2: Fixed parameters to _mm_clflush d46f0e7 @thomasdwu
+- sse2 gcc: bug 99754 was fixed in GCC 12.1 6453f55 @mr-
 - ssse3: Add SSE2 integer abs implementation 2de8624 @aqrit
 - sse4.1 `_mm_insert_ps`: incorrect handling of the control 94e7569 @MirJawadMairaj
 - sse4.1: add some casts to make clang -Weverything happy 5f000af @nemequ
@@ -246,6 +254,7 @@ each commit themselves.
 - avx: use internal symbols in clang fallbacks for cmp_ps/pd functions 35b86b7 @nemequ
 - avx: work around incorrect maskload/store definitions on clang < 3.8 a9313de @nemequ
 - avx: add native calls for _mm256_insertf128_{pd,ps,si256} bab30bb @LaurentThomas
+- avx{,2}: fix maskload illegal mem access 39f723e @k-dominik
 
 ### AVX2
 - avx2: add vector/shuffle implementation of _mm256_madd_epi16 2c2dd73 @nemequ
@@ -254,6 +263,7 @@ each commit themselves.
 - avx2: separate natural vector length for float, int, and double types 6d1896d @nemequ
 
 ### AVX512
+- avx512/{knot,kxor,cmp,cmpeq,compress,cvt,loadu,shuffle,storeu} Additional AVX512{F,BW,VBMI2,VL} ops 1f8d1d2 @mr-c
 - avx512: work around several bugs in older versions of clang e64231e @nemequ
 - avx512: add several new functions ccc0757 @anrodrig b3535c3 @nemequ
 - avx512: implement mm*_mask(z)_compress(storeu)_* dab908e @simba611
@@ -271,6 +281,7 @@ each commit themselves.
 - avx512/cmpneq: initial implementation of 128-bit and 256-bit functions 34194f2 @nemequ
 - avx512/compress: implement `_mm256_mask_compress_pd` d1223d4 @simba611
 - avx512:compress: implement `_mm256_mask(z)_compress(storeu)_p*` a7386b5 @simba611
+- avx512/compress: Mitigate poor compressstore performance on AMD Zen 4 54563e4 @mr-c
 - avx512/conflict: implement missing functions b6887ce c8f2755 @simba611
 - avx512/cvt: add `_mm512_cvtepu32_ps` `_mm{_mask,_maskz}_cvtepi64_pd 292e1e2 @nemequ
 - avx512/cvtt: add `_mm{_mask,_maskz}_cvttpd_epi64` d2f518a e842f29 @nemequ
@@ -314,6 +325,7 @@ each commit themselves.
 - avx512/xor: implement mm512_mask(z)_xor_pd/s functions 854f913 @simba611
 - Properly map __mm functions to __simde_mm 96c963f @psaab
 - simde/scalef: add scalef_ss/sd d9898e5 @simba611
+- gcc i686 mm*_dpbf16_ps: skip vector ops due to rounding error b721e9d @mr-c 
 
 ### GFNI 
 - gfni: improve ARM NEON implementation a99a3ec @rosbif
@@ -362,6 +374,11 @@ each commit themselves.
 - arch: __ARM_ARCH now (v8.1+) encodes the minor version b0b22d1 @nemequ
 - arch: set SIMDE_ARCH_ARM for AArch64 on MSVC 1d8befc @nemequ
 
+### arm64
+- arm64 windows: fix simd128.h build error dad8cad @Changqing-JING
+- mips/msa: fix for Windows ARM64 0f988c9 @Changqing-JIN
+- arm/neon: workaround on ARM64 windows bug b54dfcb @Changqing-JING
+
 ### z/Arch
 - Correctly detect and handle z/Arch and its vector extensions 4a3f466 @nemequ
 - Fix z/Arch without zvector. b8af226 @nemequ
@@ -377,6 +394,7 @@ each commit themselves.
 - gfni: add z/Arch version c12f111 @rosbif
 - x86,arm/neon: Correct z/Arch versions 50fba9b @rosbif
 - features: add z/arch to SIMDE_NATURAL_VECTOR_SIZE d41999b @nemequ
+- arm/neon/qdmulh s390 gcc-12: __builtin_shufflevector is misbehaving 23a2441 @mr-c
 
 ### Altivec
 - sse, sse2: generate to/from altivec functions for SSE/SSE2 types. dd3ff53 @nemequ
@@ -388,6 +406,10 @@ each commit themselves.
 ### e2k (Elbrus
 - e2k: Introduce E2K (Elbrus) architecture 093b2c5 @makise-homura
 - e2k, ppc: Make shifts unsigned 24ddeba @makise-homura
+
+### Power
+- gcc power: bugs 1007[012] fixed in GCC 12.1 c23208d @mr-c
+- gcc power: vec_cpsgn argument reversal fixed in 12.0 296362c @mr-c
 
 ## Testing with Docker/Podman & CI
 - gh-actions: add some bionic-era GCC builds ccdd24b @nemequ
@@ -484,6 +506,32 @@ each commit themselves.
 - gh-actions: add -ffast-math builds for GCC and clang de616e7 @nemequ
 - Default to -DSIMDE_CONSTRAINED_COMPILATION when building tests 3d14f8e @nemequ
 - docker emscripten: remove experimental wasm flag for v8 496d88d @wrv
+- resume testing on aarch64 4d1639a @mr-c
+- docker: use qemu-*-static's elf interpreter prefix to simplify 1921112 @mr-c
+- github actions: cross-build & test powepc64le, s390x (later) f0f3d09 @mr-c
+- docker: power: meson cpu_family is just powerpc64 0643db3 @mr-c
+- github actions: sleef: no ccache due to -march=native c709922 @mr-c
+- github actions: use ccache to speed up builds 73dddb7 @mr-c
+- github actions: clang 1[45]; gcc 12 on riscv64 with qemu e5c02d4 @mr-c
+- GitHub Actions: Resume running the mscv arm tests on all branches 782d816 @mr-c
+- circle ci: ccache for non-native builds ee79d7d @mr-c
+- docker i686: cap at prescott, not =native e12eab6 @mr-c
+- circle ci: i686 was actually compiling for x86_64 :-( 7670e63 @mr-c
+- circle ci: test i686 with gcc-11 -O2 0a69604 @mr-c
+- circle-ci: modernize build, especially for i686 & loongson 22b73ba @mr-c
+- docker: ppc64el, riscv64, s390x cross compiling 3fa1d18 @mr-c
+- circleci: i686 gcc, only gcc-11 + O2 for now 7e70d02 @mr-c
+- GA Emscripten: temporarily only run "native" tests 1b6bde7 @mr-c
+- docker emscripten: fix v8 path, install ccache 8537dd9 @mr-c
+- ga: actionlint/shellcheck inspired cleanups 8182065 @mr-c
+- GitHub Actions qemu: resuming build+test on s390x cb6a0da @mr-c
+- CI: meson newer than 0.56 skips tests d08cb7b @mr-c
+- GitHub Actions: drop cmake for meson. 9d69cff @mr-c
+- circleci & cirrus: pipx instead of pip for meson 3211797 @mr-c
+- semaphore CI: fix test execution by using mason 1b05684 @mr-c
+- GitHub Actions: more skipping of emul tests to save time b473b8b @mr-c
+- Appveyor: use ccache 56b2ff2 @mr-c
+- Azure CI: user newer clang for check 3b663fe @mr-c
 
 ## Misc
 - Improve abs function performance on SSE/SSE2 093f6ee @jpcima
@@ -525,6 +573,9 @@ each commit themselves.
 - Wrap static assertions in code to disable -Wreserved-identifier d1fc7b5 @nemequ
 - Add missing `static const` in simde-math.h. NFC 6bd6562 @sbc100
 - wasm128, sse2: disable -Wvector-conversion when calling vgetq_lane_s64 679b970 @nemequ
+- test: skip NAN producing (sub-)tests for -ffast-math eb99f7c @mr-c
+- README: add CodeCov.io badge; freshen chat link 1c48030 @mr-c
+- emscripten; don't use __builtin_roundeven{f,} even if defined 51b9941 @mr-c
 
 ~~~
 Template for next time
