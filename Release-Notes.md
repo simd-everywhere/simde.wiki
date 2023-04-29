@@ -37,12 +37,12 @@ Specifically for AVX-512, of the 5270 functions currently in AVX-512, SIMDe impl
 - [AVX_VNNI](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx_vnni): 8 of 16 (50.00%)
 
 ### Additions to existing families
-- AVX512F: 579 additional, 856 total of 2660 (31.80%)
-- AVX512BW: 178 additional, 335 total of 828 (40.46%)
-- AVX512DQ: 77 additional, 111 total of 399 (27.82%)
-- AVX512_VBMI: 9 additional, 30 total of 30 :100:
-- KNCNI: 113 additional, 114 total of 595 (19.16%)
-- VPCLMULQDQ: 1 additiona, 2 total of 2 :100:
+- [AVX512F](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512f): 579 additional, 856 total of 2660 (31.80%)
+- [AVX512BW](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512bw): 178 additional, 335 total of 828 (40.46%)
+- [AVX512DQ](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512dq): 77 additional, 111 total of 399 (27.82%)
+- [AVX512_VBMI](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512_vbmi): 9 additional, 30 total of 30 :100:
+- [KNCNI](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#kncni): 113 additional, 114 total of 595 (19.16%)
+- [VPCLMULQDQ](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#vpclmulqdq): 1 additional, 2 total of 2 :100:
 
 ## Neon
 SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don't count 16-bit floats and poly types, it's 3745 / 4969 (75.37%).
