@@ -15,8 +15,37 @@ each commit themselves.
 
 # Summary
 - Minimum meson version is now 0.54
-- Initial support for [F16C](https://en.wikipedia.org/wiki/F16C)
+- Initial support for x86 [F16C](https://en.wikipedia.org/wiki/F16C) API
+- [Initial support](https://github.com/simd-everywhere/implementation-status/blob/main/msa.md) for MIPS MSA API
+- Initial support for Arm Scalable Vector Extensions (SVE) API
+- Initial support for WASM SIMD128 API
 - Initial support for the E2K (Elbrus) architecture
+
+## [X86](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md)
+There are a total of 7470 SIMD functions on x86, 2971 (39.77%) of which have been implemented in SIMDe so far.
+Specifically for AVX-512, of the 5270 functions currently in AVX-512, SIMDe implements 1439 (27.31%)
+
+### Newly added function families
+- [AVX512CD](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512cd): 21 of 42 (50.00%)
+- [AVX512VPOPCNTDQ](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512vpopcntdq): 18 of 18 :100:
+- [AVX512_4VNNIW](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512_4vnniw): 6 of 6 (100.00%)
+- [AVX512_BF16](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512_bf16): 9 of 38 (23.68%)
+- [AVX512_BITALG](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512_bitalg): 24 of 24 :100: 
+- [AVX512_FP16](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512_fp16): 2 of 1105 (0.18%)
+- [AVX512_VBMI2](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512_vbmi2) 3 of 150 (2.00%)
+- [AVX512_VNNI](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx512_vnni): 36 of 36 :100:
+- [AVX_VNNI](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#avx_vnni): 8 of 16 (50.00%)
+
+### Additions to existing families
+- AVX512F: 579 additional, 856 total of 2660 (31.80%)
+- AVX512BW: 178 additional, 335 total of 828 (40.46%)
+- AVX512DQ: 77 additional, 111 total of 399 (27.82%)
+- AVX512_VBMI: 9 additional, 30 total of 30 :100:
+- KNCNI: 113 additional, 114 total of 595 (19.16%)
+- VPCLMULQDQ: 1 additiona, 2 total of 2 :100:
+
+## Neon
+SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don't count 16-bit floats and poly types, it's 3745 / 4969 (75.37%).
 
 # Details
 
