@@ -30,7 +30,7 @@ The vector extensions for z/Arch are *very* similar to the ones for POWER, but m
 
 ## WASM
 
-The most reliable source is probably [llvm's `wasm_simd128.h`](https://github.com/llvm/llvm-project/blob/master/clang/lib/Headers/wasm_simd128.h), but it doesn't really include documentation.  If you want more than a header, the [WebAssembly 128-bit packed SIMD Extension](https://github.com/WebAssembly/simd/blob/master/proposals/simd/SIMD.md) is probably your best bet, but be aware that it doesn't always *quite* correspond to what is in the header, so you'll want to check the header too.
+The most reliable source is probably [llvm's `wasm_simd128.h`](https://github.com/llvm/llvm-project/blob/main/clang/lib/Headers/wasm_simd128.h), but it doesn't really include documentation.  If you want more than a header, the [WebAssembly 128-bit packed SIMD Extension](https://github.com/WebAssembly/simd/blob/master/proposals/simd/SIMD.md) is probably your best bet, but be aware that it doesn't always *quite* correspond to what is in the header, so you'll want to check the header too.
 
 ## MIPS
 
