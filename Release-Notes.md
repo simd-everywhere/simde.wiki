@@ -20,6 +20,7 @@ each commit themselves.
 - Initial support for Arm Scalable Vector Extensions (SVE) API
 - Initial support for WASM SIMD128 API
 - Initial support for the E2K (Elbrus) architecture
+- MSVC has many fixes, now tested using `/ARCH:AVX`, `/ARCH:AVX2`
 
 ## [X86](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md)
 There are a total of 7470 SIMD functions on x86, 2971 (39.77%) of which have been implemented in SIMDe so far.
@@ -62,6 +63,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - neon/abs: add SSE2 integer abs implementations 6396dc8 @aqrit
 - neon/addhn: initial implementation e9ee066 @nemequ
 - neon/add: Implement f16 functions e69239c @Glitch18
+- neon/add{l,}v: SSE2/SSSE3 opts _vadd{lvq_s8, lvq_s16, lvq_u8, vq_u8} 8b4e375 dfffdde @mr-c
 - neon/{add,sub}w_high: use vmovl_high instead of vmovl + get_high b897331 @nemequ
 - neon/bcax: initial implementation 96ce481 0ed3dea @Glitch18
 - neon/bsl: Implement f16 functions edb75b5 @Glitch18
@@ -104,6 +106,8 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - neon/ext: add `__builtin_shufflevector` implementation de8fe89 @ngzhian
 - neon/ext: add `_mm_alignr_{,e}pi8` implementations 6d28f04 @nemequ
 - neon/ext: clean up shuffle-based implementation f1de709 @nemequ
+- neon/ext: simde_*{to,from}_m64 reqs MMX_NATIVE 13ee902 @mr-c
+- neon/ext: unroll SIMDE_CONSTIFY for testing macro implemented functions 62834fa @mr-c
 - neon/fma: add a couple x86 and PPC implementations 7a2860b @nemequ
 - neon/fma: add more extensive feature checking e541dd1 @nemequ
 - neon/fma_lane: Implement fmaq_lane functions a77e6ad 555ef3e @Glitch18
@@ -163,6 +167,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - neon/recps: recps/recpsq for native, scalar, and portable e8a8a09 7e420a1 @ngzhian 9c67d34 @Glitch18
 - neon/reinterpret: f16_u16 and u16_f16 implementations 9aedd5d @Glitch18 7f9794a @ngzhian
 - neon/rhadd: optimizations for `rhaddq_xxx` f730009 @aqrit
+- neon/rnd: use correct SVML function for simde_vrndq_f64 f19193b @mr-
 - neon/rndi, sse2: work around several functions missing in GCC 0b6a9c1 @nemequ
 - neon/rndn: Add scalar function implementation d5d6509 d01618a 90c910b @Glitch18 050f935 @nemequ
 - neon/rshl: Add scalar function implementations c641cbd @Glitch18
@@ -226,6 +231,9 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - clang wasm: add workaround to fix wasm_i64x2_shl bug 256d9df @Changqing-JING
 - simd128: clang 13 fixed bugs affecting simde_wasm_{v128_load8_lane,i64x2_load32x2} 7bc774f @mr-c
 - wasm simd128: correct trunc_sat _FAST_CONVERSION_RANGE target type e861f2c @mr-c
+- simd128 extract_lane: set unreachable value as float to appease msvc 0964774 @mr-c
+- simd128: Test some operations more strictly 9ca1f6d @keithw
+- simd128: move unary minus to appease msvc native arm64 86677d9 @mr-c
 
 ## x86 intrinsics
 - Fix native aliases for amd64-only functions f0e9755 @nemequ
@@ -241,13 +249,15 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - sse, mmx: fix clang-11 on POWER a0e9f9f @nemequ
 - sse: prefer SIMDE_SHUFFLE_VECTOR implementation of _mm_shuffle_ps 377e350 @nemequ
 - sse: replace _mm_prefetch implementation 26d515f @nemequ
+- sse: use portable implementation to work around llvm bug #344589 79738de @nemequ
+- sse: Suppress min/max macro definitions from windows.h 3465b57 @quyykk
+- sse: Fixed simde_mm_prefetch warnings 9c3d0dc @Epixu
+- sse: remove errant MMX requirement from simde_mm_movemask_ps 61b9341 @mr-c
 - sse, sse2: clean up several shuffle macros cc6dc18 @nemequ
 - sse, sse2: fix vec_cpsign order test 1465c48 @nemequ
 - sse, sse2: sync clang-12 changes for vec_cpsgn 1ba1596 @simba611
 - sse, sse2: work around GCC bug #100927 80472b7 @nemequ
-- sse: use portable implementation to work around llvm bug #344589 79738de @nemequ
-- sse: Suppress min/max macro definitions from windows.h 3465b57 @quyykk
-- sse: Fixed simde_mm_prefetch warnings 9c3d0dc @Epixu
+- sse{2,} tests: use INT32_MIN to appease MSVC 3ad047b @mr-c
 - sse2: add fast-math WASM implementation of _mm_cvtps_epi32 24c503f @nemequ
 - sse2: add parenthesis around macro arguments b394520 @nemequ
 - sse2: correct typos in simde_x_mm_broadcastlow_pd f8ce9bb @rosbif
@@ -263,7 +273,8 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - sse2: vcvtnq_s32_f32 is armv8-specific 98075d0 @nemequ
 - sse2: workaround missing `vcvtnq_s32_f32` on GCC e11258e @jpcima
 - sse2: Fixed parameters to _mm_clflush d46f0e7 @thomasdwu
-- sse2 gcc: bug 99754 was fixed in GCC 12.1 6453f55 @mr-
+- sse2 gcc: bug 99754 was fixed in GCC 12.1 6453f55 @mr-c
+- sse2: msvc arm64: disable false-positive warnings a5a0a9a @mr-c
 - ssse3: Add SSE2 integer abs implementation 2de8624 @aqrit
 - sse4.1 `_mm_insert_ps`: incorrect handling of the control 94e7569 @MirJawadMairaj
 - sse4.1: add some casts to make clang -Weverything happy 5f000af @nemequ
@@ -284,6 +295,8 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - avx: work around incorrect maskload/store definitions on clang < 3.8 a9313de @nemequ
 - avx: add native calls for _mm256_insertf128_{pd,ps,si256} bab30bb @LaurentThomas
 - avx{,2}: fix maskload illegal mem access 39f723e @k-dominik
+- avx{,2}: use SIMDE_FLOAT{32,64}_C to fix warnings from msvc 698bc2e @mr-c
+- avx{,2}: some intrinsics are missing from older MSVC versions bb274b8 @mr-c
 
 ### AVX2
 - avx2: add vector/shuffle implementation of _mm256_madd_epi16 2c2dd73 @nemequ
@@ -340,7 +353,9 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - avx512/rolv: initial implementation a2e7632 b1745c5 1fa7764 @simba611
 - avx512/round, avx512/roundscale: add shorter vector fallbacks b542b01 @simba611
 - avx512/roundscale: initial implementation e47e703 6ddf1a2 98e6a60 @simba611
+- avx512/roundscale{,_round}: skip many mm{,_mask,_maskz}_roundscale_round_{ss,sd} testing on MSVC + NATIVE_AVX 3369366 @mr-c
 - avx512/roundscale_round: implement remaining functions db7a52a @simba611
+- avx512/roundscale_round: quiet a false positive MSVC warning 3a6dcf7 @mr-c
 - avx512/scalef: initial implementation 581bf31 482bf32 @simba611 22be4e8f60c159 @nemequ
 - avx512/set, avx512/popcnt: use _mm512_set_epi8 only when available aa5746f @nemequ
 - avx512/setzero: fix native aliases c900d5e @EleonoreMizo
@@ -355,6 +370,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - Properly map __mm functions to __simde_mm 96c963f @psaab
 - simde/scalef: add scalef_ss/sd d9898e5 @simba611
 - gcc i686 mm*_dpbf16_ps: skip vector ops due to rounding error b721e9d @mr-c 
+- axv512: add simde_mm512_{cvtepi32_ps,extractf32x8_ps,_cmpgt_epi16_mask} bf1fbae @mr-c
 
 ### GFNI 
 - gfni: improve ARM NEON implementation a99a3ec @rosbif
@@ -372,6 +388,8 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 ### F16C
 - f16c: initial implementation 62c1087 @nemequ
 - f16c: use __ARM_FEATURE_FP16_VECTOR_ARITHMETIC to detect Arm support eaeac09 @nemequ
+- msvc 2022: enable F16C if AVX2 present a66cbb0 @mr-c
+- f16c: rounding not yet implemented for simde_mm{256,}_cvtps_ph 5d2b53d @mr-c
 
 ### FMA
 - fma: work around broken implementations of some functions on MCST LCC 269db2a @makise-homura
@@ -385,6 +403,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 ### SVML
 - svml: trivial indentation fix 2176652 @nemequ
 - svml: remove some dead stores from cdfnorminv 11d97ba @nemequ
+- svml: simde_mm256_{clog,csqrt}_ps native reqs AVX not SSE 7d16fa6 @mr-c
 
 ## MIPS MSA intrinics
 - Begin working on implementing MIPS MSA. e9c002a @nemequ
@@ -432,7 +451,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - arch: fix SIMDE_ARCH_POWER_ALTIVEC_CHECK to include AltiVec check 8534e64 @nemequ
 - simd128: add AltiVec implementations of any/all_true a3b2630 @nemequ
 
-### e2k (Elbrus
+### e2k (Elbrus)
 - e2k: Introduce E2K (Elbrus) architecture 093b2c5 @makise-homura
 - e2k, ppc: Make shifts unsigned 24ddeba @makise-homura
 
@@ -441,126 +460,156 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - gcc power: vec_cpsgn argument reversal fixed in 12.0 296362c @mr-c
 
 ## Testing with Docker/Podman & CI
-- gh-actions: add some bionic-era GCC builds ccdd24b @nemequ
-- gh-actions: add several clang builds e4b4646 @nemequ
-- drone: read testlog.txt if tests fail eb71d89 @nemequ
+- CI: meson newer than 0.56 skips tests d08cb7b @mr-c
+- download-sde: be more tolerant of changes on Intel's web site 87bb927 @nemequ
+- meson: require meson version 0.54 349da2b @makise-homura
+- testing: Require exact matches for abs functions 9085d94 @jpcima
+- test: replace 1e-##precision with to_slop functions 9adcc21 @nemequ
+- test: allow passing INT_MAX for precision for exact comparisons e903b7f @nemequ
+- codecov: ignore test/ directory 65e7903 @nemequ
+- cmake: generate most declare-suites.h files 5d62f0d @nemequ
+- tests: update download-iig.sh to account for Intel changes 2fdc9a5 @nemequ
+- test: fix download script for SDE b3b4975 @nemequ
+- update SDE download link 24338a2 @mr-c
+- meson docs: don't use deprecated syntax 1a1a6eb @mr-c
+- SDE: add -future flag to support all x86 features caa3c6d @wrv
+- check-flags.sh: add lock around installing SDE 373e1e3 @nemequ
+- download-iig: tweak script to fix download location 082a875 @nemequ
+- sde: don't print URL in download-sde script. 55fc0e2 @nemequ
+- Default to -DSIMDE_CONSTRAINED_COMPILATION when building tests 3d14f8e @nemequ
+
+### [Appveyor](https://ci.appveyor.com/project/nemequ/simde/history)
+- Appveyor: use ccache 56b2ff2 @mr-c
+- Appveyor: build & test with MSVC 2022 94b6983 @mr-c
+- Appveyor: report ccache stats and increase compression 9232671 @mr-c
+- Appveyor: add /Z7 flag to improve ccache bb63806 @mr-c          
+- Appveyor: turn all warnings into errors b207819 @mr-c
+- Appveyor: build tests with AVX{,2}, but don't run them bcd9589 @mr-c
+
+### [Azure](https://dev.azure.com/simd-everywhere/SIMDe/_build?definitionId=3)
+- Azure: publish test results 51c24d8 @mr-c
+- Azure: Use Ubuntu-20.04 instead of "-latest" 1cf39df @mr-c
+- Azure CI: user newer clang for check 3b663fe @mr-c
+
+### [Circle CI](https://app.circleci.com/pipelines/github/simd-everywhere/simde)
+- circle-ci: fix longsoon build 3db6d7a @mr-c
+- circle-ci: ccache for non-native builds ee79d7d @mr-c
+- circle-ci: i686 was actually compiling for x86_64 :-( 7670e63 @mr-c
+- circle-ci: test i686 with gcc-11 -O2 0a69604 @mr-c
+- circle-ci: modernize build, especially for i686 & loongson 22b73ba @mr-c
+- circle-ci: i686 gcc, only gcc-11 + O2 for now 7e70d02 @mr-c
+- circle-ci & cirrus: pipx instead of pip for meson 3211797 @mr-c
+
+### [Cirrus CI](https://cirrus-ci.com/github/simd-everywhere/simde)
+- cirrus: add -Db_lundef=false to sanitizer buld 5a0fc02 @nemequ
+
+### [Local testing with Docker/Podman](https://github.com/simd-everywhere/simde/tree/master/docker#readme)
 - docker: add -march=z14 -mzvector to s390x-gcc-10 build. 8f60406 @nemeq
 - docker: use z13 instead of z14 for s390x architecture a524be2 @nemequ
 - docker: install meson from pip df63f88 @nemequ
 - docker: use meson 0.55.0 instead of 0.54.0. 5112bf2 @nemequ
 - docker: add platform dependent fixes for docker 3dd58b9 @Glitch18
 - docker: fix script exiting bug 6770ec0 @Glitch18
-- gh-actions: add some bionic-era GCC builds. ccdd24b @nemequ
-- Remove Travis CI. 17a27e7 @nemequ
-- gh-actions: temporarily disable emscripten build 71ea291 @nemequ
-- codeql: analyze the merge commit d3a40e1 @mr-c
-- gh-actions: automatically detect whether to use SDE bb69b54 @nemequ
-- download-sde: be more tolerant of changes on Intel's web site 87bb927 @nemequ
-- meson: require meson version 0.54 349da2b @makise-homura
-- testing: Require exact matches for abs functions 9085d94 @jpcima
-- test: replace 1e-##precision with to_slop functions 9adcc21 @nemequ
-- test: allow passing INT_MAX for precision for exact comparisons e903b7f @nemequ
 - docker: only rebuild image if older than a week d9b1322 @nemequ
 - docker: fix build when the image doesn't exist yet ab3b509 @nemequ
-- drone: configure apt to retry failed downloads 1c442b4 @nemequ
-- gh-actions: disable clang-3.9 build 7fcb64d @nemequ
 - docker: skip date check when building image for the first time a1c4728 @Glitch18
 - docker: allow overriding the BUILD_IMAGE setting ca6f690 @nemequ
-- gh-actions: use ctest to run CMake tests so we can output on failure 03f6ebe @nemequ
-- cirrus: add -Db_lundef=false to sanitizer buld 5a0fc02 @nemequ
-- gh-actions: try commit message witohut quotes on implementation-status 3f81cac @nemequ
-- gh-actions: add action to update the implementation-status repo 333f077 @nemequ
-- codecov: ignore test/ directory 65e7903 @nemequ
 - docker: Add a prompt before rebuilding image c2cff9f @Glitch18
 - docker: Fix BUILD_IMAGE always being set to 'y' 368a777 @Glitch18
-- travis:  use -march=native and GCC on s390x 5b9b2af @nemequ
-- gh-actions: use -O2 instead of -O3 on emscripten 636f145 @nemequ
-- cmake: generate most declare-suites.h files 5d62f0d @nemequ
-- Add Windows ARM64 CI f12fd00 @tommyvct
-- gh-actions: only run mSVC Arm checks on msvc-arm branch 3d8a516 @nemequ
 - docker: use -O2 instead of -O3 on emscripten 3173499 @nemequ
-- gh-actions: switch emscripten build to Meson bde2cb1 @nemequ
-- ga: ubuntu-16.04 has been retired, migrate to ubuntu-18.04 6d0c65c @mr-c
-- ga: pin to macos-10.15 instead of -latest d64de8c @mr-c
 - docker: fix quoting error 830981b @mr-c
-- Azure: publish test results 51c24d8 @mr-c
-- tests: update download-iig.sh to account for Intel changes 2fdc9a5 @nemequ
-- test: fix download script for SDE b3b4975 @nemequ
-- Travis CI power9: try using all the cores to speed up b91516f @mr-c
-- CI: trim flags for icx/icpc 201dcdb @mr-c
-- CI: debian testing gcc: -Wno-error=stringop-overread af24d0c @mr-c
-- emscripten: turn off clang's -Wunsafe-buffer-usage for the tests 3caf71d @mr-c
-- update SDE download link 24338a2 @mr-c
-- CI: test using Intel® oneAPI DPC++/C++ Compiler instead of ICC df144ff @mr-c
-- update deps/images for CI 1cf39df @mr-c
-- GitHub Actions: Ubuntu 22.04 + system meson dd0b662 @mr-c
 - docker: aarch64-clang ; match drone.io flags bbe4416 @mr-c
 - docker: skip mips64el from cross-building d3f5fae @mr-c
-- Docker: tighten libstdc++NN-dev package selection c44539c @mr-c
+- docker: tighten libstdc++NN-dev package selection c44539c @mr-c
 - docker: pass -future flag to sde for i686-all-gcc-9 d8658ea @mr-c
 - docker: icc, disable depracation notice 505f24a @mr-c
 - docker: add Intel ICX testing 4a4eeb6 @mr-c
 - docker: add more cross building profiles for modern compilers 89e2c5b @mr-c
 - docker: qemu package doesn't exist & is unneeded 9ec8375 @mr-c
-- CI: fix longsoon build on CircleCI 3db6d7a @mr-c
-- meson docs: don't use deprecated syntax 1a1a6eb @mr-c
-- CI: Update codecov to v3 for Node 16 support bd7f8df @wrv
-- CI: Update macos build to 11 c30a29b @wrv
-- CI: Comment out Ubuntu 18.04 build as will be unsupported in April 2023 6cefe47 @wrv
-- CI: Update to actions/checkout@v3 to avoid Node 12 warning 511b5b7 @wrv
-- SDE: add -future flag to support all x86 features caa3c6d @wrv
-- CI: add -fp-model precise for icx/icpx 7ec32ff @wrv
-- CI: update OSSAR action versions a1a63ac @wrv
-- CI: cancel GitHub Actions if there is a newer commit 8c56459 @mr-c
-- CI: GitHub Actions: test with gcc-12 f6db95d @mr-c
 - docker: enable use of ccache 4d42b90 @mr-c
 - docker: icx ignore no-tautological-constant-compare warning 97315b8 @mr-c
 - docker: add test with Debian default flags, also for armel 0a44b50 @mr-c
-- docker:sde tigerlake allows for advanced AVX512 testing 54b5d4e @mr-c
-- netlify: build amalgamated SVE header 41898ab @nemequ
-- travis: bring back some Travis builds 0ec9926 @nemequ
-- gh-actions: remove GCC 4.7 build 3997b8f @nemequ
+- docker: sde tigerlake allows for advanced AVX512 testing 54b5d4e @mr-c
 - docker: apt-get update before each other apt command 5560ca0 @nemequ
-- github-actions: add action to push to the simde-no-tests repository 1b4647f @milot-mirdita
-- gh-actions: move push-to-no-tests.yml into the right directory. 7fbb9c9 @nemequ
-- check-flags.sh: add lock around installing SDE 373e1e3 @nemequ
 - docker: add a bunch of cross files b718597 @nemequ
-- gh-actions: give up on getting commit ID in message for status repo 05ecb5d @nemequ
-- netlify: deploy wasm/simd128.h aa29a8b @nemequ
-- docker/Dockerfile: Use netselect-apt to speed up image build e98cf70 @Glitch18
-- gh-actions: add missing jobs property ddd453a @nemequ
-- download-iig: tweak script to fix download location 082a875 @nemequ
-- gh-actions, docker: add -fno-lax-vector-conversions to clang flags ccdfca9 @nemequ
-- sde: don't print URL in download-sde script. 55fc0e2 @nemequ
-- gh-actions: add -ffast-math builds for GCC and clang de616e7 @nemequ
-- Default to -DSIMDE_CONSTRAINED_COMPILATION when building tests 3d14f8e @nemequ
+- docker: Dockerfile, Use netselect-apt to speed up image build e98cf70 @Glitch18
 - docker emscripten: remove experimental wasm flag for v8 496d88d @wrv
-- resume testing on aarch64 4d1639a @mr-c
 - docker: use qemu-*-static's elf interpreter prefix to simplify 1921112 @mr-c
-- github actions: cross-build & test powepc64le, s390x (later) f0f3d09 @mr-c
 - docker: power: meson cpu_family is just powerpc64 0643db3 @mr-c
-- github actions: sleef: no ccache due to -march=native c709922 @mr-c
-- github actions: use ccache to speed up builds 73dddb7 @mr-c
-- github actions: clang 1[45]; gcc 12 on riscv64 with qemu e5c02d4 @mr-c
-- GitHub Actions: Resume running the mscv arm tests on all branches 782d816 @mr-c
-- circle ci: ccache for non-native builds ee79d7d @mr-c
 - docker i686: cap at prescott, not =native e12eab6 @mr-c
-- circle ci: i686 was actually compiling for x86_64 :-( 7670e63 @mr-c
-- circle ci: test i686 with gcc-11 -O2 0a69604 @mr-c
-- circle-ci: modernize build, especially for i686 & loongson 22b73ba @mr-c
 - docker: ppc64el, riscv64, s390x cross compiling 3fa1d18 @mr-c
-- circleci: i686 gcc, only gcc-11 + O2 for now 7e70d02 @mr-c
-- GA Emscripten: temporarily only run "native" tests 1b6bde7 @mr-c
 - docker emscripten: fix v8 path, install ccache 8537dd9 @mr-c
-- ga: actionlint/shellcheck inspired cleanups 8182065 @mr-c
-- GitHub Actions qemu: resuming build+test on s390x cb6a0da @mr-c
-- CI: meson newer than 0.56 skips tests d08cb7b @mr-c
-- GitHub Actions: drop cmake for meson. 9d69cff @mr-c
-- circleci & cirrus: pipx instead of pip for meson 3211797 @mr-c
+
+### [Drone.io](https://cloud.drone.io/simd-everywhere/simde)
+Currently non-functional. Jobs queue, but are eventually killed before they start running.  Assistance fixing that is welcome!
+- drone: read testlog.txt if tests fail eb71d89 @nemequ
+- drone: configure apt to retry failed downloads 1c442b4 @nemequ
+
+### [GitHub Actions](https://github.com/simd-everywhere/simde/actions)
+- gh-actions: add some bionic-era GCC builds ccdd24b @nemequ
+- gh-actions: add several clang builds e4b4646 @nemequ
+- gh-actions: add some bionic-era GCC builds. ccdd24b @nemequ
+- gh-actions: temporarily disable emscripten build 71ea291 @nemequ
+- codeql: analyze the merge commit d3a40e1 @mr-c
+- gh-actions: automatically detect whether to use SDE bb69b54 @nemequ
+- gh-actions: disable clang-3.9 build 7fcb64d @nemequ
+- gh-actions: use ctest to run CMake tests so we can output on failure 03f6ebe @nemequ
+- gh-actions: try commit message witohut quotes on implementation-status 3f81cac @nemequ
+- gh-actions: add action to update the implementation-status repo 333f077 @nemequ
+- gh-actions: use -O2 instead of -O3 on emscripten 636f145 @nemequ
+- gh actions: Add Windows ARM64 CI f12fd00 @tommyvct
+- gh-actions: only run mSVC Arm checks on msvc-arm branch 3d8a516 @nemequ
+- gh-actions: switch emscripten build to Meson bde2cb1 @nemequ
+- gh-actions: ubuntu-16.04 has been retired, migrate to ubuntu-18.04 6d0c65c @mr-c
+- gh-actions: pin to macos-10.15 instead of -latest d64de8c @mr-c
+- ga-actions: trim flags for icx/icpc 201dcdb @mr-c
+- gh-actions, circleci: debian testing gcc: -Wno-error=stringop-overread af24d0c @mr-c
+- gh-actions, docker: turn off emscripten's -Wunsafe-buffer-usage for the tests 3caf71d @mr-c
+- gh-actions: test using Intel® oneAPI DPC++/C++ Compiler instead of ICC df144ff @mr-c
+- gh-actions: Ubuntu 22.04 + system meson dd0b662 @mr-c
+- gh-actions: Update codecov to v3 for Node 16 support bd7f8df @wrv
+- gh-actions: Update macos build to 11 c30a29b @wrv
+- gh-actions: Comment out Ubuntu 18.04 build as will be unsupported in April 2023 6cefe47 @wrv
+- gh-actions: Update to actions/checkout@v3 to avoid Node 12 warning 511b5b7 @wrv
+- gh-actions: add -fp-model precise for icx/icpx 7ec32ff @wrv
+- gh-actions: update OSSAR action versions a1a63ac @wrv
+- gh-actions: cancel workflows if there is a newer commit 8c56459 @mr-c
+- gh-actions: test with gcc-12 f6db95d @mr-c
+- gh-actions: remove GCC 4.7 build 3997b8f @nemequ
+- gh-actions: add action to push to the simde-no-tests repository 1b4647f @milot-mirdita
+- gh-actions: move push-to-no-tests.yml into the right directory. 7fbb9c9 @nemequ
+- gh-actions: give up on getting commit ID in message for status repo 05ecb5d @nemequ
+- gh-actions: add missing jobs property ddd453a @nemequ
+- gh-actions, docker: add -fno-lax-vector-conversions to clang flags ccdfca9 @nemequ
+- gh-actions: add -ffast-math builds for GCC and clang de616e7 @nemequ
+- gh-actions: resume testing on aarch64 4d1639a @mr-c
+- gh-actions: cross-build & test powepc64le, s390x (later) f0f3d09 @mr-c
+- gh-actions: sleef: no ccache due to -march=native c709922 @mr-c
+- gh-actions: use ccache to speed up builds 73dddb7 @mr-c
+- gh-actions: clang 1[45]; gcc 12 on riscv64 with qemu e5c02d4 @mr-c
+- gh-actions: Resume running the mscv arm tests on all branches 782d816 @mr-c
+- gh-actions: Emscripten: temporarily only run "native" tests 1b6bde7 @mr-c
+- gh-actions: actionlint/shellcheck inspired cleanups 8182065 @mr-c
+- gh-actions qemu: resuming build+test on s390x cb6a0da @mr-c
+- gh-actions: drop cmake for meson. 9d69cff @mr-c
+- gh-actions: more skipping of emul tests to save time b473b8b @mr-c
+
+### Travis
+Currenttly non-functional, partially replaced by the s390x quemu GitHub Action build.
+See https://github.com/simd-everywhere/simde/issues/903 for the status of POWER9 (ppc64le)
+- travis:  use -march=native and GCC on s390x 5b9b2af @nemequ
+- travis power9: try using all the cores to speed up b91516f @mr-c
+- travis: remove Travis completely 17a27e7 @nemequ
+- travis: bring back some Travis builds 0ec9926 @nemequ
+
+### [Netlify](https://app.netlify.com/sites/simde/)
+[Currently broken](https://github.com/simd-everywhere/simde/issues/1005)
+- netlify: build amalgamated SVE header 41898ab @nemequ
+- netlify: deploy wasm/simd128.h aa29a8b @nemequ
+
+# [Semaphore CI](https://nemequ.semaphoreci.com/projects/simde)
+Currently failing for old GCC-5
 - semaphore CI: fix test execution by using mason 1b05684 @mr-c
-- GitHub Actions: more skipping of emul tests to save time b473b8b @mr-c
-- Appveyor: use ccache 56b2ff2 @mr-c
-- Azure CI: user newer clang for check 3b663fe @mr-c
 
 ## Misc
 - Improve abs function performance on SSE/SSE2 093f6ee @jpcima
@@ -605,6 +654,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - test: skip NAN producing (sub-)tests for -ffast-math eb99f7c @mr-c
 - README: add CodeCov.io badge; freshen chat link 1c48030 @mr-c
 - emscripten; don't use __builtin_roundeven{f,} even if defined 51b9941 @mr-c
+- test.h: test binary equivalence of f32/f64 when slop is zero 221f3b3 @keithw
 
 ~~~
 Template for next time
