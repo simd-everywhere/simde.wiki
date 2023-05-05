@@ -22,7 +22,8 @@ The following projects are known to use SIMDe:
  * [hhsuite](https://github.com/soedinglab/hh-suite) - sensitive protein sequence searching based on HMM-HMM alignment
  * [Boxedwine](https://github.com/danoon2/Boxedwine) - an emulator that runs Windows applications
  * [VVdeC](https://github.com/fraunhoferhhi/vvdec) - H.266/VVC software decoder
- * [VVenC](https://github.com/fraunhoferhhi/vvenc) - H.266/VVC software encoder 
+ * [VVenC](https://github.com/fraunhoferhhi/vvenc) - H.266/VVC software encoder
+ * [Klein](https://github.com/jeremyong/klein) - an implementation of `P(R*_{3, 0, 1})`, aka 3D Projective Geometric Algebra
 
 If you are using SIMDe, please add your project to the list.
 
