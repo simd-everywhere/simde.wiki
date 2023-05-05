@@ -221,10 +221,13 @@ Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 - sve/cmplt: replace vec_and with & for s390 implementations 7c599ea @nemequ
 - sve/dup: add *_m variants b90ae4d bad00e9 1da79a2 @nemequ
 - sve/ptest: simplify svptest_first c7e4699 @nemequ
+- sve/ptest: _BitScanForward64 and __builtin_ctzll is not available in MSVC 2017 47bccc7 @mr-c
 - sve/qadd: initial implementation 8aaa62b @nemequ
 - sve/sel: initial implementation 113ec2b a1e423e @nemequ
 - sve/types: add mmask4 functions for 256-bit vectors 33fbaa2 @nemequ
 - sve/whilelt: add svwhilelt_*_{u32,s64,u64} implementations 36927be 2b29fef @nemequ
+- sve/whilelt: correct type-o in __mmask32 initialization a53d550 @mr-c
+- sve/true,whilelt,cmplt,ld1,st1,sel,and: skip AVX512 native implementations on MSVC 2017 accce42 @mr-c
 
 ## WASM intrinsics
 - Add WebAssembly SIMD128 implementation. db758eb 20664a6 57efb02 20682c1 804b833 65db4cf bdc8698 271d1e4 631cf53 7078ab4 5c8d7b3 0e43903 c734535 34b775d 22609d4 f4ee32a 516eb02 1d4075c f73db2d c66df66 c2fda16 06b3462 d45f735 b7b69fb 8a748d7 6c57794 e60f1e0 c37dfd3 fdfa16a c4aa8b4 96226ff 732f519 2890ad4 706de03 fca719e 5638afa d013847 3d4b2ff 783c752 3378ab3 42f0a0b e8da237 22c0dee d9e3615 9848a4c 8a21137 5b1a330 dbd2e5c 09d8f79 e1bc968 @nemequ 2380aa4 @coderzh
@@ -237,6 +240,12 @@ Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 - simd128 extract_lane: set unreachable value as float to appease msvc 0964774 @mr-c
 - simd128: Test some operations more strictly 9ca1f6d @keithw
 - simd128: move unary minus to appease msvc native arm64 86677d9 @mr-c
+- Wasm q14mulr_sat_s: match Wasm spec 366e6d5 @keithw                             
+- Wasm f32/f64 nearest: match Wasm spec da0c8af @keithw                           
+- Wasm f32/f64 floor/ceil/trunc/sqrt: match Wasm spec af1ad7c @keithw             
+- Wasm f32/f64 abs: match Wasm spec b4ecb3c @keithw                               
+- Wasm f32/f64 max: match Wasm spec a0e27b9 @keithw                               
+- Wasm f32/f64 min: match Wasm spec 8091bbb @keithw
 
 ## x86 intrinsics
 - Fix native aliases for amd64-only functions f0e9755 @nemequ
@@ -245,6 +254,7 @@ Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 - x86: ignore warnings about inefficient functions on lcc 416c243 @makise-homura
 - The fix for GCC bug #95483 wasn't in a release until 11.2 11d95f8 @nemequ
 - fix array size wrong size (caught by GCC 12) c6179cb @Lithrein
+- clmul: _mm512_clmulepi64_epi128 implicitly requires AVX512F 10a2f28 @mr-c
 
 ### SSE*
 - sse: avoid including windows.h when possible 750f20d @boris-kuz
@@ -260,6 +270,8 @@ Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 - sse, sse2: fix vec_cpsign order test 1465c48 @nemequ
 - sse, sse2: sync clang-12 changes for vec_cpsgn 1ba1596 @simba611
 - sse, sse2: work around GCC bug #100927 80472b7 @nemequ
+- sse: remove unbalanced HEDLEY_DIAGNOSTIC_PUSH 0c26988 @mr-c
+- sse: Add LoongArch LSX support 31367e2 @XiWeiGu
 - sse{2,} tests: use INT32_MIN to appease MSVC 3ad047b @mr-c
 - sse2: add fast-math WASM implementation of _mm_cvtps_epi32 24c503f @nemequ
 - sse2: add parenthesis around macro arguments b394520 @nemequ
@@ -278,6 +290,7 @@ Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 - sse2: Fixed parameters to _mm_clflush d46f0e7 @thomasdwu
 - sse2 gcc: bug 99754 was fixed in GCC 12.1 6453f55 @mr-c
 - sse2: msvc arm64: disable false-positive warnings a5a0a9a @mr-c
+- sse2/avx: move some native aliases around to satisfy MSVC 2017 /ARCH:AVX512 da2988e @mr-c
 - ssse3: Add SSE2 integer abs implementation 2de8624 @aqrit
 - sse4.1 `_mm_insert_ps`: incorrect handling of the control 94e7569 @MirJawadMairaj
 - sse4.1: add some casts to make clang -Weverything happy 5f000af @nemequ
@@ -297,6 +310,7 @@ Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 - avx: use internal symbols in clang fallbacks for cmp_ps/pd functions 35b86b7 @nemequ
 - avx: work around incorrect maskload/store definitions on clang < 3.8 a9313de @nemequ
 - avx: add native calls for `_mm256_insertf128_{pd,ps,si256}` bab30bb @LaurentThomas
+- avx: add test for simde_mm256_permute2f128{_pd,_si256} 04a0497 @mr-c
 - avx{,2}: fix maskload illegal mem access 39f723e @k-dominik
 - avx{,2}: use SIMDE_FLOAT{32,64}_C to fix warnings from msvc 698bc2e @mr-c
 - avx{,2}: some intrinsics are missing from older MSVC versions bb274b8 @mr-c
@@ -339,6 +353,9 @@ Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 - avx512/fixupimm: initial implementation 441339e @simba611
 - avx512/fmsub: implement `_fmsub_` functions for AXV512VL b7df811 @simba611
 - avx512/insert: implement inserti{,_mask,_maskz}_{32x8,64x2} mm512{_mask,_maskz}_insert{f32x8,64x2} 2c8b052 @simba611 8e306d1 @simba611 0ba2085 @nemequ
+- axv512/insert: unroll SIMDE_CONSTIFY for testing macro implemented functions f09c61c @mr-c
+- avx512/knot,kxor: native calls not availabe on MSVC 2017 9a95e7c @mr-c
+- avx512/loadu: _mm{,256}_loadu_epi{8,16,32,64} skip native impl on MSVC < 2019 aa20919 @mr-c
 - avx512/load_pd: initial implementation 8445684 @operasfantom
 - avx512/load_ps: initial implementation d588049 @operasfantom
 - avx512/madd: explicitly promote 16-bit elements to 32-bit e5dd146 @nemequ
@@ -353,6 +370,7 @@ Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 - avx512/range: initial implementation mm512_range_ps/d functions d59e3f5 37ab069 8bf0305  @simba611 8bc81ca 8ccb363 6b8d8b8 b8e63b4 @nemequ
 - avx512/range_rounnd,round: move range_round functions out of round d382488 @simba611
 - avx512/rol: implement remaining functions 9a52011 @simba611
+- avx512/rol,ror: more tests within useful range of imm8 088f810 @mr-c
 - avx512/rolv: initial implementation a2e7632 b1745c5 1fa7764 @simba611
 - avx512/round, avx512/roundscale: add shorter vector fallbacks b542b01 @simba611
 - avx512/roundscale: initial implementation e47e703 6ddf1a2 98e6a60 @simba611
@@ -374,6 +392,7 @@ Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 - simde/scalef: add scalef_ss/sd d9898e5 @simba611
 - gcc i686 mm*_dpbf16_ps: skip vector ops due to rounding error b721e9d @mr-c 
 - axv512: add simde_mm512_{cvtepi32_ps,extractf32x8_ps,_cmpgt_epi16_mask} bf1fbae @mr-c
+- avx512: define __mask64 & __mask32 if not yet defined d850b83 @mr-c 
 
 ### GFNI 
 - gfni: improve ARM NEON implementation a99a3ec @rosbif
@@ -424,6 +443,7 @@ Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 - various: correct PPC and z/Arch versions plus typo ac8d722 @rosbif
 - arch: __ARM_ARCH now (v8.1+) encodes the minor version b0b22d1 @nemequ
 - arch: set SIMDE_ARCH_ARM for AArch64 on MSVC 1d8befc @nemequ
+- arch: Add LoongArch LASX/LSX support d0cc0ab @XiWeiGu
 
 ### arm64
 - arm64 windows: fix simd128.h build error dad8cad @Changqing-JING
@@ -480,14 +500,17 @@ Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 - download-iig: tweak script to fix download location 082a875 @nemequ
 - sde: don't print URL in download-sde script. 55fc0e2 @nemequ
 - Default to -DSIMDE_CONSTRAINED_COMPILATION when building tests 3d14f8e @nemequ
+- test.h: test binary equivalence of f32/f64 when slop is zero 221f3b3 @keithw
 
 ### [Appveyor](https://ci.appveyor.com/project/nemequ/simde/history)
-- Appveyor: use ccache 56b2ff2 @mr-c
-- Appveyor: build & test with MSVC 2022 94b6983 @mr-c
-- Appveyor: report ccache stats and increase compression 9232671 @mr-c
-- Appveyor: add /Z7 flag to improve ccache bb63806 @mr-c          
-- Appveyor: turn all warnings into errors b207819 @mr-c
-- Appveyor: build tests with AVX{,2}, but don't run them bcd9589 @mr-c
+- appveyor: use ccache 56b2ff2 @mr-c
+- appveyor: build & test with MSVC 2022 94b6983 @mr-c
+- appveyor: report ccache stats and increase compression 9232671 @mr-c
+- appveyor: add /Z7 flag to improve ccache bb63806 @mr-c          
+- appveyor: turn all warnings into errors b207819 @mr-c
+- appveyor: build tests with AVX{,2}, but don't run them bcd9589 @mr-c
+- appveyor: test MSVC with ARCH512 64d7434 @mr-c 
+- appveyor: return to normal cache compression 0c3dfa4 @mr-c
 
 ### [Azure](https://dev.azure.com/simd-everywhere/SIMDe/_build?definitionId=3)
 - Azure: publish test results 51c24d8 @mr-c
@@ -595,7 +618,6 @@ Currently non-functional. Jobs queue, but are eventually killed before they star
 - gh-actions: actionlint/shellcheck inspired cleanups 8182065 @mr-c
 - gh-actions qemu: resuming build+test on s390x cb6a0da @mr-c
 - gh-actions: drop cmake for meson. 9d69cff @mr-c
-- gh-actions: more skipping of emul tests to save time b473b8b @mr-c
 
 ### Travis
 Currenttly non-functional, partially replaced by the s390x quemu GitHub Action build.
@@ -657,7 +679,8 @@ Currently failing for old GCC-5
 - test: skip NAN producing (sub-)tests for -ffast-math eb99f7c @mr-c
 - README: add CodeCov.io badge; freshen chat link 1c48030 @mr-c
 - emscripten; don't use `__builtin_roundeven{f,}` even if defined 51b9941 @mr-c
-- test.h: test binary equivalence of f32/f64 when slop is zero 221f3b3 @keithw
+- `__builtin_signbit`: add cast to double for old Clang versions 160c161 @mr-c 
+
 
 ~~~
 Template for next time
