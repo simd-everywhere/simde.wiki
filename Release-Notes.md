@@ -20,7 +20,7 @@ each commit themselves.
 - Initial support for Arm Scalable Vector Extensions (SVE) API
 - Initial support for WASM SIMD128 API
 - Initial support for the E2K (Elbrus) architecture
-- MSVC has many fixes, now tested using `/ARCH:AVX`, `/ARCH:AVX2`
+- MSVC has many fixes, now compiled in CI using `/ARCH:AVX`, `/ARCH:AVX2`, and `/ARCH:AVX512`
 
 ## [X86](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md)
 There are a total of 7470 SIMD functions on x86, 2971 (39.77%) of which have been implemented in SIMDe so far.
@@ -45,8 +45,11 @@ Specifically for AVX-512, of the 5270 functions currently in AVX-512, SIMDe impl
 - [KNCNI](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#kncni): 113 additional, 114 total of 595 (19.16%)
 - [VPCLMULQDQ](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md#vpclmulqdq): 1 additional, 2 total of 2 :100:
 
-## Neon
+## [Neon](https://github.com/simd-everywhere/implementation-status/blob/main/neon.md)
 SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don't count 16-bit floats and poly types, it's 3745 / 4969 (75.37%).
+
+## [MSA](https://github.com/simd-everywhere/implementation-status/blob/main/msa.md)
+Overall, SIMDe implementents 40 of 533 (7.50%) functions from MSA.
 
 # Details
 
@@ -63,7 +66,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - neon/abs: add SSE2 integer abs implementations 6396dc8 @aqrit
 - neon/addhn: initial implementation e9ee066 @nemequ
 - neon/add: Implement f16 functions e69239c @Glitch18
-- neon/add{l,}v: SSE2/SSSE3 opts _vadd{lvq_s8, lvq_s16, lvq_u8, vq_u8} 8b4e375 dfffdde @mr-c
+- neon/add{l,}v: SSE2/SSSE3 opts `_vadd{lvq_s8, lvq_s16, lvq_u8, vq_u8}` 8b4e375 dfffdde @mr-c
 - neon/{add,sub}w_high: use vmovl_high instead of vmovl + get_high b897331 @nemequ
 - neon/bcax: initial implementation 96ce481 0ed3dea @Glitch18
 - neon/bsl: Implement f16 functions edb75b5 @Glitch18
@@ -89,7 +92,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - neon/cvt: add some faster x86 float->int/uint conversions ceaaf13 @nemequ
 - neon/cvt: Add vcvt_f32_f64 and vcvt_f64_f32 implementations 8398f73 @Glitch18
 - neon/cvt: cast result of float/double comparison dc215cd @ngzhian
-- neon/cvt: disable some code on 32-bit x86 which uses _mm_cvttsd_si64 48edfa9 @nemequ
+- neon/cvt: disable some code on 32-bit x86 which uses `_mm_cvttsd_si64` 48edfa9 @nemequ
 - neon/cvt: don't use vec_ctsl on POWER 8f9582a @nemequ
 - neon/cvt: fix a couple of s390x implementations' NaN handling a8bd33d @nemequ
 - neon/cvt: fix compilation with -ffast-math d1d070d @nemequ
@@ -248,7 +251,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - sse: don't use armv7 impl of _MM_TRANSPOSE4_PS on armv8 b5fb757 @nemequ
 - sse, mmx: fix clang-11 on POWER a0e9f9f @nemequ
 - sse: prefer SIMDE_SHUFFLE_VECTOR implementation of _mm_shuffle_ps 377e350 @nemequ
-- sse: replace _mm_prefetch implementation 26d515f @nemequ
+- sse: replace `_mm_prefetch` implementation 26d515f @nemequ
 - sse: use portable implementation to work around llvm bug #344589 79738de @nemequ
 - sse: Suppress min/max macro definitions from windows.h 3465b57 @quyykk
 - sse: Fixed simde_mm_prefetch warnings 9c3d0dc @Epixu
@@ -264,7 +267,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - sse2: don't require constants for _mm_srai_epi{16,32} 8bee92a @????
 - sse2: fix incompatible argument in A32 impl. of `_mm_cvtps_epi32` b5fbe39 @jpcima
 - sse2: fix set but not used variable in _mm_cvtps_epi32 f460666 @nemequ
-- sse2: ignore broken _mm_loadu_si{16,32} on GCC 4b7394f @nemequ
+- sse2: ignore broken `_mm_loadu_si{16,32}` on GCC 4b7394f @nemequ
 - sse2: prefer shuffle implementation of _mm_shuffle_epi32 to NEON d2ce706 @nemequ
 - sse2: remove AArch64 implementation of _mm_movemask_epi8 c595f6b @nemequ
 - sse2: remove statement expr requirement for NEON srli/srai macros da4d24f @nemequ
@@ -290,16 +293,16 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 ### AVX
 - avx: work around missing `_mm256_{load,store}u_m128{,i,d}` on LCC a3a39e2 @nemequ
 - avx: try to detect prior inclusion of AVX header and handle it e8b7a2e @nemequ
-- avx, avx512/cmp: properly handle NaN in _mm{,256,512}_cmp_{ps,pd,ss,sd} 491d3fa @nemequ
+- avx, avx512/cmp: properly handle NaN in `_mm{,256,512}_cmp_{ps,pd,ss,sd}` 491d3fa @nemequ
 - avx: use internal symbols in clang fallbacks for cmp_ps/pd functions 35b86b7 @nemequ
 - avx: work around incorrect maskload/store definitions on clang < 3.8 a9313de @nemequ
-- avx: add native calls for _mm256_insertf128_{pd,ps,si256} bab30bb @LaurentThomas
+- avx: add native calls for `_mm256_insertf128_{pd,ps,si256}` bab30bb @LaurentThomas
 - avx{,2}: fix maskload illegal mem access 39f723e @k-dominik
 - avx{,2}: use SIMDE_FLOAT{32,64}_C to fix warnings from msvc 698bc2e @mr-c
 - avx{,2}: some intrinsics are missing from older MSVC versions bb274b8 @mr-c
 
 ### AVX2
-- avx2: add vector/shuffle implementation of _mm256_madd_epi16 2c2dd73 @nemequ
+- avx2: add vector/shuffle implementation of `_mm256_madd_epi16` 2c2dd73 @nemequ
 - avx2: fix undefs for many native aliases 2ca5480 @anrodrig
 - avx2: added vector size conditional for unpack 287bda9 @simba611
 - avx2: separate natural vector length for float, int, and double types 6d1896d @nemequ
@@ -316,7 +319,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - avx512/abs: add SSE2 implementation of `_mm_abs_epi64` 5c2f423 @aqrit
 - avx512/abs: work around buggy pd functions in GCC 7 - 8.2 605c92a @anrodrig
 - avx512/bitshuffle: initial implementation c92a13b @simba611
-- avx512/cmpeq: implement _mm512_mask_cmpeq_epi8_mask 88d2faf @nemequ
+- avx512/cmpeq: implement `_mm512_mask_cmpeq_epi8_mask` 88d2faf @nemequ
 - avx512/cmpge: finish implementing all functions 9a4d0de 0b5de15 @nemequ
 - avx512/cmp{g,l}e: AVX-512 implementations of non-mask functions ca1812d @nemequ
 - avx512/cmple: finish implementations of all cmple functions 06aa828 @nemequ
@@ -334,7 +337,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - avx512/dpwssd: initial implementation 973df0e @simba611
 - avx512/dpwssds: initial implementation fe93582 @simba611
 - avx512/fixupimm: initial implementation 441339e @simba611
-- avx512/fmsub: implement _fmsub_ functions for AXV512VL b7df811 @simba611
+- avx512/fmsub: implement `_fmsub_` functions for AXV512VL b7df811 @simba611
 - avx512/insert: implement inserti{,_mask,_maskz}_{32x8,64x2} mm512{_mask,_maskz}_insert{f32x8,64x2} 2c8b052 @simba611 8e306d1 @simba611 0ba2085 @nemequ
 - avx512/load_pd: initial implementation 8445684 @operasfantom
 - avx512/load_ps: initial implementation d588049 @operasfantom
@@ -357,7 +360,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - avx512/roundscale_round: implement remaining functions db7a52a @simba611
 - avx512/roundscale_round: quiet a false positive MSVC warning 3a6dcf7 @mr-c
 - avx512/scalef: initial implementation 581bf31 482bf32 @simba611 22be4e8f60c159 @nemequ
-- avx512/set, avx512/popcnt: use _mm512_set_epi8 only when available aa5746f @nemequ
+- avx512/set, avx512/popcnt: use `_mm512_set_epi8` only when available aa5746f @nemequ
 - avx512/setzero: fix native aliases c900d5e @EleonoreMizo
 - avx512/shldv: initial implementation cddc500 @simba611 9b08cfc @nemequ
 - avx512/ternarylogic: initial implementation 30eb81e @nemequ 7faedd6 @simba611
@@ -367,7 +370,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - avx512/unpacklo: implement mask variants of unpacklo 0c4775e @simba611
 - avx512/unpacklo: implement mm512_unpacklo_* functions 8582277 @simba611
 - avx512/xor: implement mm512_mask(z)_xor_pd/s functions 854f913 @simba611
-- Properly map __mm functions to __simde_mm 96c963f @psaab
+- Properly map `__mm` functions to `__simde_mm` 96c963f @psaab
 - simde/scalef: add scalef_ss/sd d9898e5 @simba611
 - gcc i686 mm*_dpbf16_ps: skip vector ops due to rounding error b721e9d @mr-c 
 - axv512: add simde_mm512_{cvtepi32_ps,extractf32x8_ps,_cmpgt_epi16_mask} bf1fbae @mr-c
@@ -387,14 +390,14 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 
 ### F16C
 - f16c: initial implementation 62c1087 @nemequ
-- f16c: use __ARM_FEATURE_FP16_VECTOR_ARITHMETIC to detect Arm support eaeac09 @nemequ
+- f16c: use `__ARM_FEATURE_FP16_VECTOR_ARITHMETIC` to detect Arm support eaeac09 @nemequ
 - msvc 2022: enable F16C if AVX2 present a66cbb0 @mr-c
 - f16c: rounding not yet implemented for simde_mm{256,}_cvtps_ph 5d2b53d @mr-c
 
 ### FMA
 - fma: work around broken implementations of some functions on MCST LCC 269db2a @makise-homura
 - fma: add mls-based NEON implementations of fnmadd functions 55416aa @nemequ
-- fma: drop weird high-priority implementation in _mm_fmadd_ps 20922ff @nemequ
+- fma: drop weird high-priority implementation in `_mm_fmadd_ps` 20922ff @nemequ
 - fma: use fma/fms instead of mla/mls on NEON 2fe84e5 @nemequ
 - fma: use NEON types in simde_mm_fnmadd_ps NEON implementation 44d38bd @nemequ
 - fma: fix return value of simde_mm_fnmadd_ps on NEON 87198d9 @nemequ
@@ -442,7 +445,7 @@ SIMDe currently implements 3745 out of 6670 (56.15%) NEON functions. If you don'
 - gfni: add z/Arch version c12f111 @rosbif
 - x86,arm/neon: Correct z/Arch versions 50fba9b @rosbif
 - features: add z/arch to SIMDE_NATURAL_VECTOR_SIZE d41999b @nemequ
-- arm/neon/qdmulh s390 gcc-12: __builtin_shufflevector is misbehaving 23a2441 @mr-c
+- arm/neon/qdmulh s390 gcc-12: `__builtin_shufflevector` is misbehaving 23a2441 @mr-c
 
 ### Altivec
 - sse, sse2: generate to/from altivec functions for SSE/SSE2 types. dd3ff53 @nemequ
@@ -653,7 +656,7 @@ Currently failing for old GCC-5
 - wasm128, sse2: disable -Wvector-conversion when calling vgetq_lane_s64 679b970 @nemequ
 - test: skip NAN producing (sub-)tests for -ffast-math eb99f7c @mr-c
 - README: add CodeCov.io badge; freshen chat link 1c48030 @mr-c
-- emscripten; don't use __builtin_roundeven{f,} even if defined 51b9941 @mr-c
+- emscripten; don't use `__builtin_roundeven{f,}` even if defined 51b9941 @mr-c
 - test.h: test binary equivalence of f32/f64 when slop is zero 221f3b3 @keithw
 
 ~~~
