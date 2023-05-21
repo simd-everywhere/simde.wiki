@@ -58,7 +58,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [~46840~](https://bugs.llvm.org/show_bug.cgi?id=46840) | | 12 | API missing / incorrect | [AArch64] vqmovun* return types should be unsigned. |
 | Clang | [~32827~](https://bugs.llvm.org/show_bug.cgi?id=32827) | |  | API missing / incorrect | _mm_set_pd1 missing from emmintrin.h |
 | Clang | [~44589~](https://bugs.llvm.org/show_bug.cgi?id=44589) | |  | Spurious warning | _mm_extract_pi16 and _mm_insert_pi16 warn with -Wvector-conversion. Fixed in clang 11.0 |
-| Clang | [48257](https://bugs.llvm.org/show_bug.cgi?id=48257) | |  | Spurious warning | vget_lane_p64 triggers -Wvector-conversion diagnostic |
+| Clang | [BZ48257](https://bugs.llvm.org/show_bug.cgi?id=48257) [GH47601](https://github.com/llvm/llvm-project/issues/47601) | |  | Spurious warning | vget_lane_p64 triggers -Wvector-conversion diagnostic |
 | Clang | [48673](https://bugs.llvm.org/show_bug.cgi?id=48673) | |  | API missing / incorrect | [x86] _mm_frcz_ss and _mm_frcz_sd should take two parameters |
 | Clang | [~48718~](https://bugs.llvm.org/show_bug.cgi?id=48718) | | 12 | API missing / incorrect | NEON scalar comparison functions should return unsigned values |
 | Clang | ~[49716](https://bugs.llvm.org/show_bug.cgi?id=49716)~ | 7+ | 13 | ICE | clang segfault at -O2 in C mode |
