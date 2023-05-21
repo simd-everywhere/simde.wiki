@@ -50,9 +50,9 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~105339~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=105339) | 9, 10, 11, 12 | 9.5, 10.4, 11.4, 12.1 | API missing / incorrect | [x86] missing AVX-512F scalef functions when optimization is disabled|
 | GCC | [~101714~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101714) | 10.2.1 | 12.1 | Implementation incorrect | [POWER] vec_min / vec_max handles NaN incorrectly when evaluated at compile time |
 | GCC | [~101985~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101985) | 9, 10, 11 | 12.0 | Implementation incorrect | [POWER] vec_cpsgn parameter order was reversed |
-| Clang | [45541](https://bugs.llvm.org/show_bug.cgi?id=45541) | |  | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
+| Clang | [BZ45541](https://bugs.llvm.org/show_bug.cgi?id=45541) [GH44886](https://github.com/llvm/llvm-project/issues/44886) | | 15.0 | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | | 11 | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int.|
-| Clang | [45959](https://bugs.llvm.org/show_bug.cgi?id=45959) | |  | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
+| Clang | [BZ45959](https://bugs.llvm.org/show_bug.cgi?id=45959) [GH45304](https://github.com/llvm/llvm-project/issues/45304) | |  | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
 | Clang | [46770](https://bugs.llvm.org/show_bug.cgi?id=46770) | |  | API missing / incorrect | [ppc] vec_sel variants missing |
 | Clang | [46844](https://bugs.llvm.org/show_bug.cgi?id=46844) | | 12 (AArch64-only) | Incorrect optimization | [AArch64] incorrect results from vcvt* functions with negative inputs when optimization is enabled. |
 | Clang | [~46840~](https://bugs.llvm.org/show_bug.cgi?id=46840) | | 12 | API missing / incorrect | [AArch64] vqmovun* return types should be unsigned. |
