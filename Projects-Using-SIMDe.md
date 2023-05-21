@@ -25,6 +25,7 @@ The following projects are known to use SIMDe:
  * [VVenC](https://github.com/fraunhoferhhi/vvenc) - H.266/VVC software encoder
  * [Klein](https://github.com/jeremyong/klein) - an implementation of `P(R*_{3, 0, 1})`, aka 3D Projective Geometric Algebra
  * [sfizz](https://github.com/sfztools/sfizz) - [SFZ parser and synth c++ library, providing AU / LV2 / VST3 plugins and JACK standalone client](https://sfz.tools/sfizz/)
+ * [Foldseek](https://github.com/steineggerlab/foldseek) - protein structure search 
 
 If you are using SIMDe, please add your project to the list.
 
