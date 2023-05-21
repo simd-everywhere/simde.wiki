@@ -65,7 +65,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [~BZ50893~](https://bugs.llvm.org/show_bug.cgi?id=50893) [~GH50237~](https://github.com/llvm/llvm-project/issues/50237) | 11.0 | 13.0 | ICE | Compiler error when converting from vector of 2x32 to 2x64-bit int on POWER7 |
 | Clang | [~BZ50901~](https://bugs.llvm.org/show_bug.cgi?id=50901) [~GH50245~](https://github.com/llvm/llvm-project/issues/50245) | 11.0 | 13.0 | ICE | [power7] error in backend: Cannot select v16i8 = PPCISD::SCALAR_TO_VECTOR_PERMUTED |
 | Clang | [BZ50905](https://bugs.llvm.org/show_bug.cgi?id=50905) [GH50249](https://github.com/llvm/llvm-project/issues/50249) | 11.0 |  | Perf | slow code for absolute value of int8 x 16 vector on POWER9 at -O3 |
-| Clang | [BZ50932](https://bugs.llvm.org/show_bug.cgi?id=50932) [GH50276](https://github.com/llvm/llvm-project/issues/50276) |  |  | API missing / incorrect | [POWER] vec_bperm missing documented signatures |
+| Clang | [~~BZ50932~~](https://bugs.llvm.org/show_bug.cgi?id=50932) [~~GH50276~~](https://github.com/llvm/llvm-project/issues/50276) |  | 14.0 | API missing / incorrect | [POWER] vec_bperm missing documented signatures |
 | Clang | ~[51992](https://bugs.llvm.org/show_bug.cgi?id=51992)~ | 14-dev | [14-dev](https://reviews.llvm.org/rGe2f6290e06be) |  ICE | Regression [VectorCombine] ScalarizationResult destructor assertion due to SafeWithFreeze and scalarizeLoadExtract |
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | |  | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | |  | ICE | Crash in WebAssembly Register Stackify with tot |
