@@ -1,3 +1,7 @@
+# Line lengths
+
+There is no maximum line lengths, as some `#define`s really ought to stay on one line. In general, it is preferred for lines of code to have less than 125 columns.
+
 # EditorConfig
 
 SIMDe has an [EditorConfig](https://editorconfig.org/) file to configure your editor for things like tabs vs. spaces, how many spaces, etc. If you use an editor which doesn't support it out of the box then odds are good there is a plugin you can download; please do so.
