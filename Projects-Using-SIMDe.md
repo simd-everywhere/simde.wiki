@@ -26,6 +26,7 @@ The following projects are known to use SIMDe:
  * [Klein](https://github.com/jeremyong/klein) - an implementation of `P(R*_{3, 0, 1})`, aka 3D Projective Geometric Algebra
  * [sfizz](https://github.com/sfztools/sfizz) - [SFZ parser and synth c++ library, providing AU / LV2 / VST3 plugins and JACK standalone client](https://sfz.tools/sfizz/)
  * [Foldseek](https://github.com/steineggerlab/foldseek) - protein structure search 
+ * [Firefox](https://searchfox.org/mozilla-central/search?q=%5B%5Emjgd%5Dsimde&path=&case=false&regexp=true) - builds libsoundtouch, lz4, and RLBox for WASM via SIMDe translation of SSE instrinsics to WASM SIMD128.
 
 If you are using SIMDe, please add your project to the list.
 
