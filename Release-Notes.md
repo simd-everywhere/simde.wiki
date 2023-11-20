@@ -15,8 +15,8 @@ each commit themselves.
 
 # Summary
 
-Complete set of implementations for all NEON intrinsics have been finished! (@yyctw @wewe5215
-SIMDe PRs are tested using Fedora Rawhide (@junaruga)
+* Complete set of implementations for all NEON intrinsics have been finished, up from 56.46% in the previous release! (@yyctw @wewe5215)
+* SIMDe PRs are tested using Fedora Rawhide (@junaruga)
 
 ## [X86](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md)
 There are a total of 6876 SIMD functions on x86, 2937 (42.71%) of which have been implemented in SIMDe so far. Specifically for AVX-512, of the 5270 functions currently in AVX-512, SIMDe implements 1516 (28.77%).
@@ -173,133 +173,132 @@ Finally complete families
 
 ## [MSA](https://github.com/simd-everywhere/implementation-status/blob/main/msa.md)
 # Details
-simde-f16: improve _Float16 usage; better INFHF/NANHF defs 8910057 @mr-c
-simde_float16: prefer __fp16 if available aba26f6 @mr-c
+* simde-f16: improve _Float16 usage; better INFHF/NANHF defs 8910057 @mr-c
+* simde_float16: prefer __fp16 if available aba26f6 @mr-c
 ## Implementation of Arm intrinsics
 ### NEON
-cvtn: vcvtnq_{s32_f32,s64_f64}: add SSE & AVX512 optimized implementations e134cc7 @mr-c
-cvtn: vcvtnq_u32_f32 is a V8 function 8432c70 @mr-c
-min: Remove non-working MMX specialization from simde_vmin_s16 6858b92 @M-HT
-shll: Extend constant range in simde_vshll_n_XXX intrinsics (#1064) beb1c61 @M-HT
-various: Implement some f16XN types and f16 related intrinsics. (#1071) aae2245 @yyctw
-qtbl/qtbx polyfills for A32V7 a2fef9e @easyaspi314
-arm: use SIMDE_ARCH_ARM_FMA 7198d6d @mr-c
-arm neon: Complex operations from Armv8.3-a (#1077) d08d67c @wewe5215
-more fp16 using intrinsics supported by architecture v7 (skip version) (#1081) 5e7c4d4 @yyctw
-st1{,q}_*_x{2,3,4}: initial implementation (#1082) 879d1a0 @yyctw
-part 1 of implement all intrinsics supported by architecture A64 (#1090) 2eedece @yyctw
-Add AES instructions. 23adcd2 805ccd2 @yyctw
-Modified simde_float16 to simde_float16_t (#1100) 8a05dc6 @yyctw
-implement all intrinsics supported by architecture A64-remaining part (#1093) 018ba24 @yyctw
-add enable vmlaq_laneq_f32 and vcvtq_n_f64_u64 c7d314b @yyctw
-implement all bf16-related intrinsics (#1110) c59db7c @yyctw 
+* cvtn: vcvtnq_{s32_f32,s64_f64}: add SSE & AVX512 optimized implementations e134cc7 @mr-c
+* cvtn: vcvtnq_u32_f32 is a V8 function 8432c70 @mr-c
+* min: Remove non-working MMX specialization from simde_vmin_s16 6858b92 @M-HT
+* shll: Extend constant range in simde_vshll_n_XXX intrinsics (#1064) beb1c61 @M-HT
+* various: Implement some f16XN types and f16 related intrinsics. (#1071) aae2245 @yyctw
+* qtbl/qtbx polyfills for A32V7 a2fef9e @easyaspi314
+* arm: use SIMDE_ARCH_ARM_FMA 7198d6d @mr-c
+* arm neon: Complex operations from Armv8.3-a (#1077) d08d67c @wewe5215
+* more fp16 using intrinsics supported by architecture v7 (skip version) (#1081) 5e7c4d4 @yyctw
+* st1{,q}_*_x{2,3,4}: initial implementation (#1082) 879d1a0 @yyctw
+* part 1 of implement all intrinsics supported by architecture A64 (#1090) 2eedece @yyctw
+* Add AES instructions. 23adcd2 805ccd2 @yyctw
+* Modified simde_float16 to simde_float16_t (#1100) 8a05dc6 @yyctw
+* implement all intrinsics supported by architecture A64-remaining part (#1093) 018ba24 @yyctw
+* add enable vmlaq_laneq_f32 and vcvtq_n_f64_u64 c7d314b @yyctw
+* implement all bf16-related intrinsics (#1110) c59db7c @yyctw 
 ### SVE Intrinsics
 ## WASM intrinsics
-simd128: fix altivec_p7 version of wasm_f64x2_pmin 96d6e53 @mr-c
-simd128: add missing unsigned functions ea5e283 @mr-c
-simd128 f{32x4,64x2}_min: add workaround for a gcc<6 issue d5d6d10 @mr-c
+* simd128: fix altivec_p7 version of wasm_f64x2_pmin 96d6e53 @mr-c
+* simd128: add missing unsigned functions ea5e283 @mr-c
+* simd128 f{32x4,64x2}_min: add workaround for a gcc<6 issue d5d6d10 @mr-c
 ## x86 intrinsics
-sse{,2,4.1}, avx{,2} *_stream_{,load}: use __builtin_nontemporal_{load,store} 6ce6030 @mr-
+* sse{,2,4.1}, avx{,2} *_stream_{,load}: use __builtin_nontemporal_{load,store} 6ce6030 @mr-
 ### SSE*
-sse: Fix issues related to MXCSR register (#1060) 653aba8 @M-HT
-sse: implement _mm_movelh_ps for Arm64 514564e @mr-c
-sse _mm_movemask_ps: remove unused code fba97e4 @mr-c
-sse2 mm_pause: more archs, add a basic test 692a2e8 @mr-
-sse4.1: use logical OR instead of bitwise OR in neon impl of _mm_testnzc_si128 edd4678 @mr-c
-sse4.1 mm_testz_si128: fix backwards short circuit logic f132275 @mr-c
+* sse: Fix issues related to MXCSR register (#1060) 653aba8 @M-HT
+* sse: implement _mm_movelh_ps for Arm64 514564e @mr-c
+* sse _mm_movemask_ps: remove unused code fba97e4 @mr-c
+* sse2 mm_pause: more archs, add a basic test 692a2e8 @mr-
+* sse4.1: use logical OR instead of bitwise OR in neon impl of _mm_testnzc_si128 edd4678 @mr-c
+* sse4.1 mm_testz_si128: fix backwards short circuit logic f132275 @mr-c
 ### AVX
-run test from #926 ce9708c @mr-c
-simde_mm256_shuffle_pd fix for natural vector size < 128 1594d7c @mr-c
+* run test from #926 ce9708c @mr-c
+* simde_mm256_shuffle_pd fix for natural vector size < 128 1594d7c @mr-c
 ### AVX2
 ### AVX512
-fpclass: naive implementation 353bf5f @mr-c
-loadu: fix native detection 305f434 @mr-c
-set: add simde_x_mm512_set_m256{,d} 67e0c50 @mr-c
-gather: add MSVC native fallbacks 7b7e3f6 @mr-c
-
-AVX512FP16 / m512h initial support e97691c @mr-c
-fix many native aliases 75014b9 @mr-c
+* fpclass: naive implementation 353bf5f @mr-c
+* loadu: fix native detection 305f434 @mr-c
+* set: add simde_x_mm512_set_m256{,d} 67e0c50 @mr-c
+* gather: add MSVC native fallbacks 7b7e3f6 @mr-c
+* AVX512FP16 / m512h initial support e97691c @mr-c
+* fix many native aliases 75014b9 @mr-c
 ### CLMUL
-fix natives, some require VPCLMULQDQ f819c52 @mr-c
+* fix natives, some require VPCLMULQDQ f819c52 @mr-c
 ### GFNI 
 ### XOP
 ### F16C
 ### FMA
 ### SVML
-enable SIMDE_X86_SVML_NATIVE for MSVC 2019+ 593af95 @mr-c
+* nable SIMDE_X86_SVML_NATIVE for MSVC 2019+ 593af95 @mr-c
 ### AES
-aes: initial implementation of most aes instructions (#1072) 8632391 @Vineg
+* aes: initial implementation of most aes instructions (#1072) 8632391 @Vineg
 ## MIPS MSA intrinics
-msa neon impl: float64x2_t is not avail in A32V7 ae4c4ab @mr-c 
+* msa neon impl: float64x2_t is not avail in A32V7 ae4c4ab @mr-c 
 ## Arch support
 ### x86(-64)
-fix SIMDE_ARCH_X86_SSE4_2 define 5e4b308 @cbielow
+* fix SIMDE_ARCH_X86_SSE4_2 define 5e4b308 @cbielow
 ### arm64
-x86 aes: add neon implementation using the crypto extension fb3554f @mr-
+* x86 aes: add neon implementation using the crypto extension fb3554f @mr-
 ### z/Arch
 ### Altivec
-neon/st1: disable last remaining AltiVec implementation 0521245 @mr-c
+* neon/st1: disable last remaining AltiVec implementation 0521245 @mr-c
 ### e2k (Elbrus)
 ### Power
-sse2,wasm simd128: skip SIMDE_CONVERT_VECTOR_ impementations on PowerPC 4de999a @mr-c
-wasm simd128: more powerpc fixes 7cb5691 @mr-c
+* sse2,wasm simd128: skip SIMDE_CONVERT_VECTOR_ impementations on PowerPC 4de999a @mr-c
+* wasm simd128: more powerpc fixes 7cb5691 @mr-c
 ## Compiler Specific
 ### GCC
-GCC AVX512F: SIMDE_BUG_GCC_95399 was fixed in GCC 9.5, 10.4, 11.4, 12+ 3fa89c5 @mr-c
-GCC x86/x64: SIMDE_BUG_GCC_98521 was fixed in 10.3 edde42e @mr-c                
-GCC x86: SIMDE_BUG_GCC_94482 was fixed in 8.5, 9.4, 10+ 43d86a3 @mr-c
-Add workaround for GCC bug 111609 fdafd8e @M-HT
-arm neon ld2: silence warnings at -O3 on gcc risc-v 8f56628 @mr-c
+* GCC AVX512F: SIMDE_BUG_GCC_95399 was fixed in GCC 9.5, 10.4, 11.4, 12+ 3fa89c5 @mr-c
+* GCC x86/x64: SIMDE_BUG_GCC_98521 was fixed in 10.3 edde42e @mr-c                
+* GCC x86: SIMDE_BUG_GCC_94482 was fixed in 8.5, 9.4, 10+ 43d86a3 @mr-c
+* Add workaround for GCC bug 111609 fdafd8e @M-HT
+* arm neon ld2: silence warnings at -O3 on gcc risc-v 8f56628 @mr-c
 ### Clang
-clang powerpc: vec_bperm bug was fixed in clang-14 6feb28a @mr-c
-clmul: aarch64 clang has difficulties with poly64x1_t 1e1bd76 @mr-c
-clang aarch64: optimization bug 45541 was fixed in clang-15 7ca5712 @mr-c
-A32V7: Don't trust clang for load multiple on A32V7 927f141 @easyaspi314
-clang wasm: SIMDE_BUG_CLANG_60655 is fixed in the upcoming 17.0 release 25cebbe @mr-c
+* clang powerpc: vec_bperm bug was fixed in clang-14 6feb28a @mr-c
+* clmul: aarch64 clang has difficulties with poly64x1_t 1e1bd76 @mr-c
+* clang aarch64: optimization bug 45541 was fixed in clang-15 7ca5712 @mr-c
+* A32V7: Don't trust clang for load multiple on A32V7 927f141 @easyaspi314
+* clang wasm: SIMDE_BUG_CLANG_60655 is fixed in the upcoming 17.0 release 25cebbe @mr-c
 ### ClangCL
-fp16: don't use _Float16 on ClangCL if not supported 8a6b8c5 @mr-c
-svml: don't enable SIMDE_X86_SVML_NATIVE for ClangCl c877fe5 @mr-
+* fp16: don't use _Float16 on ClangCL if not supported 8a6b8c5 @mr-c
+* svml: don't enable SIMDE_X86_SVML_NATIVE for ClangCl c877fe5 @mr-
 ### MSVC
-avx512 types: avoid using native AVX512 types on MSVC unless required 029d749 @mr-c
+* avx512 types: avoid using native AVX512 types on MSVC unless required 029d749 @mr-c
 ## Testing with Docker/Podman & CI
-Update recipe for qemu git mode 54b8c8f @mr-c
-riscv64 gcc: typo fix for endian little 7423339 @mr-c
-add new cross sets; Ubuntu Focal and Bionic support b0b9710 @mr-c
-native tests: also AVX512, MSA; fix WASM SIMD128 path bdd075b @mr-c
-test-flags: support the x86 microarchitecture levels 518b777 @mr-c
+* Update recipe for qemu git mode 54b8c8f @mr-c
+* riscv64 gcc: typo fix for endian little 7423339 @mr-c
+* add new cross sets; Ubuntu Focal and Bionic support b0b9710 @mr-c
+* native tests: also AVX512, MSA; fix WASM SIMD128 path bdd075b @mr-c
+* test-flags: support the x86 microarchitecture levels 518b777 @mr-c
 ### [Appveyor](https://ci.appveyor.com/project/nemequ/simde/history)
-preserve test log 9815161 @mr-c                                       
-save meson log on error 5207d83 @mr-
+* preserve test log 9815161 @mr-c                                       
+* save meson log on error 5207d83 @mr-
 ### [Azure](https://dev.azure.com/simd-everywhere/SIMDe/_build?definitionId=3)
 ### [Circle CI](https://app.circleci.com/pipelines/github/simd-everywhere/simde)
-circleci: clang, set -Wno-unsafe-buffer-usage 24c93c2 @mr-c
+* circleci: clang, set -Wno-unsafe-buffer-usage 24c93c2 @mr-c
 ### [Cirrus CI](https://cirrus-ci.com/github/simd-everywhere/simde)
 ### [Local testing with Docker/Podman](https://github.com/simd-everywhere/simde/tree/master/docker#readme)
 ### [Drone.io](https://cloud.drone.io/simd-everywhere/simde)
 ### [GitHub Actions](https://github.com/simd-everywhere/simde/actions)
-upgrade qemu ; fixes remaining ppc64el fails! e91944b @mr-c         
-tidy matrix ordering for easier to read job names b52ac36 @mr-c
-add clang-qemu: aarch64, riscv64, ppc64el, s390x 8a6dbab @mr-c
-test armv7 with gcc-12 via qemu 8cd8de1 @mr-c
-add armel to gcc and clang qemu matrices 4ca849b @mr-c              
-add armv7 to clang-qemu matrix a144aca @mr-c
-use GCC 12 for adv x64 native testing + AVX512FP f156b41 @mr-c
-expand mac-os/xcode testing matrix 8055410 @mr-c
-fix macos-13+brew failure c6149de @mr-c
-test with clang-16 e25ced8 @mr-c                                    
-add gcc-13 43ac8fc @mr-c
-run on commits to the primary branch to prime the cache 6055bfb @mr-c
+* upgrade qemu ; fixes remaining ppc64el fails! e91944b @mr-c         
+* tidy matrix ordering for easier to read job names b52ac36 @mr-c
+* add clang-qemu: aarch64, riscv64, ppc64el, s390x 8a6dbab @mr-c
+* test armv7 with gcc-12 via qemu 8cd8de1 @mr-c
+* add armel to gcc and clang qemu matrices 4ca849b @mr-c              
+* add armv7 to clang-qemu matrix a144aca @mr-c
+* use GCC 12 for adv x64 native testing + AVX512FP f156b41 @mr-c
+* expand mac-os/xcode testing matrix 8055410 @mr-c
+* fix macos-13+brew failure c6149de @mr-c
+* test with clang-16 e25ced8 @mr-c                                    
+* add gcc-13 43ac8fc @mr-c
+* simplify x86 ISA matrix 6b7c1b3 @mr-c
+* run on commits to the primary branch to prime the cache 6055bfb @mr-c
 ### [Packit CI](https://dashboard.packit.dev/projects/github.com/simd-everywhere/simde)
-Start testing SIMDe PRs using Fedora Rawhide d64b103 6ae0763 b309d89 4d55fc2 643c419 @junaruga
+* Start testing SIMDe PRs using Fedora Rawhide d64b103 6ae0763 b309d89 4d55fc2 643c419 @junaruga
 ### [Netlify](https://app.netlify.com/sites/simde/)
 ### [Semaphore CI](https://nemequ.semaphoreci.com/projects/simde)
 ### [Travis](https://app.travis-ci.com/github/simd-everywhere/simde)
-restart testing with Travis CI 93905f5 @mr-c
-simplify x86 ISA matrix 6b7c1b3 @mr-c
+* restart testing with Travis CI 93905f5 @mr-c
 ## Misc
-README: mark F16C as complete 2d87cf5 @mr-c
-README: Give credit to creator/maintainer of the vcpkg for SIMDe ceb1e73 @mr-c
-README: related projects: add AvxToNeon 13bf92a @mr-c
+* README: mark F16C as complete 2d87cf5 @mr-c
+* README: Give credit to creator/maintainer of the vcpkg for SIMDe ceb1e73 @mr-c
+* README: related projects: add AvxToNeon 13bf92a @mr-c
 
 ~~~
 Template for next time
