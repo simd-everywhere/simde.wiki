@@ -14,6 +14,9 @@ each commit themselves.
 # SIMDe 0.8
 
 # Summary
+
+Complete set of implementations for all NEON intrinsics!
+
 ## [X86](https://github.com/simd-everywhere/implementation-status/blob/main/x86.md)
 There are a total of 6876 SIMD functions on x86, 2937 (42.71%) of which have been implemented in SIMDe so far. Specifically for AVX-512, of the 5270 functions currently in AVX-512, SIMDe implements 1516 (28.77%).
 ### Newly added function families
