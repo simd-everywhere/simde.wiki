@@ -20,17 +20,13 @@ It's C++-only, Apache 2.0 license. AFAICT there are no accelerated fallbacks, no
 
 Written by an Intel employee to implement NEON using SSE up to 4.2.  No fallbacks, so depending on what functions you use it *requires* up to SSE 4.2.
 
-### [sse2neon](https://github.com/jratcliff63367/sse2neon)
+### [sse2neon](https://github.com/DLTcollab/sse2neon)
 
 * Implements: SSE
 * Language: C
 * License: MIT
 
-This implements various SSE ISA extensions using NEON.  The implementations tend to be quite good, but overall SIMDe is much more complete.  Most of the implementations from sse2neon were merged into SIMDe pretty early (it's actually the main reason SIMDe is MIT licensed). Occasionally we try to go through and merge any new ones if they are improvements over what we have in SIMDe.
-
-NEON is a hard dependency and there are generally no non-NEON implementations (AltiVec, WASM, etc.) or attempts to implement later x86 functionality using earlier ones, nor is there any support for AVX and beyond or going in the other direction (implementing NEON using SSE).
-
-There are also a number of forks; [DLTcollab/sse2neon](https://github.com/DLTcollab/sse2neon/) seems to be the most advanced and is actively maintained.
+This project implements full SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, and the AES extension using NEON. The implementations are generally quite good. However, overall, SIMDe is capable of supporting more extensions, such as AVX. A large number of the implementations from sse2neon were merged into SIMDe early on (this is actually the main reason SIMDe is MIT licensed). Occasionally, we review and merge new implementations into SIMDe, especially if they are improvements over our current ones.
 
 ### [intel-intrinsics](https://github.com/AuburnSounds/intel-intrinsics)
 
