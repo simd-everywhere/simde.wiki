@@ -1,6 +1,6 @@
 If you have questions that aren't answered here please use the issue tracker to ask!  We're happy to answer questions, and if you have a question odds are good someone else has the same question so we might want to add an answer here.
 
- * [Do I have maintain two versions, one using SIMDe and one not?](#do-i-have-maintain-two-versions-one-using-simde-and-one-not)
+ * [Do I have to maintain two versions, one using SIMDe and one not?](#do-i-have-maintain-two-versions-one-using-simde-and-one-not)
  * [How much overhead does SIMDe introduce?](#how-much-overhead-does-simde-introduce)
  * [Will SIMDe be less efficient than rewriting my code to target another ISA extension?](#will-simde-be-less-efficient-than-rewriting-my-code-to-target-another-isa-extension)
  * [Do I need to change my code to use SIMDe?](#do-i-need-to-change-my-code-to-use-simde)
