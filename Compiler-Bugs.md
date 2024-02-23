@@ -25,7 +25,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 
 | Compiler | Bug | Present In | Fixed In | Type | Description |
 | -------- | --- | ---------- | -------- | ---- | ----------- |
-| GCC | [114075](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114075) | 14.0 |  | miscompilation | Do not emulate vectors containing floats |
+| GCC | [114075](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114075) | 14.0 |  | miscompilation | [s390x] Do not emulate vectors containing floats |
 | GCC | [95227](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95227) | |  | Spurious warning | vec_extract doesn't mark input as used in C++ mode |
 | GCC | [~95239~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95239) | 10 11 12 | 10.5 12.3 13  | Spurious warning | Unable to ignore -Wattribute-warning in macro |
 | GCC | [95421](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95421) | |  | API missing / incorrect | [AArch64] Missing NEON functions documented on ARM's web site |
