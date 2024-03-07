@@ -25,7 +25,6 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 
 | Compiler | Bug | Present In | Fixed In | Type | Description |
 | -------- | --- | ---------- | -------- | ---- | ----------- |
-| GCC | [114075](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114075) | 14.0 |  | miscompilation | [s390x] Do not emulate vectors containing floats |
 | GCC | [95227](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95227) | |  | Spurious warning | vec_extract doesn't mark input as used in C++ mode |
 | GCC | [~95239~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95239) | 10 11 12 | 10.5 12.3 13  | Spurious warning | Unable to ignore -Wattribute-warning in macro |
 | GCC | [95421](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=95421) | |  | API missing / incorrect | [AArch64] Missing NEON functions documented on ARM's web site |
@@ -51,6 +50,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~105339~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=105339) | 9, 10, 11, 12 | 9.5, 10.4, 11.4, 12.1 | API missing / incorrect | [x86] missing AVX-512F scalef functions when optimization is disabled|
 | GCC | [~101714~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101714) | 10.2.1 | 12.1 | Implementation incorrect | [POWER] vec_min / vec_max handles NaN incorrectly when evaluated at compile time |
 | GCC | [~101985~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101985) | 9, 10, 11 | 12.0 | Implementation incorrect | [POWER] vec_cpsgn parameter order was reversed |
+| GCC | [114075](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114075) | 14.0 | 14.0 | miscompilation | [s390x] Do not emulate vectors containing floats |
 | Clang | [BZ45541](https://bugs.llvm.org/show_bug.cgi?id=45541) [GH44886](https://github.com/llvm/llvm-project/issues/44886) | | 15.0 | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | | 11 | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int.|
 | Clang | [BZ45959](https://bugs.llvm.org/show_bug.cgi?id=45959) [GH45304](https://github.com/llvm/llvm-project/issues/45304) | |  | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
