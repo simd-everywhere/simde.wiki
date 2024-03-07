@@ -193,11 +193,17 @@ Finally complete families
 * implement all intrinsics supported by architecture A64-remaining part (#1093) 018ba24 @yyctw
 * add enable vmlaq_laneq_f32 and vcvtq_n_f64_u64 c7d314b @yyctw
 * implement all bf16-related intrinsics (#1110) c59db7c @yyctw 
+* arm/neon abs: negating INT_MIN is undefined behavior c200c16 @mr-c 
 ### SVE Intrinsics
+* Improve performance of simde_mm512_add_epi32 (#1126) 6cde31c @AymenQ
 ## WASM intrinsics
 * simd128: fix altivec_p7 version of wasm_f64x2_pmin 96d6e53 @mr-c
 * simd128: add missing unsigned functions ea5e283 @mr-c
 * simd128 f{32x4,64x2}_min: add workaround for a gcc<6 issue d5d6d10 @mr-c
+* detect support for Relaxed SIMD mode 2e66dd4 @mr-c
+* simd128/relaxed: begin MIPS implementations db8ad84 @mr-c
+* relaxed: add f{32x4,64x2}_relaxed_{min,max} 9d1a34e @mr-c
+* relaxed: updated names; reordered FMA operations 8cc8874 @mr-c
 ## x86 intrinsics
 * sse{,2,4.1}, avx{,2} *_stream_{,load}: use __builtin_nontemporal_{load,store} 6ce6030 @mr-
 ### SSE*
@@ -211,6 +217,7 @@ Finally complete families
 * run test from #926 ce9708c @mr-c
 * simde_mm256_shuffle_pd fix for natural vector size < 128 1594d7c @mr-c
 ### AVX2
+* correction of simde_mm256_sign_epi{8,16,32} (#1123) c376610 @Proudsalsa
 ### AVX512
 * fpclass: naive implementation 353bf5f @mr-c
 * loadu: fix native detection 305f434 @mr-c
@@ -249,23 +256,29 @@ Finally complete families
 * GCC x86: SIMDE_BUG_GCC_94482 was fixed in 8.5, 9.4, 10+ 43d86a3 @mr-c
 * Add workaround for GCC bug 111609 fdafd8e @M-HT
 * arm neon ld2: silence warnings at -O3 on gcc risc-v 8f56628 @mr-c
+* avx512 abs: refine GCC compiler checks for `_mm512{,_mask}_abs_pd` (#1118) 5405bbd @thomas-schlichter
 ### Clang
 * clang powerpc: vec_bperm bug was fixed in clang-14 6feb28a @mr-c
 * clmul: aarch64 clang has difficulties with poly64x1_t 1e1bd76 @mr-c
-* clang aarch64: optimization bug 45541 was fixed in clang-15 7ca5712 @mr-c
+* aarch64: optimization bug 45541 was fixed in clang-15 7ca5712 @mr-c
 * A32V7: Don't trust clang for load multiple on A32V7 927f141 @easyaspi314
-* clang wasm: SIMDE_BUG_CLANG_60655 is fixed in the upcoming 17.0 release 25cebbe @mr-c
+* wasm: SIMDE_BUG_CLANG_60655 is fixed in the upcoming 17.0 release 25cebbe @mr-c
+* simde-detect-clang.h: add clang 17 detection 923f8ac 684baa1 50d98c1 @Coeur
 ### ClangCL
 * fp16: don't use _Float16 on ClangCL if not supported 8a6b8c5 @mr-c
 * svml: don't enable SIMDE_X86_SVML_NATIVE for ClangCl c877fe5 @mr-
+### Emscripten
+* emcc tot: set -Wno-switch-default fdbd6b2 @mr-c
 ### MSVC
 * avx512 types: avoid using native AVX512 types on MSVC unless required 029d749 @mr-c
+* arm neon: {u,s}addh apply arm64 windows workaround only on msvc<1938 (#1121) 14311d6 @Changqing-JING
 ## Testing with Docker/Podman & CI
 * Update recipe for qemu git mode 54b8c8f @mr-c
 * riscv64 gcc: typo fix for endian little 7423339 @mr-c
 * add new cross sets; Ubuntu Focal and Bionic support b0b9710 @mr-c
 * native tests: also AVX512, MSA; fix WASM SIMD128 path bdd075b @mr-c
 * test-flags: support the x86 microarchitecture levels 518b777 @mr-c
+* ignore common build paths b3689ea @mr-c
 ### [Appveyor](https://ci.appveyor.com/project/nemequ/simde/history)
 * preserve test log 9815161 @mr-c                                       
 * save meson log on error 5207d83 @mr-
@@ -289,6 +302,16 @@ Finally complete families
 * add gcc-13 43ac8fc @mr-c
 * simplify x86 ISA matrix 6b7c1b3 @mr-c
 * run on commits to the primary branch to prime the cache 6055bfb @mr-c
+* build(deps): bump actions/checkout from 3 to 4 149d0af @dependabot[bot]
+* build(deps): bump github/codeql-action from 2 to 3 (#1138) 5026e66 @dependabot[bot]
+* build(deps): bump actions/setup-python from 4 to 5 (#1137) 2768da8 @dependabot[bot]
+* build(deps): bump actions/setup-dotnet from 3 to 4 (#1135) ed382cb @dependabot[bot]
+* build(deps): bump ad-m/github-push-action from 0.6.0 to 0.8.0 (#1134) 193be1b @dependabot[bot]
+* add new repo for clang-16 7ebd267 @mr-c
+* add clang-17 (#1127) d31de99 @mr-c
+* test mips64el using qemu on gcc12/clang16 934d86d @mr-c
+* disable {clang,gcc}-qemu mips64el; needs newer Ubuntu version 471a342 @mr-c
+* test WASM Relaxed SIMD da0604f @mr-c
 ### [Packit CI](https://dashboard.packit.dev/projects/github.com/simd-everywhere/simde)
 * Start testing SIMDe PRs using Fedora Rawhide d64b103 6ae0763 b309d89 4d55fc2 643c419 @junaruga
 ### [Netlify](https://app.netlify.com/sites/simde/)
@@ -299,6 +322,10 @@ Finally complete families
 * README: mark F16C as complete 2d87cf5 @mr-c
 * README: Give credit to creator/maintainer of the vcpkg for SIMDe ceb1e73 @mr-c
 * README: related projects: add AvxToNeon 13bf92a @mr-c
+* README: add more background links for supported ISAs c76450d @mr-c
+* README: turn Packit CI link into a deep link e9e1901 @mr-c
+* README: NEON is complete 7412139 @mr-c 
+* docs: explain how to target a single test 2158ac7 @mr-c
 
 ~~~
 Template for next time
