@@ -55,7 +55,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | | 11 | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int.|
 | Clang | [BZ45959](https://bugs.llvm.org/show_bug.cgi?id=45959) [GH45304](https://github.com/llvm/llvm-project/issues/45304) | |  | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
 | Clang | [~~BZ46770~~](https://bugs.llvm.org/show_bug.cgi?id=46770) [~~GH46114~~](https://github.com/llvm/llvm-project/issues/46114) | | 12 | API missing / incorrect | [ppc] vec_sel variants missing |
-| Clang | [46844](https://bugs.llvm.org/show_bug.cgi?id=46844) | | 12 (AArch64-only) | Incorrect optimization | [AArch64] incorrect results from vcvt* functions with negative inputs when optimization is enabled. |
+| Clang | [46844](https://bugs.llvm.org/show_bug.cgi?id=46844) [GH46188](https://github.com/llvm/llvm-project/issues/46188) | | 12 (AArch64-only) | Incorrect optimization | [AArch64] incorrect results from vcvt* functions with negative inputs when optimization is enabled. |
 | Clang | [~46840~](https://bugs.llvm.org/show_bug.cgi?id=46840) | | 12 | API missing / incorrect | [AArch64] vqmovun* return types should be unsigned. |
 | Clang | [~32827~](https://bugs.llvm.org/show_bug.cgi?id=32827) | |  | API missing / incorrect | _mm_set_pd1 missing from emmintrin.h |
 | Clang | [~44589~](https://bugs.llvm.org/show_bug.cgi?id=44589) | |  | Spurious warning | _mm_extract_pi16 and _mm_insert_pi16 warn with -Wvector-conversion. Fixed in clang 11.0 |
