@@ -77,8 +77,8 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | |  | ICE | Crash in WebAssembly Register Stackify with tot |
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | |  | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
 | Emscripten | [~10563~](https://github.com/emscripten-core/emscripten/issues/10563) | |  | ICE | emcc crashes with SIMD without optimization |
-| Emscripten | [~10651~](https://github.com/emscripten-core/emscripten/issues/10651) | |  | API missing / incorrect | emscripten errors in wasm_simd128.h |
-| Emscripten | [14629](https://github.com/emscripten-core/emscripten/issues/14629) | |  | ICE | UNREACHABLE executed at …/binaryen/src/wasm-interpreter.h:503! |
+| Emscripten | [~10651~](https://github.com/emscripten-core/emscripten/issues/10651) | 1.39.9 | 1.39.10 | API missing / incorrect | emscripten errors in wasm_simd128.h |
+| Emscripten | [~14629~](https://github.com/emscripten-core/emscripten/issues/14629) | | 2.0.27 | ICE | UNREACHABLE executed at …/binaryen/src/wasm-interpreter.h:503! |
 | Emscripten | [~19179~](https://github.com/emscripten-core/emscripten/issues/19179) | 3.1.34 | 3.1.43  | API incorrect | Compiler advertises `__builtin_roundeven{f,}` but it is not implemented |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/ICC-generates-incorrect-code/m-p/1200078#M37424) | |  | Incorrect optimization | ICC generates incorrect code for signed absolute difference |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/builtin-expect-with-probability-unsupported-but-has-builtin/td-p/1275982) | | | False advertisement of feature | __builtin_expect_with_probability unsupported but __has_builtin claims otherwise |
