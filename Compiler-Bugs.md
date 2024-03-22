@@ -76,7 +76,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | 1.39.7 | 1.39.11 | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | |  | ICE | Crash in WebAssembly Register Stackify with tot |
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | 1.39.16-dev | 1.39.17 | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
-| Emscripten | [~10563~](https://github.com/emscripten-core/emscripten/issues/10563) | |  | ICE | emcc crashes with SIMD without optimization |
+| Emscripten | [~10563~](https://github.com/emscripten-core/emscripten/issues/10563) | | 1.39.17 | ICE | emcc crashes with SIMD without optimization |
 | Emscripten | [~10651~](https://github.com/emscripten-core/emscripten/issues/10651) | 1.39.9 | 1.39.10 | API missing / incorrect | emscripten errors in wasm_simd128.h |
 | Emscripten | [~14629~](https://github.com/emscripten-core/emscripten/issues/14629) | | 2.0.27 | ICE | UNREACHABLE executed at …/binaryen/src/wasm-interpreter.h:503! |
 | Emscripten | [~19179~](https://github.com/emscripten-core/emscripten/issues/19179) | 3.1.34 | 3.1.43  | API incorrect | Compiler advertises `__builtin_roundeven{f,}` but it is not implemented |
