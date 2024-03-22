@@ -73,7 +73,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [71365](https://github.com/llvm/llvm-project/issues/71365) |  |  | Incorrect Implementation | Wrong return type in some ARM NEON intrinsics |
 | Clang | [~71751~](https://github.com/llvm/llvm-project/issues/71751) | 15 | trunk | API missing / incorrect | Wrong return type of NEON intrinsic vqrshrunh_n_s16 in arm_neon.h |
 | Clang | [~71763~](https://github.com/llvm/llvm-project/issues/71763) |  | trunk | Incorrect Implementation | Wrong result of NEON intrinsic vld2q_dup_p16 with -march=armv7-a |
-| Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | |  | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
+| Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | 1.39.7 | 1.39.11 | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | |  | ICE | Crash in WebAssembly Register Stackify with tot |
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | |  | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
 | Emscripten | [~10563~](https://github.com/emscripten-core/emscripten/issues/10563) | |  | ICE | emcc crashes with SIMD without optimization |
