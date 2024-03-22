@@ -75,7 +75,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [~71763~](https://github.com/llvm/llvm-project/issues/71763) |  | trunk | Incorrect Implementation | Wrong result of NEON intrinsic vld2q_dup_p16 with -march=armv7-a |
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | 1.39.7 | 1.39.11 | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | |  | ICE | Crash in WebAssembly Register Stackify with tot |
-| Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | |  | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
+| Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | 1.39.16-dev | 1.39.17 | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
 | Emscripten | [~10563~](https://github.com/emscripten-core/emscripten/issues/10563) | |  | ICE | emcc crashes with SIMD without optimization |
 | Emscripten | [~10651~](https://github.com/emscripten-core/emscripten/issues/10651) | 1.39.9 | 1.39.10 | API missing / incorrect | emscripten errors in wasm_simd128.h |
 | Emscripten | [~14629~](https://github.com/emscripten-core/emscripten/issues/14629) | | 2.0.27 | ICE | UNREACHABLE executed at …/binaryen/src/wasm-interpreter.h:503! |
