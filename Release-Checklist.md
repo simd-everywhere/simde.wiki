@@ -9,8 +9,8 @@
 - [ ] make final release
 - [ ] upload an amalgamated build of the headers
 - [ ] create a matching tag for [simde-no-tests](https://github.com/simd-everywhere/simde-no-tests)
-- [ ] blog post
-- [ ] email the [mailing list](https://groups.google.com/forum/#!forum/simde)
+- [ ] publish a [blog post](https://github.com/simd-everywhere/blog) using the release notes
+- [ ] email the [mailing list](https://groups.google.com/forum/#!forum/simde) about the blog post
 - [ ] ping vcpkg to update, [example](https://github.com/microsoft/vcpkg/issues/15364)
 - [ ] post-release: bump `version` in `meson.build` to an odd `minor` release number
 - [ ] post-release: bump `SIMDE_VERSION_{MAJOR,MINOR,MICRO}` in `simde/simde-common.h` to match
