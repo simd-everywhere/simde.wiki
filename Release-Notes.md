@@ -15,9 +15,8 @@ each commit themselves.
 
 # Summary
 Start of RISCV64 optimized implementation using the RVV1.0 vector extension!
-
-Some of the ARM Neon intrinsics added in SIMDe 0.8.0 had to be removed for not exactly matching the specs and real hardware
-(from the FCVTZS/FCVTMS/FCVTPS/FCVTNS families)
+62 of the ARM Neon intrinsics added in SIMDe 0.8.0 had to be removed for not exactly matching the specs and real hardware
+(from the FCVTZS/FCVTMS/FCVTPS/FCVTNS families). This brings us down from 100% coverage of the NEON functions to [99.07%](https://github.com/simd-everywhere/implementation-status/blob/1266db91f06e9281601ad91f0b3950a16ce97feb/neon.md#incomplete-families).
 
 # Details
 ## Implementation of Arm intrinsics
