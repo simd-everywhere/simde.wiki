@@ -2,16 +2,16 @@
 - [ ] bump `version` in `meson.build` to an even `minor` release number
 - [ ] bump `SIMDE_VERSION_{MAJOR,MINOR,MICRO}` in `simde/simde-common.h` to match
 - [ ] make release candidate (make sure to mark it as a "pre-release" in GitHub)
-- [ ] test on Debian against all official and unofficial architectures using all available gcc and clang versions
+- [ ] test on Debian against all official and unofficial architectures using their default gcc version
 - [ ] Rebuild [all packages in Debian that use SIMDe](https://wiki.debian.org/SIMDEverywhere#Packages_Status) in `experimental` to see if there are any regressions.
 - [ ] fix or ignore any errors found
 - [ ] make another release candidate (repeating the above as necessary)
 - [ ] make final release
 - [ ] upload an amalgamated build of the headers
-- [ ] create a matching tag for the simde-no-tests repo
+- [ ] create a matching tag for [simde-no-tests](https://github.com/simd-everywhere/simde-no-tests)
 - [ ] blog post
-- [ ] email the mailing list
+- [ ] email the [mailing list](https://groups.google.com/forum/#!forum/simde)
 - [ ] ping vcpkg to update, [example](https://github.com/microsoft/vcpkg/issues/15364)
 - [ ] post-release: bump `version` in `meson.build` to an odd `minor` release number
 - [ ] post-release: bump `SIMDE_VERSION_{MAJOR,MINOR,MICRO}` in `simde/simde-common.h` to match
-- [ ] copy this checklist to the wiki for next time
+- [ ] copy this checklist [to the wiki](https://github.com/simd-everywhere/simde/wiki/Release-Checklist/) for next time
