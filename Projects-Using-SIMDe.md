@@ -29,7 +29,8 @@ The following projects are known to use SIMDe:
  * [Firefox](https://searchfox.org/mozilla-central/search?q=%5B%5Emjgd%5Dsimde&path=&case=false&regexp=true) - builds libsoundtouch, lz4, and RLBox for WASM via SIMDe translation of SSE instrinsics to WASM SIMD128.
  * [vectorscan](https://github.com/VectorCamp/vectorscan/tree/develop) - A portable fork of the high-performance regular expression matching library 
  * [OpenAirInterface](https://gitlab.eurecom.fr/oai/openairinterface5g/) - 5G Wireless Implementation
- * [Kitty](https://sw.kovidgoyal.net/kitty/) - Cross-platform, fast, feature-rich, GPU based terminal 
+ * [Kitty](https://sw.kovidgoyal.net/kitty/) - Cross-platform, fast, feature-rich, GPU based terminal
+ * [FASTA](https://fasta.bioch.virginia.edu/) - tools for searching collections of biological sequences
 
 If you are using SIMDe, please add your project to the list.
 
