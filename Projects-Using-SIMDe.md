@@ -32,6 +32,7 @@ The following projects are known to use SIMDe:
  * [Kitty](https://sw.kovidgoyal.net/kitty/) - Cross-platform, fast, feature-rich, GPU based terminal
  * [FASTA](https://fasta.bioch.virginia.edu/) - tools for searching collections of biological sequences
  * [webkit](https://github.com/WebKit/WebKit/pull/28160) - the browser engine used by Safari, Mail, App Store and many other applications on macOS, iOS and Linux. 
+ * [Serial Studio](https://serial-studio.github.io) - Flexible data visualization software for embedded devices and projects.
 
 If you are using SIMDe, please add your project to the list.
 
