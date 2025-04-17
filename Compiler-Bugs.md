@@ -52,7 +52,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~101985~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101985) | 9, 10, 11 | 12.0 | Implementation incorrect | [POWER] vec_cpsgn parameter order was reversed |
 | GCC | [~114075~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114075) | 14.0 | 14.1 | miscompilation | [s390x] Do not emulate vectors containing floats |
 | GCC | [113065](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=113065) | 10.2 |  | ICE | [ARM32] shift of 128-bit NEON types |
-| GCC | [~118476~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=118476) | 13.1.0, 13.3.0, 14.1.0, 14.2.0, 9.1.0 | 15.0, 8.5.0 | ICE | [i586] invalid 'PHI' argument |
+| GCC | [~118476~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=118476) | 13.1.0, 13.3.0, 14.1.0, 14.2.0, 9.1.0 | 12.5.0, 13.4.0, 14.3.0, 15.0, 8.5.0 | ICE | [i586] invalid 'PHI' argument |
 | Clang | [~BZ45541~](https://bugs.llvm.org/show_bug.cgi?id=45541) [~GH44886~](https://github.com/llvm/llvm-project/issues/44886) | | 15.0 | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | | 11 | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int.|
 | Clang | [BZ45959](https://bugs.llvm.org/show_bug.cgi?id=45959) [GH45304](https://github.com/llvm/llvm-project/issues/45304) | |  | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
