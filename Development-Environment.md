@@ -33,10 +33,11 @@ in when you compile, then run it in the SDE.
 Once you've downloaded and extracted the SDE, the process looks like:
 
 ```c
-mkdir test/build && cd test/build
-cmake .. -DCMAKE_{C,CXX}_FLAGS='-mavx512bw'
-make -j
-/path/to/sde/sd64 -- ./run-tests
+mkdir build && cd build
+CFLAGS="-mavx512f -mavx512dq -mavx512vl" CXXFLAGS="-mavx512f -mavx512dq -mavx512vl" meson setup ..
+
+# Emulate Sapphire Rapids CPU
+/path/to/sde/sde64 -spr -- meson test --print-errorlogs
 ```
 
 Performance is obviously not as good as native, but it's definitely fast
