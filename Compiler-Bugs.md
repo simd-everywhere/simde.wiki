@@ -81,6 +81,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Emscripten | [~10651~](https://github.com/emscripten-core/emscripten/issues/10651) | 1.39.9 | 1.39.10 | API missing / incorrect | emscripten errors in wasm_simd128.h |
 | Emscripten | [~14629~](https://github.com/emscripten-core/emscripten/issues/14629) | | 2.0.27 | ICE | UNREACHABLE executed at …/binaryen/src/wasm-interpreter.h:503! |
 | Emscripten | [~19179~](https://github.com/emscripten-core/emscripten/issues/19179) | 3.1.34 | 3.1.43  | API incorrect | Compiler advertises `__builtin_roundeven{f,}` but it is not implemented |
+| Emscripten | [~26060~](https://github.com/emscripten-core/emscripten/issues/26060) | 4.0.23-asserts | 4.0.24-asserts | ICE | Assertion failure caused by not allowing truncation when folding wasm.dot |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/ICC-generates-incorrect-code/m-p/1200078#M37424) | |  | Incorrect optimization | ICC generates incorrect code for signed absolute difference |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/builtin-expect-with-probability-unsupported-but-has-builtin/td-p/1275982) | | | False advertisement of feature | __builtin_expect_with_probability unsupported but __has_builtin claims otherwise |
 | ICC | [???](https://community.intel.com/t5/Intel-C-Compiler/fallthrough-attribute-unsupported-contrary-to-icc-s-claims/td-p/1275977) | | | False advertisement of feature | fallthrough attribute unsupported, contrary to icc's claims |
