@@ -53,7 +53,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~114075~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114075) | 14.0 | 14.1 | miscompilation | [s390x] Do not emulate vectors containing floats |
 | GCC | [113065](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=113065) | 10.2 |  | ICE | [ARM32] shift of 128-bit NEON types |
 | GCC | [~118476~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=118476) | 13.1.0, 13.3.0, 14.1.0, 14.2.0, 9.1.0 | 12.5.0, 13.4.0, 14.3.0, 15.0, 8.5.0 | ICE | [i586] invalid 'PHI' argument |
-| GCC | [123584](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123584) | 15.1.0, 15.2.0, 16.0.0 | | ICE | [arm64+sve2-sha3] ICE in extract_insn, at recog.cc:2888 (vxarq_u64) |
+| GCC | [~123584~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123584) | 15.1.0, 15.2.0, 16.0.0 | 16.1.0 | ICE | [arm64+sve2-sha3] ICE in extract_insn, at recog.cc:2888 (vxarq_u64) |
 | GCC | [123759](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123759) | 14, 15 | | API missing / incorrect | no way to invoke `__lsx_vftintrne_w_s` with "correct" vector types |
 | GCC | [~123766~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123766) | 14, 15 | 14.4, 15.3 | Spurious warning | `__lsx_vst` and `_lasx_xvst` may trigger maybe-uninitialized warning for its second argument |
 | Clang | [~BZ45541~](https://bugs.llvm.org/show_bug.cgi?id=45541) [~GH44886~](https://github.com/llvm/llvm-project/issues/44886) | | 15.0 | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
