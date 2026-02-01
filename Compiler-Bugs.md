@@ -77,6 +77,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [71365](https://github.com/llvm/llvm-project/issues/71365) |  | 22-trunk | Incorrect Implementation | Wrong return type in some ARM NEON intrinsics |
 | Clang | [~71751~](https://github.com/llvm/llvm-project/issues/71751) | 15 | 19.1.0 | API missing / incorrect | Wrong return type of NEON intrinsic vqrshrunh_n_s16 in arm_neon.h |
 | Clang | [~71763~](https://github.com/llvm/llvm-project/issues/71763) |  | 19.1.0 | Incorrect Implementation | Wrong result of NEON intrinsic vld2q_dup_p16 with -march=armv7-a |
+| Clang | [179057](https://github.com/llvm/llvm-project/issues/179057) | 21.1.1, 22, 23 | | Incorrect Implementation | FIXUPIMM scalar ops take upper elements from second operand |
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | 1.39.7 | 1.39.11 | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
 | Emscripten | [~11315~](https://github.com/emscripten-core/emscripten/issues/11315) | |  | ICE | Crash in WebAssembly Register Stackify with tot |
 | Emscripten | [~11176~](https://github.com/emscripten-core/emscripten/issues/11176) | 1.39.16-dev | 1.39.17 | ICE | "Not a vector MVT!" clang error with -s SIMD=1 on tot |
