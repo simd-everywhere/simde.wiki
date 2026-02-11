@@ -34,6 +34,7 @@ The following projects are known to use SIMDe:
  * [webkit](https://github.com/WebKit/WebKit/pull/28160) - the browser engine used by Safari, Mail, App Store and many other applications on macOS, iOS and Linux. 
  * [Serial Studio](https://serial-studio.github.io) - Flexible data visualization software for embedded devices and projects.
  * [ProxSuite](https://github.com/Simple-Robotics/proxsuite) - The Advanced Proximal Optimization Toolbox.
+ * [ocaml_simd](https://github.com/janestreet/ocaml_simd) - SIMD intrinsics supported by the OxCaml compiler.
 
 If you are using SIMDe, please add your project to the list.
 
