@@ -15,6 +15,8 @@ each commit themselves.
 
 # Summary
 
+FIXME: TBC
+
 * prefer NATIVE implementations over SIMDE_VECTOR_SUBSCRIPT_OPS by @mr-c in https://github.com/simd-everywhere/simde/commit/4f11a25dd68117b0947c52c5e87b20fa50567acc
 * Fix the portable memory functions and test them in CI by @mr-c in https://github.com/simd-everywhere/simde/pull/1311
 * psabi warnings: always silence by @mr-c in https://github.com/simd-everywhere/simde/pull/1332
