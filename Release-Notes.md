@@ -22,8 +22,10 @@ FIXME: TBC
 * psabi warnings: always silence by @mr-c in https://github.com/simd-everywhere/simde/pull/1332
 
 # Details
+* legally we cannot accept the output of LLMs 842f544 @mr-c
+* add/normalize missing copyrights & license statements 206506d @mr-c
 
-### NEON
+## NEON intrinsics
 - avoid warnings when "__ARM_NEON_FP" is not defined. f046ab7 @clopez
 - Rename ARM ROL/ROR functions with a SIMDE prefix. cb846d9 @Syonyk
 - define native alias only under the inverse of the conditions of a pass-through 2b450c0 @mr-c
@@ -48,11 +50,16 @@ FIXME: TBC
 ## x86 intrinsics
 - fma: Use 128 bit fnmadd_pd to do 256 bit fnmadd_pd (#1197) bd05320 @AlexK-BD
 - some better implementations for MSVC and others without `SIMDE_STATEMENT_EXPR_` 1691ae0 @mr-c
+* Added some bmi1 and bmi2 intrinsics 1532653 @ethomag
+* fma: improve fallback for simde_mm256_fmadd_pd 31c77a1 @mr-c
+* f16: implement rounding support 05dbd17 @TheNumbat
+* tidy includes 54bb640 @mr-c
 ### SSE* intrinsics
 - sse4.2: Apply half tabular method in `_mm_crc32` family for the best trade-off between performance and lookup table size 0f68b62 @Cuda-Chen
 - sse2: move definition of 'value' to correct branch in `simde_mm_loadl_epi64` b8e468a @K-os
 - sse2: fix overflow error detected by clang scan-build in simde_mm_srl_epi{16,32,64} when count is too high 
 * {sll,srl,sra}: clamp and test out-of-range variable shift amounts by @aqrit in https://github.com/simd-everywhere/simde/commit/cf4ec2d5cc4340efd6e20801d58ef537ef670478 https://github.com/simd-everywhere/simde/commit/11ac5d8980ac9e9e61026e2bf14ab2cb8c61379b1a9d47f @mr-c
+* sse{,2,4.1}: fix a few rounding and NaN issues  (#1360) ac0ce43 @TheNumbat
 ### AVX*
 - avx: `_mm256_storeu_pd` and `_mm256_loadu_pd` using 128 bit lanes 96054b8 @AlexK-BD
 - avx: use INT64_C when the destination is i64 (#1238) 60a3a24 @jinboson
@@ -61,21 +68,29 @@ FIXME: TBC
 * {sll,srl,sra}: clamp and test out-of-range variable shift amounts by @aqrit in https://github.com/simd-everywhere/simde/commit/7bf15892d2190113b1d2dba4e2d59d731e6fc6ba https://github.com/simd-everywhere/simde/commit/edb6dfd8aabec9c360522718b1c38a1c48c37ea1
 * avx2: make simde_mm256_blend_epi16(a, b, imm8) map to native intrinsic by @ethomag in https://github.com/simd-everywhere/simde/pull/1342
 * avx2: `_mm256_permute4x64_epi64`: Avoid "may be used uninitialized" warning by @ethomag in https://github.com/simd-everywhere/simde/commit/9898205de0e81c23b0c409edb704bd88675c24a4
+* `_mm256_castps128_ps256` maybe uninitialized (#1344) dd8be31 @ethomag
+* 86 avx: adjust rounding modes & other LSX fixes (#1379) 51d5f4c @TheNumbat
 ### AVX512
 - avx512f: new intrinsics family: fmaddsub (#1246) 6daf535 @robinchrist
 * misc fixes for `AVX512{F,VL}_NATIVE` by @mr-c in https://github.com/simd-everywhere/simde/pull/1279
-* srli: add mask{,z} varients by @mr-c in https://github.com/simd-everywhere/simde/pull/1310
+* add: implemented `_mm{,256}_mask{,z}_add_{epi8,ps,pd,sd}` (#1364) ef702b0 @ajraymon
+* adds/and: many new functions 9e7d32c @ajraymond
+* abs: `_mm256_{mask_abs_epi8,insertf{64x2,32x4}}` (#1359) 7f2dbef @ajraymond
+* abs: `_mm256_mask{,z}_abs_epi{8,16,32}` e744c72 @ajraymond
+* cmpneq: finish the implementations; synch with cmpeq by @mr-c in https://github.com/simd-everywhere/simde/commit/83141fd6b78ef7181c33858d1ef9a774cb5033fd
 * expand{,loadu}: implement more intrinsics by @mr-c in https://github.com/simd-everywhere/simde/pull/1312
+* insert: `_mm256_insert{f32x4,i64x2}` 1595a38 @ajraymond
 * cmpeq: finish the rest of the intrinsics by @mr-c in https://github.com/simd-everywhere/simde/pull/1314
 * slli & srli: add missing intrinsics by @mr-c in https://github.com/simd-everywhere/simde/pull/1317
 * loadu: almost all of the remaining intrinsics by @mr-c in https://github.com/simd-everywhere/simde/pull/1320
 * `__mmask8` native by @mr-c in https://github.com/simd-everywhere/simde/pull/1323
-* sub: add mask{,z} varients by @michael-chuh in https://github.com/simd-everywhere/simde/pull/1327
+* permutexvar: implement mm256_permutexvar_pd directly, without casting d972391 @mr-c
+* srli: add mask{,z} varients by @mr-c in https://github.com/simd-everywhere/simde/pull/1310
 * storeu: add `_mm256_mask_storeu_epi{8,32,64}` by @michael-chuh in https://github.com/simd-everywhere/simde/pull/1328
 * storeu: fix mask storeu zeroing out original memory by @michael-chuh in https://github.com/simd-everywhere/simde/pull/1331
 * storeu: implement remaining instrinsics by @mr-c in https://github.com/simd-everywhere/simde/pull/1334
+* sub: add mask{,z} varients by @michael-chuh in https://github.com/simd-everywhere/simde/pull/1327
 * AVX512CD: implement remaining instrinsics by @mr-c in https://github.com/simd-everywhere/simde/pull/1336
-* cmpneq: finish the implementations; synch with cmpeq by @mr-c in https://github.com/simd-everywhere/simde/commit/83141fd6b78ef7181c33858d1ef9a774cb5033fd
 
 ### SVML
 ### XOP
@@ -87,6 +102,7 @@ FIXME: TBC
 - wasm simd128: fix a FAST_NANS error on arm64 a9ebb8a @mr-c
 - arm neon native: FCMLA with 16-bit floats, requires the FP16 feature 4936149 @mr-c
 - arm neon native: replace use of `SIMDE_ARCH_ARM_CHECK(8+)` with feature checks. afd77a9 @mr-c
+* enable poly128_t more widely 1740b8a @mr-c
 ### LongAarch implementations
 - float16: use a portable version to avoid compilation errors 600050d @XiWeiGu
 - x86/sse2: add lsx support b331ea2 @HecaiYuan
@@ -107,7 +123,7 @@ FIXME: TBC
 * x86 sse2: fix GCC build failure by @jinboson in https://github.com/simd-everywhere/simde/pull/1287
 * x86 sse2: `_mm_div_pd` remove broken LSX implementation by @mr-c in https://github.com/simd-everywhere/simde/commit/239188b9bde2cce47d6e3b9cb9bda9ac2340c4bd
 * x86 sse2: LSX fix for simde_x_mm_select_pd by @mr-c in https://github.com/simd-everywhere/simde/commit/c05bb8148fb1d27f3dc5c9b881e42ca620098327
-
+* README: Add LoongArch64 for Hardware support (#1382) 67f02ba @jinboson
 ### RISCV64 implementations
 - arm: improve performance in vqadd and vmvn in risc-v 17416b1 @zengdage
 - arm/neon: additional RVV implementations (43 instructions) - part 1 (#1188) 6346405 @Ruhung
@@ -119,6 +135,8 @@ FIXME: TBC
 * [Neon][RVV] add min.h and max.h RVV implementations. by @Ruhung in https://github.com/simd-everywhere/simde/pull/1283
 * [Neon][RVV] Fallback to autovec without mrvv-vector-bits flag. by @Ruhung in https://github.com/simd-everywhere/simde/pull/1282
 * [NEON] Fix mvn.h to correctly handle RVV instructions. by @Ruhung in https://github.com/simd-everywhere/simde/commit/1d74b5b536c8881ada5474f15490115e22341e84
+* Revert "neon riscv64: Enable RVV segment load/store only when we have `__riscv_zvlsseg` flag. (#1285)" 99fef32 @Ruhung
+
 ### WASM
 - arm neon st2: add vst2_u8 WASM optimized implementation 9aeb89e @wrv                     
 - arm neon shll_n: add vshll WASM optimized implementations 1fdca85 @wrv                      
@@ -138,6 +156,14 @@ FIXME: TBC
 - x86 avx512: fix clang type redef error f4daa86 @bd-jahn
 * detect-clang: detect version 20 by @mr-c  in https://github.com/simd-everywhere/simde/pull/1303/commits/7c7031e7f0ee9bd5343c4c7bbe2478ad7a4677b6
 * clang: mark two bugs as being fixed in Clang 19 by @mr-c in https://github.com/simd-everywhere/simde/commit/d6b282d94278121f6304bc8344eeb8dc68c5e77a
+* x86 clmul `_mm_clmulepi64_si12`: add upper-bounds on the clang-check 4c25d8a @mr-c
+* make number conversions explicit to avoid warning in clang 21+ 7a66667 @mr-c
+* clang 21+ s390x needs '--rtlib=compiler-rt' f286e05 @mr-c
+* x86 sse3 simde_mm_loaddup_pd: silence clang 21+ warning cf5f393 @mr-c
+* detect-clang: add 21, 22, and 23 6be3225 @mr-c
+* clang 21.1.1+: workaround regression in the `_mm_mask{,z}_fixupimm{,_round}_{ss,sd}` intrinsics b928608 @mr-c
+* clang-detect: fix version 21 detection in C 3cad6d6 @mr-c
+* fix for 179057 has been distributed 161080b @mr-c
 ### GCC
 - Use `_Float16` in C++ on aarch64 with GCC 13+ e30e6ec @mcatanzaro
 - arm neon: fix arm64 gcc11 build excess elements in vector failure d370f28 @Qingwu-Li
@@ -150,10 +176,19 @@ FIXME: TBC
 * arm64 gcc FRINT: skip native call on GCC by @mr-c in https://github.com/simd-everywhere/simde/pull/1299
 * gcc 13 + 15: two bugs fixed, skip their workarounds if possible by @mr-c in https://github.com/simd-everywhere/simde/pull/1300
 * silence some warnings when in `-pedantic` mode by @mr-c in https://github.com/simd-everywhere/simde/pull/1302
+* x86 avx g++: silence two more false positive warnings about 'maybe uninitialized' (#1345) 0b7e610 @ethomag
+* gcc 15+ arm64+sha3: work around broken vxarq_u64 4cb49ac @mr-c
+* gcc 15.2 riscv -O3 arm ext: silence spurious warning 730dd71 @mr-c
+* gcc 16.0 riscv -O3 arm ld2: silence spurious warning 9cfa657 @mr-c
+* gcc-16 loong64: work around for https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123807 8a57b63 @mr-c
+* x86 avx512 s[lr]li loong64: actually use SIMDE_BUG_GCC_123807 to avoid bug 9b78259 @mr-c
+* bug 123584 has been fixed in the GCC 16 development branch 58160b2 @mr-c
 ### Emscripten
+* cope with deprecation of `__EMSCRIPTEN_major__` 2792ffb @mr-c
 ### MSVC
 - add `simde_MemoryBarrier` to avoid including `<windows.h>` f47e3c5 @Epixu
 * x86 avx: fix test for MSVC where CONSTIFY doesn't work by @mr-c in https://github.com/simd-everywhere/simde/pull/1338/commits/a5f746b9a9cb4d4727fdea76ff3033548dff47c6
+* fix for including math.h, but not cmath, and then trying to use SIMDe. (#1363) 5926ee9 @mr-c
 
 ## Testing with Docker/Podman & CI
 - meson: 0.55.1 is needed for Python 3.12+ 030c07c @mr-c
@@ -167,8 +202,20 @@ FIXME: TBC
 * arm neon: extend native alias testing to the vector types by @mr-c in https://github.com/simd-everywhere/simde/commit/53f8c0853a7231dbf5d1efb0f0eba3529850e996
 * test.h: define `__STDC_FORMAT_MACROS` if not defined by @barracuda156 in https://github.com/simd-everywhere/simde/pull/1318
 * x86 avx512: skip testing NANs with fpclass if -ffast-math or equivalent by @mr-c in https://github.com/simd-everywhere/simde/commit/0efee69e5c16185cad512aefe503b812167e15fe
+* skip NANs for relaxed-simd (#1354) e9cc73d @mr-c
+* Fix compilation error for test project (#1357) 83fdacb @ajraymond
+* correct name for mm_clmulepi64_si128 test ea09c97 @mr-c
+* cmake: remove old deprecated cmake files c6ddddc @ahoarau
+* cmake: add cmake support for the interface library 4230ab6 c2b0e2b @ahoarau
+* tests: upgrade to meson 1.3.2 52bd659 @mr-c
+* x86 sse4.2: mm_cmp[ei]str[acimosz] add tests from sse2neon d41d5d8 @mr-c
+* tests: include SIMDe from the system path 1c4f45e @mr-c
+* tests: various include cleanups 9684ce4 @mr-c
 ### [Appveyor](https://ci.appveyor.com/project/nemequ/simde/history)
 - stop testing with MSVC 2022 until they fix their regressions b6ea9ba @mr-c
+* Revert "appveyor: stop testing with MSVC 2022 until they fix their regressions" 8a02896 @mr-c
+### [Azure](https://dev.azure.com/simd-everywhere/SIMDe/_build?definitionId=3)
+* disable clang scan-build, it is non-functional e6ad098 @mr-c
 ### [Circle CI](https://app.circleci.com/pipelines/github/simd-everywhere/simde)
 - switch container for gcc11 i686 -O2 test 56b7c7a @mr-c
 - run on the primary development branch to prime the cache f0de562 @mr-c
@@ -176,6 +223,7 @@ FIXME: TBC
 - add linux arm64 native aliases testing b036110 @mr-c
 - use ccache consistently ab758b5 @mr-c
 drop loongson test, already covered better in gh-actions by @mr-c in https://github.com/simd-everywhere/simde/commit/1dd80a3c29c5b0d5c89458c148de43cfc562d73d
+* testing no longer supports clang-17 20d8907 @ajraymond
 ### [GitHub Actions](https://github.com/simd-everywhere/simde/actions)
 - GitHub has retired the macos-11 runners, add some more -13 (x86-64) and -14 (arm64) testing 32c959c @mr-c
 - ensure that gcov is present when needed 6f52a1d @mr-c
@@ -210,8 +258,35 @@ drop loongson test, already covered better in gh-actions by @mr-c in https://git
 * ccache upgrade by @mr-c in https://github.com/simd-everywhere/simde/pull/1324
 * emscripten: silence several warnings by @mr-c in https://github.com/simd-everywhere/simde/commit/47513c1868833f524740db01928bf4bdb3fd504c
 * Revert "gh-actions: pin emsdk to earlier version until https://github.com/llvm/llvm-project/issues/117200 is fixed and released" by @mr-c in https://github.com/simd-everywhere/simde/commit/ced7f1e73bbd53497b9ac9d274f2cf21cce0cee2
+* build(deps): bump github/codeql-action from 3 to 4 (#1346) 9130a9f @dependabot[bot]
+* remove macos-13 target, as this OS is no longer supported d0e7053 @ajraymond
+* build(deps): bump actions/checkout from 5 to 6 (#1355) c9f4e02 @dependabot[bot]
+* qemu aarch64: also test sve2-bitperm 721c1d1 @mr-c
+* emscripten: switch off of TOT temporarily 5b7267a @ajraymond
+* gcc-qemu, upgrade to GCC 15.2 when possible afd07f5 @mr-c           
+* macos: add xcode 26.x & macos-26 a55e26a @mr-c                       
+* pr-cleanup: strip newlines 20cc128 @mr-c                             
+* delete caches when a PR is closed 4500802 @mr-c                     
+* speed up setup of native-aliases 827bb1e @mr-c
+* removed duplicated ninja-build refs 7484175 @mr-c                   
+* codeql, no need to build 35469dc @mr-c                              
+* no apt update needed with add-apt-repository 286c7a7 @mr-c          
+* CI: normalize ccache usage ba82ef6 @mr-c                             
+* use single-cpu runner, when possible 4f774a5 @mr-c                  
+* upgrade to gcc 15 widely, stop cache eviction by age 613c365 @mr-c
+* test using gcc-16 snapshot b94a62b @mr-c
+* test with clang 21 & 22 f682b27 @mr-c                               
+* gcc-16, fix selection of APT repos 2ba9637 @mr-c
+* add cmake packaging ci d17d615 @ahoarau
+* gcc-16: enable running on other forks 2da1f56 @mr-c
+* gcc-16: enable extra apt arguments, like --snapshot 8c3a012 @mr-c
+* retire 8 qemu arm jobs in favor of compiling on real arm systems. 63304be @mr-c
+* clang test -21 while we wait for the -22 packages to return 8647a1a @mr-c
+* gcc-16: fix typo 3d5f513 @mr-c 
 ### [Packit CI](https://dashboard.packit.dev/projects/github.com/simd-everywhere/simde)
 * Add i686 and clang packit config by @rathann in https://github.com/simd-everywhere/simde/pull/1297
+* stop testing i686 16c3665 @mr-c
+* Revert "packit: exclude non "-O2" builds" 95f2d5a @mr-c
 ### [Semaphore CI](https://nemequ.semaphoreci.com/projects/simde)
 ## Misc
 - pow: consistently use simde_math_pow 8f727c0 @mr-c
