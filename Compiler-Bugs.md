@@ -56,6 +56,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | GCC | [~123584~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123584) | 15.1.0, 15.2.0, 16.0.0 | 16.1.0 | ICE | [arm64+sve2-sha3] ICE in extract_insn, at recog.cc:2888 (vxarq_u64) |
 | GCC | [123759](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123759) | 14, 15 | | API missing / incorrect | no way to invoke `__lsx_vftintrne_w_s` with "correct" vector types |
 | GCC | [~123766~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123766) | 14, 15 | 14.4, 15.3 | Spurious warning | `__lsx_vst` and `_lasx_xvst` may trigger maybe-uninitialized warning for its second argument |
+| GCC | [~126429~](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=126429) | <13.4, 14, 15, 16 | 13.5, 14.4, 15.4. 16.2 | Implementation incorrect | `_mm512_{mask,maskz}_dpbf16_ps` only honor the low 8 bits of the `__mmask16` (`kmovb` instead of `kmovw`) |
 | Clang | [~BZ45541~](https://bugs.llvm.org/show_bug.cgi?id=45541) [~GH44886~](https://github.com/llvm/llvm-project/issues/44886) | | 15.0 | Incorrect optimization | [AArch64] Incorrect result for vector conversion with -O2 |
 | Clang | [~45931~](https://bugs.llvm.org/show_bug.cgi?id=45931) | | 11 | API missing / incorrect | Many AVX-512 functions take an int instead of unsigned int.|
 | Clang | [BZ45959](https://bugs.llvm.org/show_bug.cgi?id=45959) [GH45304](https://github.com/llvm/llvm-project/issues/45304) | |  | Spurious warning | SIMD & reduction on signed types emits sign-conversion diagnostic |
