@@ -79,7 +79,7 @@ As mentioned in the introduction, we seem to find a fair number of compiler bugs
 | Clang | [~71751~](https://github.com/llvm/llvm-project/issues/71751) | 15 | 19.1.0 | API missing / incorrect | Wrong return type of NEON intrinsic vqrshrunh_n_s16 in arm_neon.h |
 | Clang | [~71763~](https://github.com/llvm/llvm-project/issues/71763) |  | 19.1.0 | Incorrect Implementation | Wrong result of NEON intrinsic vld2q_dup_p16 with -march=armv7-a |
 | Clang | [~179057~](https://github.com/llvm/llvm-project/issues/179057) | 21.1.1, 22, 23 | 22.1.0-rc3, 23.1.0 | Incorrect Implementation | FIXUPIMM scalar ops take upper elements from second operand |
-| Clang | [221458](https://github.com/llvm/llvm-project/issues/221458) | 23 | 24-dev | miscompilation | bf16 used in place of f16 |
+| Clang | [221458](https://github.com/llvm/llvm-project/issues/221458) | 23 | 23.1.3 | miscompilation | bf16 used in place of f16 |
 | MSVC  | [11148617](https://developercommunity.visualstudio.com/t/MSVC-ARM64-miscompiles-NEON-vadd-and-vad/11148617) | | | miscompilation |  broken NEON vadd and vaddq p8/p16 intrinsics |
 | MSVC  | [11148967](https://developercommunity.visualstudio.com/t/Numerical-error-in-ARM-Neon-vqrshrnh_n_/11148967) | | | miscompilation | Numerical error in ARM Neon `vqrshrnh_n_u16` intrinsic |
 | Emscripten | [~10425~](https://github.com/emscripten-core/emscripten/issues/10425) | 1.39.7 | 1.39.11 | ICE | LLVM assertion failure when casting a SIMD type with -O3 |
