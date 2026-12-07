@@ -35,6 +35,8 @@ The following projects are known to use SIMDe:
  * [Serial Studio](https://serial-studio.github.io) - Flexible data visualization software for embedded devices and projects.
  * [ProxSuite](https://github.com/Simple-Robotics/proxsuite) - The Advanced Proximal Optimization Toolbox.
  * [ocaml_simd](https://github.com/janestreet/ocaml_simd) - SIMD intrinsics supported by the OxCaml compiler.
+ * [Argon](https://github.com/stellar-aria/Argon) - A sane NEON/Helium library for C++
+ * [Deluge Community Firmware](https://github.com/SynthstromAudible/DelugeFirmware) - Firmware for the Synthstrom Audible Deluge
 
 If you are using SIMDe, please add your project to the list.
 
