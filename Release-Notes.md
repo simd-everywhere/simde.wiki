@@ -54,12 +54,14 @@ FIXME: TBC
 * fma: improve fallback for simde_mm256_fmadd_pd 31c77a1 @mr-c
 * f16: implement rounding support 05dbd17 @TheNumbat
 * tidy includes 54bb640 @mr-c
+
 ### SSE* intrinsics
 - sse4.2: Apply half tabular method in `_mm_crc32` family for the best trade-off between performance and lookup table size 0f68b62 @Cuda-Chen
 - sse2: move definition of 'value' to correct branch in `simde_mm_loadl_epi64` b8e468a @K-os
 - sse2: fix overflow error detected by clang scan-build in simde_mm_srl_epi{16,32,64} when count is too high 
 * {sll,srl,sra}: clamp and test out-of-range variable shift amounts by @aqrit in https://github.com/simd-everywhere/simde/commit/cf4ec2d5cc4340efd6e20801d58ef537ef670478 https://github.com/simd-everywhere/simde/commit/11ac5d8980ac9e9e61026e2bf14ab2cb8c61379b1a9d47f @mr-c
 * sse{,2,4.1}: fix a few rounding and NaN issues  (#1360) ac0ce43 @TheNumbat
+
 ### AVX*
 - avx: `_mm256_storeu_pd` and `_mm256_loadu_pd` using 128 bit lanes 96054b8 @AlexK-BD
 - avx: use INT64_C when the destination is i64 (#1238) 60a3a24 @jinboson
@@ -70,6 +72,7 @@ FIXME: TBC
 * avx2: `_mm256_permute4x64_epi64`: Avoid "may be used uninitialized" warning by @ethomag in https://github.com/simd-everywhere/simde/commit/9898205de0e81c23b0c409edb704bd88675c24a4
 * `_mm256_castps128_ps256` maybe uninitialized (#1344) dd8be31 @ethomag
 * 86 avx: adjust rounding modes & other LSX fixes (#1379) 51d5f4c @TheNumbat
+
 ### AVX512
 - avx512f: new intrinsics family: fmaddsub (#1246) 6daf535 @robinchrist
 * misc fixes for `AVX512{F,VL}_NATIVE` by @mr-c in https://github.com/simd-everywhere/simde/pull/1279
@@ -124,6 +127,12 @@ FIXME: TBC
 * x86 sse2: `_mm_div_pd` remove broken LSX implementation by @mr-c in https://github.com/simd-everywhere/simde/commit/239188b9bde2cce47d6e3b9cb9bda9ac2340c4bd
 * x86 sse2: LSX fix for simde_x_mm_select_pd by @mr-c in https://github.com/simd-everywhere/simde/commit/c05bb8148fb1d27f3dc5c9b881e42ca620098327
 * README: Add LoongArch64 for Hardware support (#1382) 67f02ba @jinboson
+* x86/sse2: Fix typo in LSX implementation for simde_mm_cvttpd_epi32 dd260c5 @iv-m 
+* x86/sse2 mm_cvttps_epi32 : Fix fast math LSX codepath 3427dcd @iv-m
+* x86/sse2 loong64: Fix fast math codepath for simde_mm_cvtps_epi32 cea68d9 @iv-m
+* x86/sse: Fix fast math LSX codepath for simde_mm_cmpunord_ps 3f5efb7 @iv-m
+* x86/sse2: Fix typo about SIMDE_LOONGARCH_LSX_NATIVE cdcfd24 @HecaiYuan 
+* x86/avx512/fixupimm: work around GCC LoongArch bug 121064 56f6d6b @HecaiYuan
 ### RISCV64 implementations
 - arm: improve performance in vqadd and vmvn in risc-v 17416b1 @zengdage
 - arm/neon: additional RVV implementations (43 instructions) - part 1 (#1188) 6346405 @Ruhung
@@ -183,6 +192,12 @@ FIXME: TBC
 * gcc-16 loong64: work around for https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123807 8a57b63 @mr-c
 * x86 avx512 s[lr]li loong64: actually use SIMDE_BUG_GCC_123807 to avoid bug 9b78259 @mr-c
 * bug 123584 has been fixed in the GCC 16 development branch 58160b2 @mr-c
+* Fixes incorrect results with `-O2 -fstack-protector-strong` for x86 avx512 permutexvar by implementing `_mm256_permutexvar_pd` directly, without casting.  d972391 @mr-c
+* x86/avx: Workaround for GCC ICE on loongarch64 3a843b8 @iv-m
+* x86/avx, x86/sse: workaround for -Werror=maybe-uninitialized on loongarch64 6aaec54 @iv-m
+* arm neon ext: small adjustment to reduce risk of -Werror=maybe-uninitialized 7674cf9 @mr-c   
+* arm/neon: Disable (maybe) uninitialized variable warnings on loongarch64 a9e2d63 @iv-m
+* loong64: work around the vec_perm_const bug in the LoongArch backend 7fbab14 @HecaiYuan  
 ### Emscripten
 * cope with deprecation of `__EMSCRIPTEN_major__` 2792ffb @mr-c
 ### MSVC
@@ -211,6 +226,7 @@ FIXME: TBC
 * x86 sse4.2: mm_cmp[ei]str[acimosz] add tests from sse2neon d41d5d8 @mr-c
 * tests: include SIMDe from the system path 1c4f45e @mr-c
 * tests: various include cleanups 9684ce4 @mr-c
+* x86 avx512 roundscale{,_round}: skip infinity under SIMDE_FAST_MATH 37951ea @HecaiYuan 
 ### [Appveyor](https://ci.appveyor.com/project/nemequ/simde/history)
 - stop testing with MSVC 2022 until they fix their regressions b6ea9ba @mr-c
 * Revert "appveyor: stop testing with MSVC 2022 until they fix their regressions" 8a02896 @mr-c
@@ -283,16 +299,21 @@ drop loongson test, already covered better in gh-actions by @mr-c in https://git
 * retire 8 qemu arm jobs in favor of compiling on real arm systems. 63304be @mr-c
 * clang test -21 while we wait for the -22 packages to return 8647a1a @mr-c
 * gcc-16: fix typo 3d5f513 @mr-c 
+* gcc-qemu: only add extra repository for gcc-15 on Ubuntu 24.04 4a662e6 @mr-c
+* gcc-16: armel seems to be no longer available c86a433 @mr-c 
 ### [Packit CI](https://dashboard.packit.dev/projects/github.com/simd-everywhere/simde)
 * Add i686 and clang packit config by @rathann in https://github.com/simd-everywhere/simde/pull/1297
 * stop testing i686 16c3665 @mr-c
 * Revert "packit: exclude non "-O2" builds" 95f2d5a @mr-c
 ### [Semaphore CI](https://nemequ.semaphoreci.com/projects/simde)
 ## Misc
-- pow: consistently use simde_math_pow 8f727c0 @mr-c
-- math: typo fix, check `SIMDE_MATH_NANF` instead of the old-style `SIMDE_NANF` 40567df @mr-c
-- math: Whoops, missing comma 73e43dd @Dave-Lowndes
-- remove extraneous semicolons from many macro-defined functions 01f7a4f @mr-c
+* pow: consistently use simde_math_pow 8f727c0 @mr-c
+* math: typo fix, check `SIMDE_MATH_NANF` instead of the old-style `SIMDE_NANF` 40567df @mr-c
+* math: Whoops, missing comma 73e43dd @Dave-Lowndes
+* remove extraneous semicolons from many macro-defined functions 01f7a4f @mr-c
+* diagnostics: fix typo ae47c8d @mr-c 
+
+
 ~~~
 Template for next time
 
